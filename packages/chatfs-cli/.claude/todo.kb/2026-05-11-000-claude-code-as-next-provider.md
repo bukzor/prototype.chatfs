@@ -58,3 +58,72 @@ Rendered chatfs view (chat-as-directory, `messages/<stem>.md`,
 
 Implementation deferred — scope and design pending claude.ai parity
 landing (which crystallizes the noun-verb extension points).
+
+> [!@bukzor] 2026-12-29, fb812e15: "take your proof of concept and close
+> our chatfs todo, using it as "inspiration"." This lifts the deferral.
+
+## Handoff (2026-12-29)
+
+This file is the brief for one interactive session, which is its sole
+writer from here on.
+
+**Who wants it:** the user asked for a dump of a Claude Code session's
+turns into a project repo, to keep beside the design that session produced,
+and found no tool for it. The result should make that a one-liner for any
+session.
+
+**Proof of concept — inspiration, not a base to patch:**
+`~/claude/soft-formalization/transcripts/claude-code-to-chatfs.py`, with its
+output beside it in `b134421a-abf7-4d95-9b9a-b44022e5f2ef/`. Read both. It
+is untracked in another repo; copy what you want, leave it in place.
+
+What it showed:
+
+- `chatfs.render.render_tree` needs nothing new: a session maps onto
+  `ConversationTree` + `Turn`, and rewinds render as the fork asides.
+- The modeling work is coalescing records into turns. Its rule (docstring)
+  held on one 999-record session with 70 record-level branches: parallel
+  tool calls and out-of-order results stopped reading as forks, and the six
+  real rewinds remained.
+- A compaction root's parent is in `logicalParentUuid`, not `parentUuid`.
+- Per-turn richness, its answer: prose whole, one line per tool call,
+  thinking and tool results left out. The user has seen that output and has
+  not ruled on it.
+
+What it skipped or got wrong:
+
+- It imports `claude_code_archeology` (`~/repo/github.com/bukzor/bukzor-tools`,
+  `packages/pypi/claude-code-archeology`) by `PYTHONPATH`. Whether chatfs
+  depends on that package, or reads the JSONL itself, is yours to settle.
+- "Did a person type this" is a prefix list (`INJECTED_PREFIXES`), grown
+  from one session. A `!` shell command still renders as raw
+  `<bash-input>`.
+- Compaction summaries vanish silently; `.data/` is absent; sub-agent
+  transcripts (`<session-id>/subagents/agent-*.jsonl`) are ignored.
+- It wrote into a directory the caller named, not a chatfs cache. The
+  consumer above wants the chat dir carried into a repo;
+  `docs/how-to-chatfs.md` ("Where it lands") describes how a chat dir
+  travels today.
+- No tests, no command name, none of this repo's stage split.
+
+**Yours to decide, with the user in the window:** the Open Questions above
+(locator, richness, provider name) and the dependency question. Ask them;
+they are present for that.
+
+**Boundaries:** this repo only. Commit your own paths as you go; do not
+push. `docs/how-to-chatfs.md` and the provider list in `README.md` are in
+scope once the command works.
+
+**Done when:** a documented command renders
+`~/.claude/projects/-home-bukzor-claude/b134421a-abf7-4d95-9b9a-b44022e5f2ef.jsonl`
+with this repo's checks passing, and this todo is closed the way
+`Skill(llm-subtask)` closes one. Before closing, fill in the sections
+below; the launching session reads only them and your commits.
+
+### Steps
+
+### Decisions
+
+### Open Questions
+
+### Final report
