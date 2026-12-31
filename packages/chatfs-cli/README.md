@@ -1,7 +1,7 @@
 # chatfs-cli
 
 The hand-driven capture → splat → render pipeline for chat conversations
-(claude.ai, chatgpt.com, AI Studio). Graduated from
+(claude.ai, chatgpt.com, AI Studio, Claude Code). Graduated from
 `docs/dev/design-incubators/chatfs-cli-mockup/` (2026-08-07); this is the
 CLI surface the future FUSE daemon will invoke under the hood.
 
@@ -113,7 +113,7 @@ regeneration is byte-deterministic; see
 packages/chatfs-cli/
 ├── pyproject.toml        # [project.scripts]: one per stage + driver
 └── lib/chatfs/
-    ├── provider/{claude_ai,chatgpt,aistudio}/
+    ├── provider/{claude_ai,chatgpt,aistudio,claude_code}/
     │   ├── conversation/ # url_browse, path_browse, *_render, splat, ...
     │   ├── index/        # browse, splat, __main__ (the driver)
     │   ├── layout.py     # provider-specific naming/url/time

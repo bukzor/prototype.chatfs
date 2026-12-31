@@ -4,7 +4,7 @@
 Usage:
     chatfs-refresh [--cache <dir>] <days>
 
-Runs every provider's own `refresh` in turn, forwarding argv untouched.
+Runs every web provider's own `refresh` in turn, forwarding argv untouched.
 A provider that fails does not cost the others their refresh: each
 outcome is summarized on stderr, and the exit status is non-zero when
 any of them failed.
@@ -69,11 +69,11 @@ def day_count(rest: Sequence[str]) -> int | None:
 def main() -> None:
     import sys
 
-    from chatfs.provider.registry import PROVIDERS, module_for
+    from chatfs.provider.registry import WEB_PROVIDERS, module_for
     from chatfs.shell import sh as chatfs_sh
 
     failed: list[str] = []
-    for provider in sorted(PROVIDERS):
+    for provider in sorted(WEB_PROVIDERS):
         module = module_for(provider, "refresh")
         try:
             _ = chatfs_sh.run([sys.executable, "-m", module, *sys.argv[1:]])

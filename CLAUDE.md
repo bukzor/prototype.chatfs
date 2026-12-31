@@ -25,7 +25,7 @@ chatfs provides lazy filesystem access to chat conversations (claude.ai, ChatGPT
 
 The README describes the destination (FUSE mount, `chatfs` command); neither
 exists yet. The pipeline that actually runs end-to-end — capture a
-conversation URL, get markdown on disk, all three providers — is
+conversation, get markdown on disk, all four providers — is
 `packages/chatfs-cli/`: `uv sync` installs one
 `chatfs-provider-<provider>-<noun>-<verb>` command per stage, runnable from
 any directory against an explicit `--cache <dir>`.
@@ -46,7 +46,8 @@ For how to create and maintain design knowledge, see `Skill(llm-design-kb)`.
 
 - `packages/` — Polyglot workspace members (Python packages, Rust crates)
 - `docs/dev/design.kb/` — Project-level design knowledge (design.kb)
-- `packages/chatfs-cli/` — **the working pipeline** (capture → splat → render, all three providers); its `design.kb/` holds the package-scoped design decisions
+- `packages/chatfs-cli/` — **the working pipeline** (capture → splat → render, all four providers); its `design.kb/` holds the package-scoped design decisions
+- `packages/claude-code-session/` — reads Claude Code session files; kept free of chatfs so a shared library can grow from it
 - `packages/har-browse/` — BB1 capture (Playwright HAR)
 - `docs/dev/design-incubators/chatfs-cli-mockup/` — where the pipeline incubated (graduated 2026-08-07; its `design.kb/` followed 2026-08-08); `chatfs.demo/` fixtures remain
 - `docs/dev/design-incubators/fuser-vfs/` — FUSE filesystem learning

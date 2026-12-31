@@ -12,6 +12,7 @@ from typing import Final
 from chatfs.provider.aistudio import layout as aistudio_layout
 from chatfs.provider.chatgpt import layout as chatgpt_layout
 from chatfs.provider.claude_ai import layout as claude_ai_layout
+from chatfs.provider.claude_code import layout as claude_code_layout
 
 PROVIDER_BY_HOST: Final = {
     aistudio_layout.HOST: aistudio_layout.PROVIDER,
@@ -19,7 +20,10 @@ PROVIDER_BY_HOST: Final = {
     claude_ai_layout.HOST: claude_ai_layout.PROVIDER,
 }
 
-PROVIDERS: Final = frozenset(PROVIDER_BY_HOST.values())
+WEB_PROVIDERS: Final = frozenset(PROVIDER_BY_HOST.values())
+"""Those with a website, and so an index to refresh from."""
+
+PROVIDERS: Final = WEB_PROVIDERS | {claude_code_layout.PROVIDER}
 
 
 def module_for(provider: str, leaf: str) -> str:

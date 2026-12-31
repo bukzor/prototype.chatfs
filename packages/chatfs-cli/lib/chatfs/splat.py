@@ -12,6 +12,7 @@ Turn/ConversationTree-in.
 """
 
 import json
+import re
 from decimal import Decimal
 
 
@@ -28,6 +29,13 @@ def fenced_json(value: object) -> str:
     """Render `value` as a fenced ```json code block, for a raw dump inside
     a `render_details` disclosure."""
     return "```json\n" + json.dumps(value, indent=2, ensure_ascii=False, default=_json_default) + "\n```"
+
+
+def fenced_text(text: str) -> str:
+    """Render `text` verbatim in a code block, whatever fences it contains."""
+    longest = max((len(run[0]) for run in re.finditer(r"`{3,}", text)), default=2)
+    fence = "`" * (longest + 1)
+    return f"{fence}\n{text.rstrip()}\n{fence}"
 
 
 def render_details(kind: str, icon: str, label: str, body: str, tool: str | None = None) -> str:

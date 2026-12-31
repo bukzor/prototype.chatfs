@@ -1,9 +1,9 @@
 # How to chatfs
 
-Pull a chat conversation out of a provider's web UI and onto your disk as
-markdown.
+Pull a chat conversation out of a provider's web UI, or a Claude Code session
+off your own disk, as markdown.
 
-Supported providers: **claude.ai**, **chatgpt.com**, **AI Studio**.
+Supported providers: **claude.ai**, **chatgpt.com**, **AI Studio**, **Claude Code**.
 
 ## What works today
 
@@ -31,7 +31,7 @@ provider from the URL or path you hand it. They run from any directory.
 
 Most take `--cache <dir>` — the cache they read and write — in any
 position on the command line. Each provider gets its own `<provider>/`
-subdirectory under it, appended for you, so one cache serves all three.
+subdirectory under it, appended for you, so one cache serves them all.
 There's no default; pick a directory and keep using it, or export it
 once:
 
@@ -104,6 +104,33 @@ turn, and that much survives into `chat.md`:
 So `grep 'prior revisions:'` finds every superseded version in any provider's
 `chat.md` -- numbered ones you can jump to, and chatgpt's, which you can only
 be told about.
+
+## Claude Code sessions
+
+No browser: a session is already a file on your disk. Hand it over:
+
+```bash
+chatfs-provider-claude-code-conversation-file-browse --cache ~/chats \
+    ~/.claude/projects/*/$SESSION_ID.jsonl
+```
+
+It prints the path of the new `chat.md`. To keep a session beside the design it
+produced, copy its chat dir: `cp -ar ~/chats/claude-code/.chat/$SESSION_ID/ docs/`.
+**Read it before you commit it.** It holds everything the session did: file
+contents, command output, your `CLAUDE.md` files and your email address.
+The copied `.data` link points into your cache, so leave it out of the commit.
+
+Every record is its own turn, whoever wrote it. The heading says who: `user` is
+you, `assistant` is Claude, `tool` is a tool result, `system` is everything
+Claude Code added. A blockquoted aside is a rewind.
+
+To pick up what a session has done since, capture it again:
+
+```bash
+chatfs-conversation-path-browse ~/chats/claude-code/.chat/$SESSION_ID/
+```
+
+Sub-agent transcripts are copied into `.data/session.jsonl.d/`, not rendered.
 
 ## Other things you can do
 

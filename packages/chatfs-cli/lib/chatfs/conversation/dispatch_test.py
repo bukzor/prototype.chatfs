@@ -14,7 +14,7 @@ from chatfs.conversation.dispatch import (
 from chatfs.provider.aistudio import layout as aistudio_layout
 from chatfs.provider.chatgpt import layout as chatgpt_layout
 from chatfs.provider.claude_ai import layout as claude_ai_layout
-from chatfs.provider.registry import PROVIDERS, PROVIDER_BY_HOST
+from chatfs.provider.registry import PROVIDER_BY_HOST, WEB_PROVIDERS
 
 
 class DescribeProviderForUrl:
@@ -53,10 +53,10 @@ class DescribeUrlIn:
 
 class DescribeRegistry:
     def it_maps_every_host_to_a_known_provider(self):
-        assert set(PROVIDER_BY_HOST.values()) == PROVIDERS
+        assert set(PROVIDER_BY_HOST.values()) == WEB_PROVIDERS
 
     def it_keeps_one_host_per_provider(self):
-        assert len(PROVIDER_BY_HOST) == len(PROVIDERS)
+        assert len(PROVIDER_BY_HOST) == len(WEB_PROVIDERS)
 
     def it_routes_each_layout_s_own_url_for_back_to_that_layout(self):
         """The registry and `url_for` must not drift: a link this codebase

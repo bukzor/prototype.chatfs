@@ -79,6 +79,12 @@ pre-normalization pluck lives at `conversation.json.d/raw.json`;
 chatgpt/claude-ai's incidental-capture cross-check dump lives at
 `cdp.jsonl.d/index-pages.jsonl`.
 
+claude-code has no browser and so no `cdp.jsonl`. Its raw capture is
+`session.jsonl`, the session file byte for byte, and `session.jsonl.d/`
+is that file's companion directory (sub-agent transcripts, oversized tool
+results). Nothing downstream reads the latter yet; whatever first renders
+a sub-agent should give it a contract name.
+
 The same `.data/` idiom recurs one level up, at the provider root:
 `$root/.data/index.cdp.jsonl` is index browse's debug CDP tee
 (2026-07-17; previously a loose file next to the scripts). Same
