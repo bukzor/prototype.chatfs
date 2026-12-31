@@ -47,7 +47,7 @@ test("startCapture creates profileDir recursively (parents missing)", async () =
   await assert.rejects(
     () =>
       withFakeChromium(
-        async (dir, _opts) => {
+        async (dir) => {
           launched = true;
           assert.equal(dir, profileDir);
           throw new Error(SENTINEL);

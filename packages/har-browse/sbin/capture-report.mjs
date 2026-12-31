@@ -96,7 +96,9 @@ for (const { status, url } of responses) {
   let host = "(unparseable)";
   try {
     host = new URL(url).host;
-  } catch {}
+  } catch {
+    // keep the placeholder
+  }
   const statuses = byHost.get(host) ?? new Map();
   statuses.set(status, (statuses.get(status) ?? 0) + 1);
   byHost.set(host, statuses);

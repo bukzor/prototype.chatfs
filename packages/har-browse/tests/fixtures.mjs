@@ -17,6 +17,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
  * @typedef {Awaited<ReturnType<typeof startServer>> & { url: string }} PayloadServer
  */
 
+/* eslint-disable no-empty-pattern -- Playwright reads fixture names off the pattern */
 export const test = base.extend(/** @type {import('@playwright/test').Fixtures<{ startCapture: StartCaptureFactory, payloadServer: PayloadServer }, { toyServer: ToyServer }>} */ ({
   // One toy http.server per worker; ports separated by workerIndex.
   toyServer: [

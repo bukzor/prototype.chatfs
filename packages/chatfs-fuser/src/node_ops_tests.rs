@@ -117,7 +117,7 @@ fn read_past_end() -> Result<(), Errno> {
     let ops = build(FilesystemBuilder::new().file("f", || "hi"));
     let (lookup, _) = ops.do_lookup(ROOT, "f", UID, GID)?;
     let data = ops.do_read(lookup.ino, 100, 1024)?;
-    assert!(data.is_empty());
+    assert_eq!(data, [] as [u8; 0]);
     Ok(())
 }
 

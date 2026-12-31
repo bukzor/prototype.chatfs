@@ -4,7 +4,6 @@
 // launcher, profile flow, per-target CDP session adaptation, overlay
 // install, and the cut race (Done click / window close).
 import { mkdirSync } from "node:fs";
-import { EventEmitter } from "node:events";
 import { chromium } from "./playwright.mjs";
 import { injectOverlay } from "./inject.mjs";
 import { captureStream } from "./capture.mjs";
@@ -30,7 +29,7 @@ async function hostSession(context, subject) {
   // extends EventEmitter internally — cast through it to reach `.emit`.
   /** @type {Array<(method: string, params: any) => void>} */
   const listeners = [];
-  const bus = /** @type {EventEmitter} */ (/** @type {unknown} */ (cdp));
+  const bus = /** @type {import("node:events").EventEmitter} */ (/** @type {unknown} */ (cdp));
   const origEmit = bus.emit.bind(bus);
   bus.emit = function (name, ...args) {
     if (typeof name === "string" && name.includes(".")) {

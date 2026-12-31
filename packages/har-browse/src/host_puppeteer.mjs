@@ -113,7 +113,9 @@ function disableSessionRestore(profileDir) {
   let prefs = {};
   try {
     prefs = JSON.parse(readFileSync(prefsPath, "utf-8"));
-  } catch {}
+  } catch {
+    // no preferences yet: a fresh profile
+  }
   prefs.session = { ...prefs.session, restore_on_startup: 5 };
   writeFileSync(prefsPath, JSON.stringify(prefs));
 }
