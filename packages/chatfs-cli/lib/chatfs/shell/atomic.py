@@ -48,6 +48,7 @@ import errno
 import os
 import shutil
 import stat
+import sys
 from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
@@ -57,6 +58,7 @@ from chatfs.shell import locks as chatfs_locks
 
 _AT_FDCWD = -100  # linux/fcntl.h
 _RENAME_EXCHANGE = 2  # linux/fs.h
+_SYS_RENAMEAT2 = {"x86_64": 316, "aarch64": 276}  # asm/unistd_64.h
 
 
 @contextmanager
@@ -143,17 +145,27 @@ def _swap_via_old(src: Path, dst: Path) -> None:
 def _exchange(a: Path, b: Path) -> bool:
     """renameat2(RENAME_EXCHANGE): swap two paths in one syscall.
 
-    False when unsupported (non-Linux libc, kernel < 3.15, or a
-    filesystem without exchange); the caller falls back to
-    `_swap_via_old`.
+    Called by syscall number because the libc wrapper is optional: musl
+    builds without one exist, and there a missing symbol would silently
+    cost every swap its atomicity.
+
+    False when unsupported (not 64-bit Linux, an architecture missing from
+    `_SYS_RENAMEAT2`, kernel < 3.15, or a filesystem without exchange);
+    the caller falls back to `_swap_via_old`.
     """
-    try:
-        renameat2 = ctypes.CDLL(None, use_errno=True).renameat2
-    except AttributeError:
+    number = _SYS_RENAMEAT2.get(os.uname().machine)
+    if sys.platform != "linux" or sys.maxsize < 2**32 or number is None:
         return False
     ret = cast(
         "int",
-        renameat2(_AT_FDCWD, os.fsencode(a), _AT_FDCWD, os.fsencode(b), _RENAME_EXCHANGE),
+        ctypes.CDLL(None, use_errno=True).syscall(
+            ctypes.c_long(number),
+            ctypes.c_long(_AT_FDCWD),
+            os.fsencode(a),
+            ctypes.c_long(_AT_FDCWD),
+            os.fsencode(b),
+            ctypes.c_long(_RENAME_EXCHANGE),
+        ),
     )
     if ret == 0:
         return True
