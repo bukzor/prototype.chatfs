@@ -1,4 +1,4 @@
 {
   "extends": "../pyproject.toml",
-  "exclude": [".venv", "__pycache__"]
+  "exclude": [".venv", "__pycache__", "**/trash"]
 }

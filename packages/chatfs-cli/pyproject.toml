@@ -74,6 +74,8 @@ packages = ["lib/chatfs"]
 [tool.pytest.ini_options]
 python_classes = ["Describe*", "When*", "Test*"]
 python_functions = ["it_*", "test_*"]
+# pytest defaults, plus trash/ (scratch)
+norecursedirs = ["*.egg", ".*", "build", "dist", "node_modules", "venv", "trash"]
 
 [tool.uv.sources]
 basedpyright-as-pyright = { git = "https://github.com/bukzor/basedpyright-as-pyright" }
@@ -93,4 +95,4 @@ reportConstantRedefinition = "error"
 reportIncompatibleVariableOverride = "error"
 reportMissingImports = "error"
 reportMissingTypeStubs = false
-exclude = [".venv", "__pycache__", "typesafety"]
+exclude = [".venv", "__pycache__", "typesafety", "**/trash"]
