@@ -122,8 +122,55 @@ below; the launching session reads only them and your commits.
 
 ### Steps
 
+- [x] Fix the two tests that failed before this work began
+- [x] Rename the `claude` provider to `claude-ai`
+- [x] Stub package for the session format: `packages/claude-code-session`
+- [x] Provider: capture, splat, render, tests
+- [x] Render b134421a; compare with the proof of concept; sweep all sessions
+- [x] Docs; follow-ups filed in `../todo.md`
+
 ### Decisions
+
+> [!@bukzor] 2026-12-31
+>
+> - **Name:** `claude-code` versus `claude-ai`; make the existing one specific
+>   first.
+> - **Locator:** unambiguous entry points, with a separate layer that chooses
+>   among them only if there is ever more than one. So: the session file.
+> - **Raw records:** `.json` files, "just like the others", unless a second look
+>   finds a good reason. It didn't: see the devlog.
+> - **Dependency:** factor it so a shared library is easy to split out later; a
+>   stub package in this repo if that is cheap. It was.
+> - **Turns:** "try a simple 1:1 correspondence, to start"; readability passes
+>   come after it is correct.
+> - **Sub-agents:** later, a `chat.md`-style render for each, linked from the
+>   parent.
+
+> [!DRAFT] 2026-12-31, agent-authored:
+>
+> - **Richness:** everything shows, collapsed, as claude-ai does. The user was
+>   asked and did not answer; this follows from 1:1 and "correct" first.
+> - **Forks:** messages are 1:1, links are not. Parallel tool results are put
+>   back in line, so a fork is always a rewind.
 
 ### Open Questions
 
+None block. How much `chat.md` should show is the readability pass's question.
+
 ### Final report
+
+    chatfs-provider-claude-code-conversation-file-browse --cache DIR SESSION.jsonl
+
+Documented in `docs/how-to-chatfs.md`, "Claude Code sessions".
+
+- b134421a renders in about a second: 378 records, one message each. It has
+  the same 5 fork points as the proof of concept's `chat.md`, and all of its
+  prose; one `!` command reads differently because its markup is now undone.
+- All 114 sessions on this machine render, with nothing unrecognized.
+- 324 tests pass in chatfs-cli and 12 in claude-code-session; no type errors.
+- That `chat.md` is 1.1 MB, against the proof of concept's 83 KB. This is the
+  cost of 1:1, and what the readability pass is for.
+- It includes command output, `CLAUDE.md` text and the user's email address.
+  Read a chat dir before committing it to a project.
+
+Devlog: `docs/dev/devlog/2026-12-31-000-claude-code-provider--one-record-one-message.md`

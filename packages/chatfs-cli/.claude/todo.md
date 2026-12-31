@@ -12,7 +12,7 @@ cost-benefit-sweh:
       (~1h), debug-intermediates flag (~0.5h). AI Studio's turn_kind()
       hardening and the reasoning-turn-mapping design question are
       deliberately unscheduled (deferred until/if a triggering capture is
-      observed), not counted here. Strategic items (claude-code provider)
+      observed), not counted here. Strategic items
       tracked as a child `.kb` ref with its own estimate.
     confidence: tentative
   benefit-2w:
@@ -86,8 +86,16 @@ listing is the index, not restated here.
 
 ## Strategic
 
-- [ ] [claude-code as next provider](todo.kb/2026-05-11-000-claude-code-as-next-provider.md)
-      — after claude.ai parity; datasource `~/.claude/`, no BB1
+- [x] [claude-code as next provider](todo.kb/2026-05-11-000-claude-code-as-next-provider.md)
+      — landed 2026-12-31
+- [ ] claude-code: readability pass over `chat.md`. It is 1:1 with the
+      session's records, so b134421a is 1.1 MB, and 378 headings bury 5 rewinds.
+      Candidates: merge one reply's records into one turn, fold each result
+      into its call, drop Claude Code's own notes
+- [ ] claude-code: render each sub-agent as its own `chat.md`, linked from the
+      `Agent` call that started it. Transcripts are already captured, in
+      `.data/session.jsonl.d/subagents/`; each one's `.meta.json` names its
+      call in `toolUseId`
 
 ## Later
 
