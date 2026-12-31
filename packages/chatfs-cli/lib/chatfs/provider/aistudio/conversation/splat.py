@@ -110,7 +110,7 @@ def render_turn(turn: Turn, kind: str) -> str:
         role = turn["role"]
         print(
             f"warning: unmodeled turn shape, passed through: role={role!r}"
-            f" -- extend {chatfs_sh.caller_location()}",
+            + f" -- extend {chatfs_sh.caller_location()}",
             file=sys.stderr,
         )
         return render_details("unmodeled", "❓", "Unrecognized turn", fenced_json(turn))

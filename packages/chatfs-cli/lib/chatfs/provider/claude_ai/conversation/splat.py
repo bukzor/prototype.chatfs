@@ -115,7 +115,7 @@ def warn_unmodeled_input_keys(name: str, tool_input: JsonObject, modeled: frozen
     if unmodeled:
         print(
             f"warning: unmodeled {name} tool_input keys, ignored: {sorted(unmodeled)}"
-            f" -- extend {chatfs_sh.caller_location()}",
+            + f" -- extend {chatfs_sh.caller_location()}",
             file=sys.stderr,
         )
 
@@ -359,7 +359,7 @@ def extract_text(content_blocks: Several[ContentBlock]) -> str:
                 # call"), just an unexpected position for it.
                 print(
                     "warning: tool_result with no preceding tool_use in this message;"
-                    f" rendering unfused -- see {chatfs_sh.caller_location()}",
+                    + f" rendering unfused -- see {chatfs_sh.caller_location()}",
                     file=sys.stderr,
                 )
                 pieces.append(render_tool_result(block))
@@ -367,7 +367,7 @@ def extract_text(content_blocks: Several[ContentBlock]) -> str:
                 kind = block["type"]
                 print(
                     f"warning: unmodeled content block type, passed through: {kind!r}"
-                    f" -- extend {chatfs_sh.caller_location()}",
+                    + f" -- extend {chatfs_sh.caller_location()}",
                     file=sys.stderr,
                 )
                 pieces.append(
@@ -394,14 +394,14 @@ def load_conversation_json(src: Path) -> JsonValue:
     """
     text = src.read_text()
     with parsing(src):
-        _, end = json.JSONDecoder().raw_decode(text)
+        end = json.JSONDecoder().raw_decode(text)[1]
         trailing = text[end:].strip()
         if not trailing:
             return typed_json.loads(text)
-        json.loads(trailing)  # raises if trailing isn't valid JSON on its own
+        _ = typed_json.loads(trailing)  # raises if trailing isn't valid JSON on its own
     print(
         f"warning: {src} has trailing JSON data after the first object "
-        f"({len(trailing)} bytes) -- using the first object, discarding the rest",
+        + f"({len(trailing)} bytes) -- using the first object, discarding the rest",
         file=sys.stderr,
     )
     return typed_json.loads(text[:end])

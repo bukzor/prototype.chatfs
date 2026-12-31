@@ -72,4 +72,4 @@ class DescribeCacheRoot:
 
     def it_asserts_the_root_ends_in_the_given_provider(self, tmp_path: Path):
         with pytest.raises(AssertionError):
-            cache_root(ProviderRoot(tmp_path / "claude-ai"), "chatgpt")
+            _ = cache_root(ProviderRoot(tmp_path / "claude-ai"), "chatgpt")

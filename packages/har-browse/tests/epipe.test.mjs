@@ -70,6 +70,7 @@ test("har-browse | head -n 1 exits cleanly", { timeout: 25000 }, async () => {
     { timeout: 20000 },
   );
 
+  assert.notEqual(stdout.trim(), "", `har-browse printed nothing; its stderr:\n${stderr}`);
   const parsed = JSON.parse(stdout.trim());
   assert.ok(Object.keys(parsed).length > 0, "first line parses as non-empty JSON");
   assert.doesNotMatch(stderr, /Error: write EPIPE/);
