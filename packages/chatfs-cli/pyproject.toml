@@ -5,6 +5,7 @@ description = "Lazy filesystem for chat conversations (claude.ai, ChatGPT)"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "claude-code-session",
     "python-typed-json",
 ]
 
@@ -78,6 +79,7 @@ python_functions = ["it_*", "test_*"]
 norecursedirs = ["*.egg", ".*", "build", "dist", "node_modules", "venv", "trash"]
 
 [tool.uv.sources]
+claude-code-session = { workspace = true }
 basedpyright-as-pyright = { git = "https://github.com/bukzor/basedpyright-as-pyright" }
 
 # Scoped to direct invocations rooted at this package (e.g. the
