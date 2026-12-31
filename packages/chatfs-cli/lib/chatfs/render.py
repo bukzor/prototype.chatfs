@@ -170,16 +170,15 @@ def number_turns(
     """
     order: list[tuple[str, int]] = []
     numbering: dict[str, tuple[int | None, int]] = {}
-    seq = 0
-
-    def walk(node: str, depth: int, branch_head: int | None, starts: bool) -> None:
-        nonlocal seq
+    # An explicit stack, not recursion: depth is the conversation's length.
+    pending: list[tuple[str, int, int | None, bool]] = [(root, 0, None, False)]
+    while pending:
+        node, depth, branch_head, starts = pending.pop()
         if node in turns:
-            head = seq if starts else branch_head
-            numbering[node] = (head, seq)
+            seq = len(order)
+            branch_head, starts = (seq if starts else branch_head), False
+            numbering[node] = (branch_head, seq)
             order.append((node, depth))
-            child_head, child_starts = head, False
-            seq += 1
         else:
             assert node == root, (
                 f"turn-less node {node!r} is not the root -- every non-root "
@@ -187,15 +186,13 @@ def number_turns(
                 "assert in render_tree; providers with legitimately turn-less "
                 "nodes repair theirs via normalize_turnless first)"
             )
-            child_head, child_starts = branch_head, starts
         primary = primary_of[node]
-        for c in children.get(node, []):
-            if c != primary:
-                walk(c, depth + 1, None, True)
+        dead = [c for c in children.get(node, []) if c != primary]
+        # last in, first out: the dead branches render first, in order
         if primary is not None:
-            walk(primary, depth, child_head, child_starts)
+            pending.append((primary, depth, branch_head, starts))
+        pending.extend((c, depth + 1, None, True) for c in reversed(dead))
 
-    walk(root, 0, None, False)
     return order, numbering
 
 

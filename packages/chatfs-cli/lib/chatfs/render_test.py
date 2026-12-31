@@ -99,3 +99,20 @@ class DescribeVersionStatus:
         tree, turns = normalize_turnless(tree, {"b": turn("b")}, turn)
         markdown, _ = render_tree(tree, turns)
         assert "*prior revisions: not captured*" in markdown, markdown
+
+
+class DescribeLongConversations:
+    def it_renders_a_line_longer_than_the_recursion_limit(self):
+        ids = [str(n) for n in range(5000)]
+        tree = ConversationTree(
+            root="root",
+            parent_of=dict(zip(ids, ["root", *ids])),
+            children={parent: [child] for parent, child in zip(["root", *ids], ids)},
+            created={node: float(n) for n, node in enumerate(ids)},
+            current=ids[-1],
+        )
+        turns = {node: Turn("user", "", f"messages/{node}.md", "hi") for node in ids}
+
+        _, count = render_tree(tree, turns)
+
+        assert count == len(ids)
