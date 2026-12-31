@@ -19,7 +19,7 @@ path all along.
 ## Partition vocabulary
 
 - **Provider** — a named adapter, addressed under the `provider`
-  partition (`provider claude …`). The segment is written, not elided:
+  partition (`provider claude-ai …`). The segment is written, not elided:
   that is what keeps a command's kebab name equal to its module path,
   and it leaves the bare `<noun> <verb>` names free for the
   provider-dispatching forms.
@@ -42,7 +42,7 @@ path all along.
   required to sit in a cache at all. Inferring a provider from those
   would be sound only by coincidence.
 - **Bare-noun driver** — the noun with no verb: runs that noun's whole
-  pipeline end to end with default arguments (`chatfs-provider-claude-index` is
+  pipeline end to end with default arguments (`chatfs-provider-claude-ai-index` is
   `index browse | index splat`).
 - **Fan-out driver** — a command with no provider segment that runs
   *every* provider's form of itself in turn (`chatfs-refresh`). Distinct
@@ -52,7 +52,7 @@ path all along.
 
 A verb may also apply to the `provider` partition itself, with no noun
 between, when its object is that provider's whole cache rather than any
-one artifact (`provider claude refresh`).
+one artifact (`provider claude-ai refresh`).
 
 ## Why explicit locators
 
@@ -69,8 +69,8 @@ index refreshed should not have to name the cache twice and remember
 which two verbs compose. The bare noun is that default: the shortest
 name in the family does the whole job.
 
-It also lands first in shell completion. `chatfs-provider-claude-index<TAB>`
-offers `chatfs-provider-claude-index` ahead of its own `-browse`/`-splat`
+It also lands first in shell completion. `chatfs-provider-claude-ai-index<TAB>`
+offers `chatfs-provider-claude-ai-index` ahead of its own `-browse`/`-splat`
 leaves, so the completion list opens with the command that finishes the
 task rather than with a stage.
 

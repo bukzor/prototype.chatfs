@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Splat claude index pages into per-chat storage.
+"""Splat claude-ai index pages into per-chat storage.
 
 Reads pages on stdin (one `{data: [...], has_more}` object per line; the
-output of `chatfs.provider.claude.pluck.pluck_index_pages`). For each
+output of `chatfs.provider.claude_ai.pluck.pluck_index_pages`). For each
 item, calls place_meta which:
 
     - writes $root/.data/$UUID/meta.json
@@ -14,7 +14,7 @@ stdout: one placement record per chat placed (jsonl) --
 splat emits. Deduplicated: a uuid already placed this run
 is re-written but not re-announced, so the line count matches the
 "placed N item(s)" summary. Feed it to whatever acts on a fresh
-index -- `jq -r .chat_dir | xargs -rL1 chatfs-provider-claude-conversation-path-browse`.
+index -- `jq -r .chat_dir | xargs -rL1 chatfs-provider-claude-ai-conversation-path-browse`.
 
 Pages overlap (the SPA re-fetches stable pages as the user scrolls), so
 duplicate uuids across pages are expected; last-write-wins.
@@ -23,8 +23,8 @@ import json
 
 import typed_json
 from chatfs.cli import extract_cache
-from chatfs.provider.claude import layout as claude_layout
-from chatfs.provider.claude.types import is_index_page
+from chatfs.provider.claude_ai import layout as claude_ai_layout
+from chatfs.provider.claude_ai.types import is_index_page
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.place import place_meta
 from chatfs.user_error import reports_user_errors
@@ -35,7 +35,7 @@ def main() -> None:
     import os
     import sys
 
-    root, rest = extract_cache(sys.argv[1:], os.environ, claude_layout.PROVIDER)
+    root, rest = extract_cache(sys.argv[1:], os.environ, claude_ai_layout.PROVIDER)
     if root is None or rest:
         print(f"usage: {sys.argv[0]} --cache <dir>", file=sys.stderr)
         sys.exit(2)
@@ -53,10 +53,10 @@ def main() -> None:
             placed = place_meta(
                 item["uuid"],
                 item["name"],
-                claude_layout.created_at(item["created_at"]),
+                claude_ai_layout.created_at(item["created_at"]),
                 item,
                 root,
-                updated=claude_layout.updated_at(item),
+                updated=claude_ai_layout.updated_at(item),
             )
             if uuid not in seen:
                 print(json.dumps(placed.record()))

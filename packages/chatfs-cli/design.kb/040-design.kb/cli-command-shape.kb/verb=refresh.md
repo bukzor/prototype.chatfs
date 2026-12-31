@@ -21,10 +21,10 @@ which chats are worth a click -- not the clicking.
 
 The scheme is noun-then-verb, and `refresh` breaks it: its object is
 the provider's whole cache, not one artifact the pipeline manipulates.
-Spelling it `provider claude cache refresh` would coin a `cache` noun
+Spelling it `provider claude-ai cache refresh` would coin a `cache` noun
 no other command takes, to restore a symmetry no reader was missing.
 The `provider` partition is the object here, and a verb applied
-directly to it reads correctly: *refresh the claude provider*.
+directly to it reads correctly: *refresh the claude-ai provider*.
 
 ## Why the bare name fans out instead of dispatching
 

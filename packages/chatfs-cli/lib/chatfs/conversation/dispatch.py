@@ -10,7 +10,7 @@ keeps this from becoming a second, drifting copy of each leaf's argv contract.
 from collections.abc import Sequence
 from urllib.parse import urlparse
 
-from chatfs.provider.registry import PROVIDERS, PROVIDER_BY_HOST
+from chatfs.provider.registry import PROVIDERS, PROVIDER_BY_HOST, module_for
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.place import resolve_chat_dir
 
@@ -44,7 +44,7 @@ def run_leaf(provider: str, leaf: str, argv: Sequence[str]) -> None:
     import sys
 
     _ = chatfs_sh.run(
-        [sys.executable, "-m", f"chatfs.provider.{provider}.conversation.{leaf}", *argv]
+        [sys.executable, "-m", module_for(provider, f"conversation.{leaf}"), *argv]
     )
 
 

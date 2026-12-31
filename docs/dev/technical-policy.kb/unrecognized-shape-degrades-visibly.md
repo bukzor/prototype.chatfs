@@ -4,7 +4,7 @@ The render-layer counterpart to
 `zero-data-loss-is-the-correctness-target.md`: that policy says capture
 fails loudly on its own invariants but a consumer may filter on read.
 This resolves what "filter on read" means when the render/splat layer
-meets a third-party shape it doesn't recognize — a claude content block
+meets a third-party shape it doesn't recognize — a claude-ai content block
 type, a chatgpt `content_type`, an AI Studio turn that's neither thought
 nor answer, any future provider's equivalent.
 
@@ -53,7 +53,7 @@ check, not a third-party-data check, and correctly still raises.
 
 Converted from raise to passthrough-plus-warn:
 
-- `claude/conversation/splat.py::extract_text` — unrecognized content
+- `claude_ai/conversation/splat.py::extract_text` — unrecognized content
   block type, and a `tool_result` with no preceding `tool_use` in the
   same message (rendered via the existing `render_tool_result`, since
   the shape is known even though the position is unexpected).

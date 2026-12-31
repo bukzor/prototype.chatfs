@@ -1,5 +1,5 @@
 """Shared per-message splat-stage rendering, factored out of the three
-provider splats (`chatfs.provider.{claude,chatgpt,aistudio}.conversation
+provider splats (`chatfs.provider.{claude_ai,chatgpt,aistudio}.conversation
 .splat`), which had each grown byte-for-byte copies.
 
 `fenced_json`/`render_details` render one raw message/turn's non-answer

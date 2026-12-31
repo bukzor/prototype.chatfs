@@ -2,7 +2,7 @@
 """Capture a claude.ai conversation by chat-dir address.
 
 Usage:
-    chatfs-provider-claude-conversation-path-browse <path-to-chat-dir-or-inside>
+    chatfs-provider-claude-ai-conversation-path-browse <path-to-chat-dir-or-inside>
 
 The argument resolves to a `.chat/$UUID/` directory (see
 chatfs.shell.place.resolve_chat_dir; need not exist yet). Its
@@ -18,9 +18,9 @@ Steps:
 """
 import typed_json
 from chatfs.layout import data_dir_of
-from chatfs.provider.claude import layout as claude_layout
-from chatfs.provider.claude.pluck import pluck_conversation
-from chatfs.provider.claude.types import is_index_item
+from chatfs.provider.claude_ai import layout as claude_ai_layout
+from chatfs.provider.claude_ai.pluck import pluck_conversation
+from chatfs.provider.claude_ai.types import is_index_item
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.capture import capture
 from chatfs.shell.place import resolve_chat_dir
@@ -41,7 +41,7 @@ def main() -> None:
     with parsing(meta_path):
         meta = typed_json.loads(meta_path.read_text())
     assert is_index_item(meta), meta
-    url = claude_layout.url_for(meta["uuid"])
+    url = claude_ai_layout.url_for(meta["uuid"])
 
     _ = capture(url, chat_dir, pluck_conversation)
 
@@ -49,7 +49,7 @@ def main() -> None:
         [
             sys.executable,
             "-m",
-            "chatfs.provider.claude.conversation.path_render",
+            "chatfs.provider.claude_ai.conversation.path_render",
             str(chat_dir),
         ],
     )

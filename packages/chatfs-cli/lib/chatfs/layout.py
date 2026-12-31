@@ -9,7 +9,7 @@ trees:
         conversation.json
         conversation.json.d/raw.json  # AI Studio only: pre-massage pluck
         cdp.jsonl
-        cdp.jsonl.d/index-pages.jsonl # chatgpt/claude only: cross-check dump
+        cdp.jsonl.d/index-pages.jsonl # chatgpt/claude-ai only: cross-check dump
     $root/.chat/$UUID/       # 100% derived -- THE staged/promoted unit
         chat.md
         messages/            # derived (splat output)

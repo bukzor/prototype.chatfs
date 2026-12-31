@@ -69,7 +69,7 @@ def load_stems(messages_dir: Path) -> dict[str, Stem]:
 
 def load_turns(messages_dir: Path, stems: dict[str, Stem]) -> dict[str, Turn]:
     """uuid → its Turn, for every message that rendered to a body. Headings
-    show date-to-the-minute wall-clock time (matching the claude renderer);
+    show date-to-the-minute wall-clock time (matching the claude-ai renderer);
     the full timestamp survives in the link."""
     turns: dict[str, Turn] = {}
     for uuid, s in stems.items():
@@ -158,7 +158,7 @@ def main() -> None:
     # missing entry would mean the stem-parsing above silently dropped a
     # message (e.g. a future field containing '.'), which would then vanish
     # from the tree instead of tripping a real splat/render bug. (Unlike
-    # claude's tree, most chatgpt nodes are legitimately bodiless -- system
+    # claude-ai's tree, most chatgpt nodes are legitimately bodiless -- system
     # placeholders, empty thought summaries -- so this checks .json coverage,
     # not .md coverage; `extract_text_content` raising on an unknown
     # content_type is what guards the .md side, at splat time.)

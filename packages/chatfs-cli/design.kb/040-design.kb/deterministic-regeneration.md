@@ -77,7 +77,7 @@ pointer. That search is also the shape a repair wants after a derivation
 change, since then no pointer describes where the views *should* have
 been — but that is a migration event, not a per-item one, which is the
 whole reason it stopped being the default path. Measured on a replayed
-1154-chat claude index: 93 s of searching per placement, 3 s of
+1154-chat claude-ai index: 93 s of searching per placement, 3 s of
 following pointers.
 
 This keeps the storage layer (`.chat/$UUID/`) authoritative — the only

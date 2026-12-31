@@ -70,7 +70,7 @@ see them.
 ## Where it lands
 
 Everything goes under the cache's provider subdirectory --
-`~/chats/claude/` for the commands above:
+`~/chats/claude-ai/` for the commands above:
 
 ```
 .chat/$UUID/
@@ -110,7 +110,7 @@ be told about.
 Re-render from bytes already captured (no browser, no network):
 
 ```bash
-chatfs-provider-claude-conversation-url-render --cache ~/chats https://claude.ai/chat/$UUID
+chatfs-provider-claude-ai-conversation-url-render --cache ~/chats https://claude.ai/chat/$UUID
 ```
 
 Pull many conversations — capture the sidebar index first, which lays down a
@@ -118,9 +118,9 @@ chat dir per conversation, then walk them (the commands below take a path
 instead of `--cache`; the path says both which cache and which provider):
 
 ```bash
-chatfs-provider-claude-index --cache ~/chats
-chatfs-conversation-path-browse ~/chats/claude/.chat/$UUID/
-chatfs-conversation-path-render ~/chats/claude/.chat/$UUID/
+chatfs-provider-claude-ai-index --cache ~/chats
+chatfs-conversation-path-browse ~/chats/claude-ai/.chat/$UUID/
+chatfs-conversation-path-render ~/chats/claude-ai/.chat/$UUID/
 ```
 
 Listing an index is per-provider — it's one account's sidebar — but the walk
@@ -132,20 +132,20 @@ The index command reports what it placed, one JSON object per chat —
 instead of filling in `$UUID` by hand:
 
 ```bash
-chatfs-provider-claude-index --cache ~/chats |
+chatfs-provider-claude-ai-index --cache ~/chats |
   jq -r .chat_dir |
   xargs -rL1 chatfs-conversation-path-browse
 ```
 
-`chatfs-provider-claude-index` is the two index stages joined for you. Run them
+`chatfs-provider-claude-ai-index` is the two index stages joined for you. Run them
 apart when you want to see or filter the pages in between — the browse
 stage emits one raw index page per line on stdout, which is large (most
 of it is per-conversation feature-flag settings), so pipe it somewhere
 rather than to a terminal:
 
 ```bash
-chatfs-provider-claude-index-browse --cache ~/chats | chatfs-provider-claude-index-splat --cache ~/chats
-chatfs-provider-claude-index-browse --cache ~/chats | jq -c '.data[] | {uuid, name, created_at}'
+chatfs-provider-claude-ai-index-browse --cache ~/chats | chatfs-provider-claude-ai-index-splat --cache ~/chats
+chatfs-provider-claude-ai-index-browse --cache ~/chats | jq -c '.data[] | {uuid, name, created_at}'
 ```
 
 Pull everything that changed recently — index each provider, then walk
@@ -158,7 +158,7 @@ chatfs-refresh --cache ~/chats 7
 or one provider at a time:
 
 ```bash
-chatfs-provider-claude-refresh --cache ~/chats 7
+chatfs-provider-claude-ai-refresh --cache ~/chats 7
 ```
 
 The number is days. Every capture still waits for **Done Capturing** —
@@ -185,7 +185,7 @@ Throw one away — moves the chat dir and its symlinks to the provider root's
 own `trash/`:
 
 ```bash
-chatfs-provider-claude-conversation-url-trash --cache ~/chats https://claude.ai/chat/$UUID
+chatfs-provider-claude-ai-conversation-url-trash --cache ~/chats https://claude.ai/chat/$UUID
 ```
 
 The repo carries captured fixtures at

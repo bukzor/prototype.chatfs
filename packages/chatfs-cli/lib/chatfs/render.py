@@ -347,7 +347,7 @@ def render_tree(tree: ConversationTree, turns: Mapping[str, Turn]) -> tuple[str,
     # Every node must have a rendered turn -- a missing one would silently
     # vanish from numbering, re:-chains, and reply lists; an extra one is a
     # turn the tree lost track of. Providers repair legitimate gaps before
-    # this point (claude: prune_bodiless_leaves; chatgpt: normalize_turnless).
+    # this point (claude-ai: prune_bodiless_leaves; chatgpt: normalize_turnless).
     assert set(turns) == set(tree.parent_of), set(turns) ^ set(tree.parent_of)
 
     turns = dict(turns)

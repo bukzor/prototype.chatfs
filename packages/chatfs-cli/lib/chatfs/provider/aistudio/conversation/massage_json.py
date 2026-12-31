@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Massage an AI Studio prompt's raw JSPB into a named JSON conversation doc.
 
-chatgpt and claude don't need this: their wire format is already keyed JSON,
+chatgpt and claude-ai don't need this: their wire format is already keyed JSON,
 so their `conversation.json` is the raw API response, verbatim. AI Studio's
 is JSPB (positional arrays) — a stage has to assign names before the result
-is "good" json, i.e. the same shape of thing chatgpt/claude get for free.
+is "good" json, i.e. the same shape of thing chatgpt/claude-ai get for free.
 
 Usage:
     chatfs-provider-aistudio-conversation-massage-json
@@ -14,7 +14,7 @@ JSPB array; chatfs.provider.aistudio.pluck.pluck_conversation already unwraps
 the ResolveDriveResource envelope). Plucking (picking this body out of the CDP
 capture) is a separate, earlier step; this script does not re-narrow the
 result to any subset (e.g. just turns) — it emits the whole named document,
-mirroring what chatgpt/claude already have whole.
+mirroring what chatgpt/claude-ai already have whole.
 
 Output (stdout): conversation.json — the complete named projection, not a
 partial guess: per design.kb/040-design.kb/no-partial-synthesis.md, a schema

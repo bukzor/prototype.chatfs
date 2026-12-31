@@ -24,8 +24,8 @@ Rust dispatcher (`design.kb/040-design.kb/package-division.md`).
 ## Command shape
 
 Commands are named `chatfs-provider-<provider>-<noun>-<verb>`, kebab-mapped from
-the module path (`chatfs.provider.claude.conversation.url_browse` →
-`chatfs-provider-claude-conversation-url-browse`); see
+the module path (`chatfs.provider.claude_ai.conversation.url_browse` →
+`chatfs-provider-claude-ai-conversation-url-browse`); see
 `design.kb/040-design.kb/cli-command-shape.md` for the vocabulary
 (noun, verb, locator sub-noun).
 
@@ -82,7 +82,7 @@ subprocesses (`design.kb/040-design.kb/driver-model.md`).
    `{id, title, chat_dir, view}`, the same shape for every provider.
 3. **`chatfs-provider-<p>-conversation-url-browse --cache $C <url>`** — captures
    one chat by URL: one browse trip yields both the conversation document
-   and (chatgpt/claude) an index page to derive `meta.json` from; places
+   and (chatgpt/claude-ai) an index page to derive `meta.json` from; places
    meta and delegates to path-render. Fails loudly if the sidebar didn't
    include the target.
 4. **`chatfs-provider-<p>-conversation-path-browse <chat-dir>`** — captures
@@ -113,7 +113,7 @@ regeneration is byte-deterministic; see
 packages/chatfs-cli/
 ├── pyproject.toml        # [project.scripts]: one per stage + driver
 └── lib/chatfs/
-    ├── provider/{claude,chatgpt,aistudio}/
+    ├── provider/{claude_ai,chatgpt,aistudio}/
     │   ├── conversation/ # url_browse, path_browse, *_render, splat, ...
     │   ├── index/        # browse, splat, __main__ (the driver)
     │   ├── layout.py     # provider-specific naming/url/time

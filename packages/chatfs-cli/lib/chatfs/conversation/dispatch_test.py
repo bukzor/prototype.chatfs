@@ -13,7 +13,7 @@ from chatfs.conversation.dispatch import (
 )
 from chatfs.provider.aistudio import layout as aistudio_layout
 from chatfs.provider.chatgpt import layout as chatgpt_layout
-from chatfs.provider.claude import layout as claude_layout
+from chatfs.provider.claude_ai import layout as claude_ai_layout
 from chatfs.provider.registry import PROVIDERS, PROVIDER_BY_HOST
 
 
@@ -21,7 +21,7 @@ class DescribeProviderForUrl:
     @pytest.mark.parametrize(
         ("url", "provider"),
         [
-            ("https://claude.ai/chat/abc-123", "claude"),
+            ("https://claude.ai/chat/abc-123", "claude-ai"),
             ("https://chatgpt.com/c/abc-123", "chatgpt"),
             ("https://aistudio.google.com/prompts/abc-123", "aistudio"),
         ],
@@ -35,7 +35,7 @@ class DescribeProviderForUrl:
         assert "gemini.google.com" in str(caught.value)
 
     def it_ignores_the_path_which_differs_per_provider(self):
-        assert provider_for_url("https://claude.ai/anything/at/all") == "claude"
+        assert provider_for_url("https://claude.ai/anything/at/all") == "claude-ai"
 
 
 class DescribeUrlIn:
@@ -64,12 +64,12 @@ class DescribeRegistry:
         built = (
             urlparse(aistudio_layout.url_for("some-id")).netloc,
             urlparse(chatgpt_layout.url_for("some-id")).netloc,
-            urlparse(claude_layout.url_for("some-id")).netloc,
+            urlparse(claude_ai_layout.url_for("some-id")).netloc,
         )
         assert tuple(PROVIDER_BY_HOST[host] for host in built) == (
             aistudio_layout.PROVIDER,
             chatgpt_layout.PROVIDER,
-            claude_layout.PROVIDER,
+            claude_ai_layout.PROVIDER,
         )
 
 
@@ -82,7 +82,7 @@ class DescribeProviderForPath:
     land on the same answer."""
 
     def it_reads_the_segment_from_a_chat_dir(self, tmp_path: Path):
-        assert provider_for_path(str(tmp_path / "claude/.chat" / UUID)) == "claude"
+        assert provider_for_path(str(tmp_path / "claude-ai/.chat" / UUID)) == "claude-ai"
 
     def it_reads_the_segment_from_a_path_inside_a_chat_dir(self, tmp_path: Path):
         inside = tmp_path / "chatgpt/.chat" / UUID / "messages/001.md"
@@ -92,13 +92,13 @@ class DescribeProviderForPath:
         assert provider_for_path(str(tmp_path / "aistudio/.data" / UUID)) == "aistudio"
 
     def it_follows_a_view_symlink_to_its_provider(self, tmp_path: Path):
-        chat_dir = tmp_path / "claude/.chat" / UUID
+        chat_dir = tmp_path / "claude-ai/.chat" / UUID
         chat_dir.mkdir(parents=True)
-        view = tmp_path / "claude/Created=2026/01/02"
+        view = tmp_path / "claude-ai/Created=2026/01/02"
         view.mkdir(parents=True)
         link = view / "Some Title"
         link.symlink_to(chat_dir)
-        assert provider_for_path(str(link)) == "claude"
+        assert provider_for_path(str(link)) == "claude-ai"
 
     def it_rejects_a_segment_that_names_no_provider(self, tmp_path: Path):
         with pytest.raises(AssertionError) as caught:

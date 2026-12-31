@@ -54,7 +54,7 @@ class DescribeLoadTurns:
             _ = (tmp_path / f"{stem}.md").write_text(body + "\n")
 
     def it_skips_a_turn_with_no_rendered_body(self, tmp_path: Path):
-        # mirrors claude's canceled-retry case: a .json with no .md is not a
+        # mirrors claude-ai's canceled-retry case: a .json with no .md is not a
         # turn to show, and here (no forking) it just isn't part of the chain
         self.write_turn(tmp_path, "000.user", role="user", seconds=1, body="hi")
         self.write_turn(tmp_path, "001.model", role="model", seconds=2, body=None)

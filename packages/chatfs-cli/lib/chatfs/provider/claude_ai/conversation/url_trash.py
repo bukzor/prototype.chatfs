@@ -3,7 +3,7 @@
 date-labelled subdir of the cache root's `trash/`.
 
 Usage:
-    chatfs-provider-claude-conversation-url-trash --cache <dir> <claude-url>
+    chatfs-provider-claude-ai-conversation-url-trash --cache <dir> <claude-url>
 
 Moves the chat dir itself plus any view symlinks that point into it. After
 moving each symlink, prunes the view-tree path upward, removing any
@@ -18,7 +18,7 @@ from datetime import datetime
 from pathlib import Path
 
 from chatfs.cli import extract_cache
-from chatfs.provider.claude.layout import PROVIDER, uuid_from_url
+from chatfs.provider.claude_ai.layout import PROVIDER, uuid_from_url
 from chatfs.shell import sh as chatfs_sh
 from chatfs.user_error import reports_user_errors
 

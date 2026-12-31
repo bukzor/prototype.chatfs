@@ -2,7 +2,7 @@
 """Capture a claude.ai conversation by URL.
 
 Usage:
-    chatfs-provider-claude-conversation-url-browse --cache <dir> <claude-url>
+    chatfs-provider-claude-ai-conversation-url-browse --cache <dir> <claude-url>
 
 Visiting `/chat/$UUID` also fires `/chat_conversations_v2` for the
 sidebar, so a recent chat's index item comes along with the browse.
@@ -35,9 +35,9 @@ import typed_json
 from typed_json import JsonObject
 from chatfs.cli import extract_cache
 from chatfs.layout import chat_dir_for
-from chatfs.provider.claude import layout as claude_layout
-from chatfs.provider.claude.pluck import pluck_conversation, pluck_index_pages
-from chatfs.provider.claude.types import IndexItem, is_index_item, is_index_page
+from chatfs.provider.claude_ai import layout as claude_ai_layout
+from chatfs.provider.claude_ai.pluck import pluck_conversation, pluck_index_pages
+from chatfs.provider.claude_ai.types import IndexItem, is_index_item, is_index_page
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.capture import capture, pluck
 from chatfs.shell.place import place_meta
@@ -93,13 +93,13 @@ def main() -> None:
     import os
     import sys
 
-    root, rest = extract_cache(sys.argv[1:], os.environ, claude_layout.PROVIDER)
+    root, rest = extract_cache(sys.argv[1:], os.environ, claude_ai_layout.PROVIDER)
     if root is None or len(rest) != 1:
         print(f"usage: {sys.argv[0]} --cache <dir> <claude-url>", file=sys.stderr)
         sys.exit(2)
     (url,) = rest
 
-    uuid = claude_layout.uuid_from_url(url)
+    uuid = claude_ai_layout.uuid_from_url(url)
 
     chat_dir = chat_dir_for(uuid, root)
     data_dir = capture(url, chat_dir, pluck_conversation)
@@ -121,22 +121,22 @@ def main() -> None:
         )
 
     meta = choose_meta(
-        uuid, read_meta(data_dir), item, _identity, claude_layout.PROVIDER
+        uuid, read_meta(data_dir), item, _identity, claude_ai_layout.PROVIDER
     )
     _ = place_meta(
         meta["uuid"],
         meta["name"],
-        claude_layout.created_at(meta["created_at"]),
+        claude_ai_layout.created_at(meta["created_at"]),
         meta,
         root,
-        updated=claude_layout.updated_at(meta),
+        updated=claude_ai_layout.updated_at(meta),
     )
 
     _ = chatfs_sh.run(
         [
             sys.executable,
             "-m",
-            "chatfs.provider.claude.conversation.path_render",
+            "chatfs.provider.claude_ai.conversation.path_render",
             str(chat_dir),
         ],
     )

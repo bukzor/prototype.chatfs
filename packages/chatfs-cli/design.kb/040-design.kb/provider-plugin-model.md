@@ -8,7 +8,7 @@ why:
 The parent `docs/dev/design.kb/040-design.kb/provider-plugin-model.md`
 states the abstract shape (a provider defines locator parsing, artifact
 placement, BB1/BB2/BB3 invocation, staleness, mount layout). This entry
-records what building chatgpt, claude, and AI Studio side by side actually
+records what building chatgpt, claude-ai, and AI Studio side by side actually
 showed about where the provider/universal boundary falls — the extraction
 landed 2026-07-05 as `chatfs_layout.py` + `chatfs_render.py` (since the
 2026-07-19 module-shape refactor: `chatfs/layout.py` +
@@ -70,7 +70,7 @@ def capture(url, chat_dir) -> Path:
 
 **Genuinely provider-only** (stays out of the shared lib entirely):
 - AI Studio's `index_item()` — synthesizes an `IndexItem` from positional
-  JSPB, since JSPB has no native keyed dict to echo (chatgpt/claude get
+  JSPB, since JSPB has no native keyed dict to echo (chatgpt/claude-ai get
   `IndexItem` for free from their already-keyed wire format).
 - Each provider's extractor (HAR-pluck, CDP+pluck, JSONL-read) and content
   splat — genuinely different wire formats, the opaque-extractor boundary

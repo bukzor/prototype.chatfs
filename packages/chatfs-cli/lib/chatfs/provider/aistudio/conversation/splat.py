@@ -14,11 +14,11 @@ when an output-dir argument is given (only `messages/` is
 cleared/recreated -- sibling content in an explicit output-dir, e.g. a
 caller-placed `.data` symlink, is left alone). The .json carries the
 raw turn object; the .md carries the rendered content. Mirrors the
-claude splat's directory shape so the two providers read side-by-side.
+claude-ai splat's directory shape so the two providers read side-by-side.
 
 Scope: user prompts and model answers pass their text through; model
 `thought` turns render as a collapsible `<details type="thinking">`
-section (the `type` attribute matches the claude side, keeping reasoning
+section (the `type` attribute matches the claude-ai side, keeping reasoning
 greppable across providers). A turn this parser doesn't recognize --
 role neither `user` nor `model`, or a model turn that's neither thought
 nor answer -- renders as a raw-JSON `<details type="unmodeled">` rather
@@ -27,7 +27,7 @@ in the .json regardless.
 
 Turns carry a `createTime` but no unique id, and user/thought turns can
 share a timestamp, so basenames lead with the turn index (zero-padded,
-document order) rather than claude's `{ts}.{uuid}`.
+document order) rather than claude-ai's `{ts}.{uuid}`.
 """
 
 import json

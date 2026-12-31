@@ -73,7 +73,7 @@ from being one.
 ## Decided against: converting splat/render delegation to in-process calls
 
 Splat and render are each factored into an importable, testable pure
-function (`chatfs.provider.claude.conversation.splat.splat`,
+function (`chatfs.provider.claude_ai.conversation.splat.splat`,
 `...render.render_chat_dir`; `path_render.path_render` the same, one
 level up) — but the orchestrators that chain them
 (`path_browse`/`url_browse`/`url_render` → `path_render` → `splat`/

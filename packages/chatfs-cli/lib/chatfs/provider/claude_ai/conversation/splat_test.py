@@ -2,8 +2,8 @@
 
 from typing import cast
 
-from chatfs.provider.claude.conversation.splat import extract_text
-from chatfs.provider.claude.types import (
+from chatfs.provider.claude_ai.conversation.splat import extract_text
+from chatfs.provider.claude_ai.types import (
     ContentBlock,
     TextBlock,
     TokenBudgetBlock,

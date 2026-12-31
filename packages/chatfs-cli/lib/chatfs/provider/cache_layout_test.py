@@ -29,8 +29,8 @@ from typed_json import JsonValue
 from chatfs.cli import CACHE_ENV_VAR
 from chatfs.provider.aistudio.index import browse as aistudio_browse
 from chatfs.provider.chatgpt.index import browse as chatgpt_browse
-from chatfs.provider.claude.index import browse as claude_browse
-from chatfs.provider.registry import PROVIDERS
+from chatfs.provider.claude_ai.index import browse as claude_ai_browse
+from chatfs.provider.registry import PROVIDERS, module_for
 
 STUB_BIN = Path(__file__).with_suffix("")
 """Holds the `har-browse` the tests put first on PATH."""
@@ -83,8 +83,8 @@ class Provider(NamedTuple):
 
 
 CLAUDE = Provider(
-    name="claude",
-    browse_url=claude_browse.URL,
+    name="claude-ai",
+    browse_url=claude_ai_browse.URL,
     response_url="https://claude.ai/api/organizations/org/chat_conversations_v2?limit=30",
     index_body={
         "data": [
@@ -241,7 +241,7 @@ class DescribeProviderCache:
         cache = prepare(provider, tmp_path, monkeypatch)
 
         stdout = run_command(
-            f"chatfs.provider.{provider.name}.index", "--cache", str(cache)
+            module_for(provider.name, "index"), "--cache", str(cache)
         )
 
         assert [json.loads(line)["id"] for line in stdout.splitlines()] == [
@@ -260,7 +260,7 @@ class DescribeProviderCache:
         cache = prepare(provider, tmp_path, monkeypatch)
 
         _ = run_command(
-            f"chatfs.provider.{provider.name}.refresh",
+            module_for(provider.name, "refresh"),
             "--cache",
             str(cache),
             REFRESH_DAYS,

@@ -31,7 +31,7 @@ once for the index record matching `.id == $UUID`). See
 ## AI Studio divergence
 
 `chatfs.provider.aistudio.conversation.url_browse` follows the same
-capture-and-pluck shape, but two things differ from chatgpt/claude:
+capture-and-pluck shape, but two things differ from chatgpt/claude-ai:
 
 - **An extra file and stage.** AI Studio's wire format is JSPB (positional
   arrays), not native keyed JSON, so pluck's output isn't yet "good" —
@@ -39,7 +39,7 @@ capture-and-pluck shape, but two things differ from chatgpt/claude:
   scratch under the eventual contract file's `.d/` sibling — see
   `path-ownership.md`), then
   `chatfs.provider.aistudio.conversation.massage_json`
-  names it into `conversation.json`. chatgpt/claude have no `.raw.json`:
+  names it into `conversation.json`. chatgpt/claude-ai have no `.raw.json`:
   their pluck output is already the final shape.
 - **No incidental-index capture.** There's no reverse-engineered AI Studio
   index endpoint yet (see the parity-ladder todo.kb), so there's nothing to

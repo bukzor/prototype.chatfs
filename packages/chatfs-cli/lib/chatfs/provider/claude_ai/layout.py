@@ -1,4 +1,4 @@
-"""Provider adapter for the claude mockup — pure claude-shaped knowledge:
+"""Provider adapter for the claude-ai mockup — pure claude-shaped knowledge:
 URL <-> uuid conversion and index timestamp parsing. See chatfs.layout for
 the shared storage/view-tree vocabulary and chatfs.shell.{capture,place}
 for the side-effecting operations built on it.
@@ -8,14 +8,14 @@ from datetime import datetime
 from typing import Final
 from urllib.parse import urlparse
 
-from chatfs.provider.claude.types import IndexItem
+from chatfs.provider.claude_ai.types import IndexItem
 
 
 HOST: Final = "claude.ai"
 """The web host this provider serves conversations from -- the half of a
 URL that identifies which provider a link belongs to."""
 
-PROVIDER: Final = "claude"
+PROVIDER: Final = "claude-ai"
 """This provider's path segment under a cache root (`chatfs.cli.extract_cache`)."""
 
 
@@ -30,7 +30,7 @@ def uuid_from_url(url: str) -> str:
 
 
 def created_at(value: str) -> datetime:
-    """Parse claude's created_at.
+    """Parse claude-ai's created_at.
 
     Claude's index returns `created_at` as an ISO 8601 string only;
     no epoch-float variant to handle.
@@ -39,7 +39,7 @@ def created_at(value: str) -> datetime:
 
 
 def updated_at(item: IndexItem) -> datetime | None:
-    """When claude last changed this conversation, per its index.
+    """When claude-ai last changed this conversation, per its index.
 
     None when the item omits `updated_at` -- an answer of "can't judge
     this one", never a crash, since the field isn't guaranteed by the

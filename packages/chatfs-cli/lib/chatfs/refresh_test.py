@@ -97,6 +97,6 @@ class DescribeMain:
         assert spawned == [
             "chatfs.provider.aistudio.refresh",
             "chatfs.provider.chatgpt.refresh",
-            "chatfs.provider.claude.refresh",
+            "chatfs.provider.claude_ai.refresh",
         ]
         assert "chatgpt: FAILED" in capsys.readouterr().err

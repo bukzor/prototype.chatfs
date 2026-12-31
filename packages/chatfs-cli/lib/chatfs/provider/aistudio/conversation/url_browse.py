@@ -4,20 +4,20 @@
 Usage:
     chatfs-provider-aistudio-conversation-url-browse --cache <dir> <aistudio-url>
 
-Unlike chatgpt/claude, there's no separate index endpoint to derive
+Unlike chatgpt/claude-ai, there's no separate index endpoint to derive
 meta.json from yet (ListPrompts hasn't been reverse-engineered — see
 .claude/todo.kb/2026-06-20-000-aistudio-provider-parity-ladder.md). AI
 Studio's single ResolveDriveResource RPC carries both identity
 (name/title/created, via chatfs.provider.aistudio.layout.index_item)
 and turn content in the same body, so there's no incidental-capture
-cross-check to do here (contrast chatgpt/claude's find_index_item):
+cross-check to do here (contrast chatgpt/claude-ai's find_index_item):
 place_meta derives straight from the same capture that becomes
 conversation.json.
 
 Steps:
     1. browse $url -> .data/$id/cdp.jsonl
     2. conversation pluck -> .data/$id/conversation.json.d/raw.json (raw JSPB array)
-    3. massage -> .data/$id/conversation.json (named, matches chatgpt/claude shape)
+    3. massage -> .data/$id/conversation.json (named, matches chatgpt/claude-ai shape)
     4. place_meta from the raw doc (writes meta.json, view dir-symlink)
     5. delegate to path_render
 """

@@ -14,6 +14,7 @@ bulky.
 """
 from chatfs.cli import cache_root, extract_cache
 from chatfs.provider.aistudio.layout import PROVIDER
+from chatfs.provider.registry import module_for
 from chatfs.shell import sh as chatfs_sh
 from chatfs.user_error import reports_user_errors
 
@@ -30,8 +31,8 @@ def main() -> None:
     cache = cache_root(root, PROVIDER)
 
     chatfs_sh.pipe(
-        chatfs_sh.stage(f"chatfs.provider.{PROVIDER}.index.browse", cache),
-        chatfs_sh.stage(f"chatfs.provider.{PROVIDER}.index.splat", cache),
+        chatfs_sh.stage(module_for(PROVIDER, "index.browse"), cache),
+        chatfs_sh.stage(module_for(PROVIDER, "index.splat"), cache),
     )
 
 

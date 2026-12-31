@@ -30,7 +30,7 @@ def stem(uuid: str, role: str, content_type: str = "text") -> Stem:
 class DescribeBuildTree:
     def it_extracts_floating_point_create_time_for_tie_breaking(self):
         # chatgpt's create_time is unix-epoch float (sub-second precision), unlike
-        # claude's second-truncated ISO string -- a genuine tie is the same float
+        # claude-ai's second-truncated ISO string -- a genuine tie is the same float
         conversation: Conversation = {
             "mapping": {
                 "p": node(None, ["x", "y"], create_time=1000.0),

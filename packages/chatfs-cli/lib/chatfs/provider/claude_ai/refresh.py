@@ -2,7 +2,7 @@
 """Refresh the claude.ai cache: index it, then capture what changed.
 
 Usage:
-    chatfs-provider-claude-refresh [--cache <dir>] <days>
+    chatfs-provider-claude-ai-refresh [--cache <dir>] <days>
 
 Runs `index`, keeps the chats claude.ai says changed within the last
 `<days>`, and captures the ones whose local capture predates that
@@ -15,7 +15,7 @@ Exits 3 when the captured index doesn't reach back past the window,
 before opening anything.
 """
 from chatfs.cli import cache_root, extract_cache
-from chatfs.provider.claude.layout import PROVIDER
+from chatfs.provider.claude_ai.layout import PROVIDER
 from chatfs.refresh import day_count
 from chatfs.shell.refresh import refresh_provider
 from chatfs.user_error import reports_user_errors

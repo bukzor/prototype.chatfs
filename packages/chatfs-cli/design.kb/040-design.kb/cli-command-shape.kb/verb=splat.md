@@ -19,7 +19,7 @@ and has since expired -- see `package-division.md`):
 - `chatgpt conversation splat` — invoked by `chatgpt conversation path
   render`. Splats `.data/conversation.json` into `messages/` and
   `conversations/` subtrees before the bare-leaf render walks the
-  result, same as claude/aistudio's conversation splat.
+  result, same as claude-ai/aistudio's conversation splat.
 
 The verb is shape-of-operation, not shape-of-input: index splat reads
 jsonl-of-pages-from-stdin; conversation splat reads a single JSON file.

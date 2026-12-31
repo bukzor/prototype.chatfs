@@ -14,8 +14,8 @@ from chatfs.provider.aistudio import layout as aistudio_layout
 from chatfs.provider.aistudio.types import IndexItem as AistudioIndexItem
 from chatfs.provider.chatgpt import layout as chatgpt_layout
 from chatfs.provider.chatgpt.types import IndexItem as ChatgptIndexItem
-from chatfs.provider.claude import layout as claude_layout
-from chatfs.provider.claude.types import IndexItem as ClaudeIndexItem
+from chatfs.provider.claude_ai import layout as claude_ai_layout
+from chatfs.provider.claude_ai.types import IndexItem as ClaudeIndexItem
 
 
 class DescribeProviderConstant:
@@ -23,8 +23,8 @@ class DescribeProviderConstant:
         assert (
             aistudio_layout.PROVIDER,
             chatgpt_layout.PROVIDER,
-            claude_layout.PROVIDER,
-        ) == ("aistudio", "chatgpt", "claude")
+            claude_ai_layout.PROVIDER,
+        ) == ("aistudio", "chatgpt", "claude-ai")
 
 
 class DescribeUpdatedAt:
@@ -40,7 +40,7 @@ class DescribeUpdatedAt:
                 created_at="2026-07-17T02:00:00.000000Z",
                 updated_at="2026-07-17T02:22:13.883559Z",
             )
-            assert claude_layout.updated_at(item) == datetime(
+            assert claude_ai_layout.updated_at(item) == datetime(
                 2026, 7, 17, 2, 22, 13, 883559, tzinfo=timezone.utc
             )
 
@@ -48,7 +48,7 @@ class DescribeUpdatedAt:
             item = ClaudeIndexItem(
                 uuid="abc123", name="Hello", created_at="2026-07-17T02:00:00.000000Z"
             )
-            assert claude_layout.updated_at(item) is None
+            assert claude_ai_layout.updated_at(item) is None
 
     class WhenChatgpt:
         def it_parses_the_iso_8601_update_time(self):

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Render a claude conversation from already-captured artifacts.
+"""Render a claude-ai conversation from already-captured artifacts.
 
 Usage:
-    chatfs-provider-claude-conversation-path-render <path-to-chat-dir-or-inside>
+    chatfs-provider-claude-ai-conversation-path-render <path-to-chat-dir-or-inside>
 
 Prerequisites in the resolved chat dir's `.data/$UUID/` twin:
     meta.json           — placed by index splat or url browse
@@ -16,7 +16,7 @@ docstring for the mechanism; `staged` takes data_dir's write lock
 itself (from chatfs.shell.locks, reentrant), so no separate lock
 acquisition is needed here.
 
-Splat and render run as subprocesses (`python -m chatfs.provider.claude
+Splat and render run as subprocesses (`python -m chatfs.provider.claude_ai
 .conversation.{splat,render}`), not in-process imports, deliberately —
 see `design.kb/040-design.kb/driver-model.md`: every pipeline-stage
 boundary stays crossable only through argv/stdio, so the CLI-shaped
@@ -56,7 +56,7 @@ def path_render(chat_dir: Path) -> None:
             [
                 sys.executable,
                 "-m",
-                "chatfs.provider.claude.conversation.splat",
+                "chatfs.provider.claude_ai.conversation.splat",
                 str(conversation),
                 str(tmp),
             ],
@@ -69,7 +69,7 @@ def path_render(chat_dir: Path) -> None:
                 [
                     sys.executable,
                     "-m",
-                    "chatfs.provider.claude.conversation.render",
+                    "chatfs.provider.claude_ai.conversation.render",
                     str(tmp),
                 ],
                 stdout=f,

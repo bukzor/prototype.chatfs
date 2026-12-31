@@ -1,4 +1,4 @@
-"""Wire knowledge for claude's conversation/index pluck: URL patterns and
+"""Wire knowledge for claude-ai's conversation/index pluck: URL patterns and
 the CDP-response filters built on chatfs.pluck's shared skeleton.
 """
 

@@ -314,14 +314,14 @@ def extract_text_content(raw: JsonObj) -> str | None:
     A node with no `message` or no `content` legitimately has nothing to
     render (e.g. the root node). But once a `content_type` is present, an
     unrecognized one renders as a raw-JSON `<details type="unmodeled">`
-    rather than vanishing or crashing the render — mirrors claude's
+    rather than vanishing or crashing the render — mirrors claude-ai's
     `extract_text` for unknown block types: the export format is a third
     party's and unversioned, so a fresh content_type is expected drift.
 
     Reasoning (`thoughts`, `reasoning_recap`) and tool content (`code`,
     `execution_output`, tool-role search metadata) render inside a
     collapsible `<details type="thinking"|"tool_call">`, matching
-    claude/aistudio's splat — so `grep 'type="thinking"'` finds every
+    claude-ai/aistudio's splat — so `grep 'type="thinking"'` finds every
     provider's reasoning instead of silently missing chatgpt's bare
     markdown. `multimodal_text` (mixed image/string parts) renders like
     `text`: verbatim, no `<details>` wrapper, since it's a real user turn.

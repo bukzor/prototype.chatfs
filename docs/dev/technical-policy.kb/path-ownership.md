@@ -32,7 +32,7 @@ the caller (2026-08-28). One `--cache ~/chats` therefore serves every
 provider, and `$CHATFS_CACHE` is settable once rather than per-provider.
 The cache and the provider root are different things, and only the cache
 is nameable on the command line: passing a provider root to `--cache`
-nests a second one inside it (`~/chats/claude/claude/`).
+nests a second one inside it (`~/chats/claude-ai/claude-ai/`).
 
 Besides `.chat/`, `.data/`, and the view tree below, the root carries
 `trash/` — the url-trash verb's destination (`trash/$TIMESTAMP/`, chat
@@ -57,7 +57,7 @@ business, not a cross-stage contract.
 | `.data/conversation.json` | capture | splat | The canonical plucked conversation document — splat's sole input. Capture is not always a single step to produce it (some sources need an internal normalization pass first); that intermediate step is scratch, below, not a second contract name. |
 | `.data/cdp.jsonl` | capture | — | Raw captured network exhaust; kept for inspectability and recovery, not read by any later stage in the ordinary path. |
 
-**Verbatim is the contract, not an oversight.** Most of a claude index
+**Verbatim is the contract, not an oversight.** Most of a claude-ai index
 entry's bytes are per-conversation feature-flag `settings` (~74%, mostly
 `enabled_mcp_tools`), so a cache runs several times larger than its
 identity fields need. Filtering would mean parsing a structure nothing
@@ -76,7 +76,7 @@ reservation costs nothing for contract files that never need scratch.
 Same pattern as `/etc/apt/sources.list.d/`; applies wherever a top-level
 contract name exists, not just here. Implemented 2026-07-15: AI Studio's
 pre-normalization pluck lives at `conversation.json.d/raw.json`;
-chatgpt/claude's incidental-capture cross-check dump lives at
+chatgpt/claude-ai's incidental-capture cross-check dump lives at
 `cdp.jsonl.d/index-pages.jsonl`.
 
 The same `.data/` idiom recurs one level up, at the provider root:

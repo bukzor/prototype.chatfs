@@ -14,8 +14,8 @@ import chatfs.provider.aistudio.index.__main__ as aistudio_index
 import chatfs.provider.aistudio.refresh as aistudio_refresh
 import chatfs.provider.chatgpt.index.__main__ as chatgpt_index
 import chatfs.provider.chatgpt.refresh as chatgpt_refresh
-import chatfs.provider.claude.index.__main__ as claude_index
-import chatfs.provider.claude.refresh as claude_refresh
+import chatfs.provider.claude_ai.index.__main__ as claude_ai_index
+import chatfs.provider.claude_ai.refresh as claude_ai_refresh
 from chatfs.shell import sh as chatfs_sh
 
 
@@ -24,13 +24,13 @@ class Command(Protocol):
 
 
 INDEX_DRIVERS: Sequence[tuple[Command, str]] = (
-    (claude_index, "claude"),
+    (claude_ai_index, "claude-ai"),
     (chatgpt_index, "chatgpt"),
     (aistudio_index, "aistudio"),
 )
 
 REFRESH_LEAVES: Sequence[tuple[Command, str]] = (
-    (claude_refresh, "claude"),
+    (claude_ai_refresh, "claude-ai"),
     (chatgpt_refresh, "chatgpt"),
     (aistudio_refresh, "aistudio"),
 )

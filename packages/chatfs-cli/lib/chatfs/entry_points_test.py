@@ -87,8 +87,8 @@ def mains_missing_reports_user_errors() -> list[str]:
 class DescribeCommandFor:
     def it_joins_module_segments_with_dashes(self):
         assert (
-            command_for("chatfs.provider.claude.conversation.url_browse")
-            == "chatfs-provider-claude-conversation-url-browse"
+            command_for("chatfs.provider.claude_ai.conversation.url_browse")
+            == "chatfs-provider-claude-ai-conversation-url-browse"
         )
 
     def it_names_a_bare_noun_driver_for_its_noun(self):

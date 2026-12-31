@@ -11,12 +11,21 @@ from typing import Final
 
 from chatfs.provider.aistudio import layout as aistudio_layout
 from chatfs.provider.chatgpt import layout as chatgpt_layout
-from chatfs.provider.claude import layout as claude_layout
+from chatfs.provider.claude_ai import layout as claude_ai_layout
 
 PROVIDER_BY_HOST: Final = {
     aistudio_layout.HOST: aistudio_layout.PROVIDER,
     chatgpt_layout.HOST: chatgpt_layout.PROVIDER,
-    claude_layout.HOST: claude_layout.PROVIDER,
+    claude_ai_layout.HOST: claude_ai_layout.PROVIDER,
 }
 
 PROVIDERS: Final = frozenset(PROVIDER_BY_HOST.values())
+
+
+def module_for(provider: str, leaf: str) -> str:
+    """The module behind one of `provider`'s commands.
+
+    A provider is named as the user types it (`claude-ai`), and Python
+    can't spell that dash.
+    """
+    return f"chatfs.provider.{provider.replace('-', '_')}.{leaf}"

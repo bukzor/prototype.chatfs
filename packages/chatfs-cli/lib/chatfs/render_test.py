@@ -1,5 +1,5 @@
 """Tests for the shared turn-less tree repair; the render pipeline itself is
-pinned end-to-end by the claude renderer's golden test."""
+pinned end-to-end by the claude-ai renderer's golden test."""
 
 from chatfs.render import ConversationTree, Turn, normalize_turnless, render_tree
 

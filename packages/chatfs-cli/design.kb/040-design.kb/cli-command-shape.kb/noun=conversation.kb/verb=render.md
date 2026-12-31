@@ -107,7 +107,7 @@ markdown out); each provider renderer reduces its wire shape to that
 seam, repairing its legitimately turn-less nodes first — chatgpt via
 `normalize_turnless` (drop turn-less leaves, splice pass-throughs,
 materialize a synthetic heading at a turn-less fork so fork facts always
-have a numbered anchor), claude via the narrower `prune_bodiless_leaves`.
+have a numbered anchor), claude-ai via the narrower `prune_bodiless_leaves`.
 
 The orchestrator forms prepare inputs and place outputs. `path render`
 purges non-captured content (allowlist `{.data}`), splats

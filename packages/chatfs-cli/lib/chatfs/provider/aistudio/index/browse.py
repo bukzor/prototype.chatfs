@@ -8,7 +8,7 @@ stdout: one index entry per line (jsonl) — pluck flattens every
 ListPrompts response it sees, so this catches as many pages as
 har-browse's session actually triggers. This account's 42 prompts fit
 one page, so a scroll-triggered second page is unverified here — same
-har-browse "wait until has_more=false" gap tracked for claude (todo.md).
+har-browse "wait until has_more=false" gap tracked for claude-ai (todo.md).
 """
 from chatfs.cli import extract_cache
 from chatfs.layout import DATA_DIR_NAME

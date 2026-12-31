@@ -69,12 +69,12 @@ def day_count(rest: Sequence[str]) -> int | None:
 def main() -> None:
     import sys
 
-    from chatfs.provider.registry import PROVIDERS
+    from chatfs.provider.registry import PROVIDERS, module_for
     from chatfs.shell import sh as chatfs_sh
 
     failed: list[str] = []
     for provider in sorted(PROVIDERS):
-        module = f"chatfs.provider.{provider}.refresh"
+        module = module_for(provider, "refresh")
         try:
             _ = chatfs_sh.run([sys.executable, "-m", module, *sys.argv[1:]])
         except UserError as error:

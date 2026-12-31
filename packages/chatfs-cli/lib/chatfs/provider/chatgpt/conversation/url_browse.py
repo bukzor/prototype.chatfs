@@ -13,7 +13,7 @@ browse-incidental-capture.md, "Which meta.json wins".
 
 When the sidebar has the chat, a second cross-check asserts that the
 identity fields agree across the two endpoints (null-tolerant) —
-catches schema drift if either side ever changes shape. Unlike claude,
+catches schema drift if either side ever changes shape. Unlike claude-ai,
 where the conversation doc and index item share literal key names and
 representations, chatgpt's conversation doc names the id field
 `conversation_id` (not `id`) and carries `create_time` as a unix float
@@ -34,7 +34,7 @@ Steps:
     8. delegate to path_render
 
 Captures are written directly into `.data/$UUID/` — no temp staging
-(matches claude's `capture()` policy). If a later step fails, the
+(matches claude-ai's `capture()` policy). If a later step fails, the
 captures remain there for inspection.
 """
 from pathlib import Path

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a claude conversation to readable markdown on stdout.
+"""Render a claude-ai conversation to readable markdown on stdout.
 
 The fork-fact notation -- what the output guarantees a reader, including
 excerpt readers -- is specified and implemented in `chatfs.render`; this
@@ -8,7 +8,7 @@ all-zero root sentinel, and repair of bodiless canceled retries (dropped if
 a dead end, spliced out of the tree if the user continued past one).
 
 Usage:
-    chatfs-provider-claude-conversation-render <path-to-chat-dir-or-inside>
+    chatfs-provider-claude-ai-conversation-render <path-to-chat-dir-or-inside>
 
 Reads `conversation.json` via `chat_dir/.data` (the inspection symlink
 to `.data/$UUID/`), not by computing that path directly -- path_render
@@ -25,11 +25,11 @@ from datetime import datetime
 from pathlib import Path
 
 from chatfs.layout import DATA_DIR_NAME
-from chatfs.provider.claude.conversation.splat import (
+from chatfs.provider.claude_ai.conversation.splat import (
     extract_text,
     load_conversation_json,
 )
-from chatfs.provider.claude.types import ChatMessage, Several, is_conversation
+from chatfs.provider.claude_ai.types import ChatMessage, Several, is_conversation
 from chatfs.render import ConversationTree, Turn, render_tree
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.place import resolve_chat_dir
@@ -108,7 +108,7 @@ def has_body(msg: ChatMessage, rendered: Container[str]) -> bool:
 def normalize_bodiless_nodes(
     chat_messages: Several[ChatMessage], rendered: Container[str]
 ) -> Several[ChatMessage]:
-    """Repair claude's legitimately turn-less nodes -- a `user_canceled` retry
+    """Repair claude-ai's legitimately turn-less nodes -- a `user_canceled` retry
     that emitted nothing, per `has_body`. A turn-less leaf is dropped --
     nothing to show, no fork to anchor. A turn-less node with exactly one
     child is spliced out, its child reparented to its own parent, so a

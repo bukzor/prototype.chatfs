@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Splat a claude conversation JSON into a `messages/` directory.
+"""Splat a claude-ai conversation JSON into a `messages/` directory.
 
 Input: path to conversation.json (the plucked
 `/chat_conversations/{id}?…` response body).
@@ -34,7 +34,7 @@ import typed_json
 from typed_json import JsonObject, JsonValue
 from chatfs.layout import safe_filename
 from chatfs.splat import fenced_json, render_details
-from chatfs.provider.claude.types import (
+from chatfs.provider.claude_ai.types import (
     ChatMessage,
     ContentBlock,
     Several,

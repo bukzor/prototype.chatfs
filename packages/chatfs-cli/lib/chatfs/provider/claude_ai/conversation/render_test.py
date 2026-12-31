@@ -6,13 +6,13 @@ from textwrap import dedent
 
 import pytest
 
-from chatfs.provider.claude.conversation.render import (
+from chatfs.provider.claude_ai.conversation.render import (
     build_tree,
     load_turns,
     normalize_bodiless_nodes,
     render_conversation,
 )
-from chatfs.provider.claude.types import ChatMessage, ContentBlock, Several
+from chatfs.provider.claude_ai.types import ChatMessage, ContentBlock, Several
 from chatfs.render import Turn, live_ancestors, primary_child
 
 
@@ -81,7 +81,7 @@ class DescribeNormalizeBodilessNodes:
 
 class DescribePrimaryChild:
     def it_breaks_creation_time_ties_toward_the_last_sibling(self):
-        # equal timestamps happen at claude's second resolution; "latest" then
+        # equal timestamps happen at claude-ai's second resolution; "latest" then
         # means the one the source listed later
         assert primary_child(["a", "b"], set[str](), {"a": 1.0, "b": 1.0}) == "b"
 

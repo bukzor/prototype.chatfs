@@ -28,7 +28,7 @@ index actually acts on; re-emitting the provider's index pages would
 just be `tee` of the bulkiest thing in the pipeline.
 
 Identity is the normalized pair `place_meta` already takes, not the
-provider's own field names (claude's `uuid`/`name`, chatgpt's
+provider's own field names (claude-ai's `uuid`/`name`, chatgpt's
 `id`/`title`, AI Studio's synthesized pair). One `jq` works against
 every provider's stream.
 

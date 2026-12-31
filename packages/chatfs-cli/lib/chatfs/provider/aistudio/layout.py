@@ -44,7 +44,7 @@ def capture(url: str, chat_dir: Path) -> Path:
     """Browse $url and pluck the raw JSPB doc — massage is a separate stage.
 
     `conversation.json.d/raw.json`, not `conversation.json`: unlike
-    chatgpt/claude, AI Studio's pluck output isn't yet named, so it's
+    chatgpt/claude-ai, AI Studio's pluck output isn't yet named, so it's
     scratch reserved under the eventual contract file's `.d/` sibling
     (`path-ownership.md`) rather than a second contract name — see
     `chatfs.provider.aistudio.conversation.massage_json`.
@@ -58,7 +58,7 @@ def index_item(doc: Conversation) -> IndexItem:
     """Synthesize the identity fields from the massaged conversation doc.
 
     The provider-shaped half of the layout boundary: where chatgpt and
-    claude read keyed fields off a native dict, AI Studio's wire format
+    claude-ai read keyed fields off a native dict, AI Studio's wire format
     is positional (see chatfs.provider.aistudio.conversation.massage_json,
     the only place those positions are named), so identity is
     synthesized here from its named output instead. `prompt.name` is
@@ -73,7 +73,7 @@ def index_item(doc: Conversation) -> IndexItem:
     - A full `ResolveDriveResource` fetch: `chunkedPrompt.chunks` is
       populated, so `create_time` — the first chunk's true `createTime`
       (a `[seconds-string, nanos]` pair) — is known. This matches
-      chatgpt/claude's semantic (their index date-trees also bucket by
+      chatgpt/claude-ai's semantic (their index date-trees also bucket by
       creation).
     - A `ListPrompts` index entry: `chunkedPrompt` is present but
       *empty* — the index carries no turn content — so `create_time`

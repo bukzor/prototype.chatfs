@@ -3,7 +3,7 @@
 A url-browse orchestrator for a provider with two endpoints (an index
 page incidentally captured alongside the conversation document — see
 design.kb/040-design.kb/browse-incidental-capture.md) cross-checks the
-two, null-tolerant, to catch schema drift between them. Only claude and
+two, null-tolerant, to catch schema drift between them. Only claude-ai and
 chatgpt have two endpoints today; AI Studio's single
 `ResolveDriveResource` body carries both identity and turn content, so
 it has nothing to cross-check.

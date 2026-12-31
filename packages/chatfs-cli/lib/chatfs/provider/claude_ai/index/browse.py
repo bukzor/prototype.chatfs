@@ -2,19 +2,19 @@
 """Capture claude.ai's conversation index.
 
 Usage:
-    chatfs-provider-claude-index-browse --cache <dir>
+    chatfs-provider-claude-ai-index-browse --cache <dir>
 
 stdout: one index entry page per line (jsonl) — pluck flattens every
 `/chat_conversations_v2` response the browse session sees, so this catches
 as many pages as har-browse's session actually triggers. This account's
 chats fit one page in practice; a scroll-triggered second page is
 unverified here (same har-browse "wait until has_more=false" gap tracked
-for claude in todo.md).
+for claude-ai in todo.md).
 """
 from chatfs.cli import extract_cache
 from chatfs.layout import DATA_DIR_NAME
-from chatfs.provider.claude.layout import PROVIDER
-from chatfs.provider.claude.pluck import pluck_index_pages
+from chatfs.provider.claude_ai.layout import PROVIDER
+from chatfs.provider.claude_ai.pluck import pluck_index_pages
 from chatfs.shell.capture import browse, dump_jsonl
 from chatfs.parsing import parsing
 from chatfs.user_error import reports_user_errors

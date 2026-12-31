@@ -1,4 +1,4 @@
-"""Shared types for the claude mockup."""
+"""Shared types for the claude-ai mockup."""
 
 from typing import Literal, NotRequired, TypeGuard, TypedDict
 
