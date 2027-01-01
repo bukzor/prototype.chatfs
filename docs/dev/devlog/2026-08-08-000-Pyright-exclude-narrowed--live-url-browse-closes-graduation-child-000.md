@@ -32,7 +32,7 @@ repo-root run. User: exclusion is for third-party code we don't own
 requirement to fix pre-existing issues — leave them failing, visible, as
 future work. The 3 surviving errors are enumerated in the root todo's
 Deferred section; HACKING.md warns that repo-root `basedpyright` is
-expectedly non-zero.
+expectedly non-zero.\
 **Alternatives considered:** blanket `**/docs` (rejected: hides our own
 code); fixing the 3 errors now (rejected: not this session's work, and
 "fix everything you see" scope-creep is exactly what the deferred list

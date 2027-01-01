@@ -33,8 +33,8 @@ cost-benefit-sweh:
 
 # Graduation & Integration — incubator → packages → mount
 
-**Priority:** High — the project's active arc as of 2026-07-13.
-**Complexity:** High (as a whole; children are individually Low-Medium)
+**Priority:** High — the project's active arc as of 2026-07-13.\
+**Complexity:** High (as a whole; children are individually Low-Medium)\
 **Context:** Planned 2026-07-13 (devlog
 `docs/dev/devlog/2026-07-13-000-graduation-and-integration-planning.md`).
 The chatfs-cli-mockup incubator is feature-complete for three providers;

@@ -3,16 +3,18 @@ name = "chatfs-workspace"
 version = "0"
 description = "Top-level workspace for chatfs development; depends on chatfs for default install"
 requires-python = ">=3.12"
-dependencies = [
-    "chatfs-cli",
-    "llm-kb",
-]
+dependencies = ["chatfs-cli", "llm-kb"]
 
 [dependency-groups]
 dev = [
-    "bukzor-chatgpt-export[dev]",
-    "chatfs-cli[dev]",
-    "claude-code-session[dev]",
+  # black changes its style only in January releases
+  "black~=26.1",
+  "bukzor-chatgpt-export[dev]",
+  "chatfs-cli[dev]",
+  "claude-code-session[dev]",
+  "isort",
+  "pre-commit",
+  "pyupgrade",
 ]
 
 [tool.uv]
@@ -51,4 +53,16 @@ extraPaths = ["docs/dev/aistudio-schema/rosetta"]
 python_classes = ["Describe*", "When*", "Test*"]
 python_functions = ["it_*", "test_*"]
 # pytest defaults, plus trash/ (scratch; pyright excludes it above too)
-norecursedirs = ["*.egg", ".*", "build", "dist", "node_modules", "venv", "trash"]
+norecursedirs = [
+  "*.egg",
+  ".*",
+  "build",
+  "dist",
+  "node_modules",
+  "venv",
+  "trash",
+]
+
+[tool.isort]
+# otherwise isort and black undo each other's line wrapping
+profile = "black"

@@ -22,7 +22,7 @@ url_pattern) -> Iterator[JsonValue]` in `chatfs_layout.py`; each provider's
 `pluck_conversation`/`pluck_index_pages` (now living in
 `chatfs_<provider>_layout.py`, replacing the old `CONVERSATION_PLUCK`/
 `INDEX_PLUCK` `Path` constants) is either a direct passthrough (chatgpt,
-claude) or the guard+flatten wrapped around it (AI Studio).
+claude) or the guard+flatten wrapped around it (AI Studio).\
 **Alternatives considered:** one pluck function per provider with the
 skeleton inlined each time — rejected, that's exactly the duplication the
 todo called out as unnecessary ("3 of the 4 collapse into the existing

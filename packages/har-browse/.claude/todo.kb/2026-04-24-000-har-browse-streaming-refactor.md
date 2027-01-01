@@ -11,8 +11,8 @@ status: done
 
 # har-browse streaming refactor
 
-**Priority:** Medium
-**Complexity:** Medium (~100 line rewrite of `capture.mjs` + new test + CLI)
+**Priority:** Medium\
+**Complexity:** Medium (~100 line rewrite of `capture.mjs` + new test + CLI)\
 **Driver:** Skip human "Done Capturing" click on the happy path. User wants:
 "if user interaction is honestly zero, avoid presenting the browser, avoid
 waiting for interaction."

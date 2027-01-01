@@ -16,7 +16,7 @@ response — already keyed, no transform needed. AI Studio's isn't, so pluck's
 output alone was never "good" json. Splitting into two files keeps the raw
 capture around for audit (same role `cdp.jsonl` already plays) while giving
 `conversation.json` the same job description across all three providers:
-browse's contract-output, whole and named.
+browse's contract-output, whole and named.\
 **Alternatives considered:** Naming pluck's AI Studio output `conversation.json`
 directly (rejected — lies about file shape by reusing a filename whose
 established meaning, elsewhere, is "native keyed"; violates
@@ -31,7 +31,7 @@ name, recursive). It emits the *complete* named document (name, runSettings,
 metadata, systemInstruction, chunkedPrompt) — not a narrowed subset like
 just `turns` (an earlier draft did this and was corrected: picking out a
 subset is `pluck`'s job, already done upstream; massage's job is naming
-what pluck already isolated, in full).
+what pluck already isolated, in full).\
 **Alternatives considered:** Importing `docs/dev/aistudio-schema/rosetta/convert.py`
 directly (rejected — that package is exploratory/disposable per the user;
 the mockup pipeline owns its own copy). The port surfaced two bugs versus
@@ -47,7 +47,7 @@ the conversation document. AI Studio has no reverse-engineered index endpoint
 yet, but doesn't need the cross-check either: `ResolveDriveResource`'s
 `metadata` (displayName/lastModified) already carries identity in the same
 body that becomes `conversation.json`, so `chatfs_aistudio_layout.index_item`
-derives `meta.json` straight from it.
+derives `meta.json` straight from it.\
 **Alternatives considered:** Blocking `url_browse.py` on the index rung
 landing first (rejected — no dependency actually exists; would have
 delayed a working entry point for no reason).
@@ -60,7 +60,7 @@ other here — chatgpt inlines the har-browse+pluck subprocess calls in
 a shared `capture()` helper. Layout.py's own scope (mirrored across all
 three) is identity/path/placement (`index_item`, `time_dir_for`,
 `chat_dir_for`, `place_meta`) — process orchestration doesn't fit that, so
-chatgpt's split was followed.
+chatgpt's split was followed.\
 **Alternatives considered:** Adding `capture()` to `chatfs_aistudio_layout.py`
 (first draft did this, reverted after the user flagged it as likely the
 wrong place).

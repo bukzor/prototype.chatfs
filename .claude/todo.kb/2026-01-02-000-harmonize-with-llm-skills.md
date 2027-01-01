@@ -34,8 +34,8 @@ cost-benefit-sweh:
 
 # Harmonize prototype.chatfs with llm-* Skill Conventions
 
-**Priority:** Medium
-**Complexity:** Medium
+**Priority:** Medium\
+**Complexity:** Medium\
 **Context:** Multi-repo coordination between prototype.chatfs and the skills monorepo
 
 ## Problem Statement

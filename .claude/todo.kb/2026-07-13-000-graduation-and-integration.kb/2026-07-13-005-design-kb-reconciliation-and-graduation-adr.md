@@ -23,8 +23,8 @@ cost-benefit-sweh:
 
 # design.kb reconciliation + graduation ADR
 
-**Priority:** Medium
-**Complexity:** Low-Medium
+**Priority:** Medium\
+**Complexity:** Low-Medium\
 **Context:** Two drivers. (1) `docs/dev/design.kb/040-design.kb/stack-split.md`
 is stale: it assigns cache layout, markdown generation, orchestration, and
 the provider registry to Rust; ground truth is a three-way split (Python

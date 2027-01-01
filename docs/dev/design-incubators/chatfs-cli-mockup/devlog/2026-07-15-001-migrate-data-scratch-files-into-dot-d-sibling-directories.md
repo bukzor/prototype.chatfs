@@ -31,7 +31,7 @@ rather than repeating a per-call-site mkdir. First tried it as an
 explicit `conversation.parent.mkdir(...)` inside `chatfs_layout.capture()`
 instead — reverted once `pluck()` grew the same line, since duplicating
 the same mkdir in the one caller that always routes through `pluck()`
-anyway added nothing.
+anyway added nothing.\
 **Alternatives considered:** mkdir at each of the four call sites
 individually — rejected, exactly the "remembering to do it every time"
 fragility `run_pluck`'s docstring already calls out as the reason for

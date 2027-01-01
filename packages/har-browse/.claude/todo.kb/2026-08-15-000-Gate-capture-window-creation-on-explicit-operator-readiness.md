@@ -6,9 +6,9 @@ status: active
 # Gate capture-window creation on explicit operator readiness
 
 **Priority:** medium — real UX bug (operator's keystrokes get eaten), but
-workaroundable today (pause before invoking `har-browse`).
+workaroundable today (pause before invoking `har-browse`).\
 **Complexity:** small-to-medium once the design is picked; the hard part
-(figuring out what's even possible here) is done.
+(figuring out what's even possible here) is done.\
 **Context:** `design.kb/030-requirements.kb/undisrupted-operator-input.md`,
 `design.kb/040-design.kb/window-control.kb/`.
 

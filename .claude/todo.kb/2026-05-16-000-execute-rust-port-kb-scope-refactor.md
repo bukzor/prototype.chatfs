@@ -21,8 +21,8 @@ cost-benefit-sweh:
 
 # Execute the rust-port kb scope refactor
 
-**Priority:** Medium-high (must land before commits `0750`/`1000`/`1050`, which write durable contracts needing the target homes)
-**Complexity:** Medium (mechanical, but spans 3 scopes — workspace, two future packages, transient work-area)
+**Priority:** Medium-high (must land before commits `0750`/`1000`/`1050`, which write durable contracts needing the target homes)\
+**Complexity:** Medium (mechanical, but spans 3 scopes — workspace, two future packages, transient work-area)\
 **Context:** Per-file content audit complete (2026-05-15); 4 open questions resolved; stress-test pass complete. See `packages/har-browse/dev.kb/rust-port.kb/scope-audit.md` for full audit and `~/.claude/sessions.kb/rust-port-kb-scope-refactor.md` for resolved questions + corrections.
 
 ## Plan (9 steps, sequenced)

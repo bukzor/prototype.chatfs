@@ -1,6 +1,6 @@
 # 2026-08-08 — chatfs-cli Graduates from the Incubator, with Its design.kb
 
-**Status:** Accepted
+**Status:** Accepted\
 **Scope:** `packages/chatfs-cli/`, `docs/dev/design.kb/040-design.kb/`,
 `docs/dev/design-incubators/chatfs-cli-mockup/`
 

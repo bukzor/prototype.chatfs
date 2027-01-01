@@ -5,3 +5,4 @@ docs/dev/reference-implementations
 target
 pnpm-lock.yaml
 **/*.har
+Cargo.lock

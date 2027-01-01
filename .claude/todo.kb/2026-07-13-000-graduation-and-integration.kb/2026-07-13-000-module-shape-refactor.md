@@ -19,8 +19,8 @@ cost-benefit-sweh:
 
 # Module-shape refactor — flat scripts → `chatfs` package (in place)
 
-**Priority:** High — first child of the graduation umbrella.
-**Complexity:** Medium
+**Priority:** High — first child of the graduation umbrella.\
+**Complexity:** Medium\
 **Context:** `docs/dev/design-incubators/chatfs-cli-mockup/` holds ~42 flat
 sibling-importing scripts (`chatfs_<provider>_<noun>_<verb>.py`, shared
 `chatfs_layout.py` / `chatfs_render.py` / `chatfs_json.py` — all Python as

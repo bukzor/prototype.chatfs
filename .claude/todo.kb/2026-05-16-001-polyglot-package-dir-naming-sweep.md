@@ -19,8 +19,8 @@ cost-benefit-sweh:
 
 # Polyglot package directory naming — sweep existing packages
 
-**Priority:** Low (cleanup; deferred per Q4 resolution)
-**Complexity:** Medium (mechanical renames + Cargo.toml + pyproject.toml + import-path updates + grep across project for path strings)
+**Priority:** Low (cleanup; deferred per Q4 resolution)\
+**Complexity:** Medium (mechanical renames + Cargo.toml + pyproject.toml + import-path updates + grep across project for path strings)\
 **Context:** Q4 of the rust-port kb scope refactor (2026-05-15) adopted a `rs-`/`py-`/`js-` directory-prefix convention for polyglot legibility, applied to new packages immediately. Existing packages remain bare for the moment; this todo tracks bringing them into convention.
 
 ## Problem Statement

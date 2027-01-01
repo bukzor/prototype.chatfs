@@ -26,7 +26,7 @@ We must get this right before implementing write operations.
 
 ## Phase 1: Claude API Investigation (M1-CLAUDE)
 
-**Milestone:** M1-CLAUDE implementation
+**Milestone:** M1-CLAUDE implementation\
 **Deliverable:** `api-investigation.md` documenting Claude API fork behavior
 
 ### Step 1: Understand the API
@@ -57,7 +57,7 @@ Create `api-investigation.md` with:
 
 ## Phase 2: Normalized Schema Design (M2-VFS)
 
-**Milestone:** M2-VFS implementation
+**Milestone:** M2-VFS implementation\
 **Deliverable:** See `../chat-provider-normalization/` incubator
 
 Phase 2 designs the normalized JSONL schema for forks that works across chat providers (Claude, ChatGPT, Google AI Studio). This depends on Phase 1 findings.
@@ -66,7 +66,7 @@ Phase 2 designs the normalized JSONL schema for forks that works across chat pro
 
 ## Phase 3: Filesystem Layout (M3-CACHE)
 
-**Milestone:** M3-CACHE implementation
+**Milestone:** M3-CACHE implementation\
 **Deliverable:** `DECISION.md` with chosen filesystem approach
 
 This is the primary focus of this incubator. Once we have the normalized schema from Phase 2, we prototype and choose a filesystem layout.

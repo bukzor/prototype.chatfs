@@ -20,7 +20,7 @@ cost-benefit-sweh:
 
 # claude-code as next provider (datasource `~/.claude`)
 
-**Priority:** Low (sequenced after the claude.ai parity ladder)
+**Priority:** Low (sequenced after the claude.ai parity ladder)\
 **Complexity:** Low–Medium structurally — no BB1 (no browser capture);
 local-files datasource. Risk concentrates in modeling claude-code's
 richer per-turn structure (tool calls, sub-agents, hooks).

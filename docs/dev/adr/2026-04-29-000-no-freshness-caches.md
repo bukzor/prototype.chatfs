@@ -1,6 +1,6 @@
 # 2026-04-29 — Drop Freshness Caches in chatfs-mockup-chatgpt Pipeline
 
-**Status:** Accepted
+**Status:** Accepted\
 **Scope:** `docs/dev/design-incubators/chatfs-cli-mockup/`
 
 ## Context

@@ -42,7 +42,7 @@ and delegation as thin drivers over the same library functions.
 
 **Rationale:** a generator-function-per-stage design means "pipe" and
 "delegate" are just two ways of calling the same code (stdin/stdout
-plumbing vs. direct Python calls), not two competing architectures.
+plumbing vs. direct Python calls), not two competing architectures.\
 **Alternatives considered:** picking one uniformly (either delegation
 everywhere or pipes everywhere) — both were on the table as poll options
 before the user pointed out the false dichotomy. Recorded as resolved in

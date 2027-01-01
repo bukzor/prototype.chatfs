@@ -21,8 +21,8 @@ cost-benefit-sweh:
 
 # Promote pipeline to `packages/chatfs-cli/`
 
-**Priority:** High
-**Complexity:** Medium (mechanical but wide)
+**Priority:** High\
+**Complexity:** Medium (mechanical but wide)\
 **Context:** Package names/conventions:
 `docs/dev/design.kb/040-design.kb/package-division.md`. Entry-point naming:
 incubator `design.kb/040-design.kb/cli-command-shape.md` (`chatfs

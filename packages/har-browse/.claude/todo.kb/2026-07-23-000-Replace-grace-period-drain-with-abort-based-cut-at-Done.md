@@ -40,8 +40,8 @@ cost-benefit-sweh:
 
 # Replace grace-period drain with abort-based cut at Done
 
-**Priority:** Medium, sequenced behind the host migration (`2026-07-23-002-*`) -- deletes the last silent-loss path and a per-capture latency floor; mostly code removal.
-**Complexity:** Low-Medium — two spikes gate the mechanism choice; the change itself is localized to `capture.mjs`'s drain.
+**Priority:** Medium, sequenced behind the host migration (`2026-07-23-002-*`) -- deletes the last silent-loss path and a per-capture latency floor; mostly code removal.\
+**Complexity:** Low-Medium — two spikes gate the mechanism choice; the change itself is localized to `capture.mjs`'s drain.\
 **Context:** The 2026-07-22 grace-period drain (todo.kb `2026-07-22-000-*`, fixes 1+2) made the drain *wait* for in-flight requests, bounded by `drainGraceMs`. The 2026-07-23 cut-semantics analysis (see `design.kb/030-requirements.kb/capture-cut-completeness.md`) established that post-cut response data is outside the capture's cohort — so waiting for it buys nothing the requirement values, and the right move at the cut is to *force* termination, not to wait politely.
 **Re-ordered 2026-07-26** behind the host migration: spike 2 verifies a *per-transport* ordering guarantee and detach-settlement wires the transport's session lifecycle, so building them on the Playwright host already ratified for deletion means building and re-verifying them twice. Run both spikes and the implementation against the puppeteer-core host. Two steps left this file: the seam extraction moved to `2026-07-23-002-*`, and the loud post-`end` enqueue step moved to `todo.md` (venue-independent, scheduled before the migration). The current grace drain is correct for completed-before-click payloads -- the main chatfs workflow -- which is what makes the wait affordable.
 

@@ -19,8 +19,8 @@ cost-benefit-sweh:
 
 # Path-ownership contract, v1 (descriptive)
 
-**Priority:** High — independent; unblocks two other children.
-**Complexity:** Low
+**Priority:** High — independent; unblocks two other children.\
+**Complexity:** Low\
 **Context:** Decided 2026-07-13: the Rust↔Python seam is documented as
 *path ownership* — which subpaths each component wholly owns
 (read/write) vs merely reads — not as command/argument enumeration

@@ -30,8 +30,8 @@ cost-benefit-sweh:
 
 # cdp2har: validate chrome-har consumes our stream
 
-**Priority:** High (unblocks the "bonafide HAR on demand" claim)
-**Complexity:** Low
+**Priority:** High (unblocks the "bonafide HAR on demand" claim)\
+**Complexity:** Low\
 **Context:** Capture now emits `{method, params}` JSONL. Claim: `chrome-har`
 consumes it unmodified (after `JSON.parse` per line) and emits a valid HAR.
 That claim has not been tested end-to-end.

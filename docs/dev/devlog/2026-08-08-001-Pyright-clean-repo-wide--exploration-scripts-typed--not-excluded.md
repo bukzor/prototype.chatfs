@@ -34,7 +34,7 @@ library's actual signature — the fetch path never ran. Since then the
 project standardized on browser/HAR capture (BB1) for fetching, so
 conversation JSON arrives as files. Keeping the analysis (fork-keyword
 scan, metadata dump) and swapping the input to file/stdin preserves the
-Phase 1 purpose without a dead dependency.
+Phase 1 purpose without a dead dependency.\
 **Alternatives considered:** A `typings/` stub for `claude_api` — keeps a
 fetch path that never worked and adds a stub to maintain; excluding the
 file — contradicts 2026-08-08-000.
@@ -60,7 +60,7 @@ comments banned, every stdlib Any boundary needs exactly one laundering
 primitive, and a TypeGuard can't be it (its argument expression is still
 Any at the call site -- cf. convert.py's `load_json`, which needs the
 repo's lone ignore comment for the same job). The recursive claim is
-lazily re-verified downstream by the assert-per-access pattern.
+lazily re-verified downstream by the assert-per-access pattern.\
 **Alternatives considered:** Deep TypeIs walk at the boundary -- O(n)
 runtime to prove what the parser guarantees by construction; shallow
 TypeIs claiming JsonValue -- a cast in a verification costume, worse

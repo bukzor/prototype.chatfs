@@ -40,8 +40,8 @@ cost-benefit-sweh:
 
 # Zero-miss target coverage via Target.setAutoAttach
 
-**Priority:** Medium — structural coverage gap, no confirmed victim yet; the cheap forensic step prices the rest.
-**Complexity:** Medium — the CDP mechanism is well understood; the risk is transport integration under Playwright.
+**Priority:** Medium — structural coverage gap, no confirmed victim yet; the cheap forensic step prices the rest.\
+**Complexity:** Medium — the CDP mechanism is well understood; the risk is transport integration under Playwright.\
 **Context:** Promoted 2026-07-23 from `ideas.kb/2026-07-22-001-capture-requests-on-targets-we-never-attach.md` (identified as gap "D4" in the 2026-07-22 request-lifetime analysis). The idea deferred implementation to the rust port; the 2026-07-23 capture-gap planning committed to the *mechanism* now, with the venue (Node vs rust port) as the first decision point. This is the "requested, never seen" class in `design.kb/040-design.kb/capture-cut-model.md`, and this todo is the implementation for requirement 1 ("coverage spans the whole session") of `design.kb/030-requirements.kb/capture-cut-completeness.md`.
 
 ## Problem Statement

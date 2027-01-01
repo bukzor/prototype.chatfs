@@ -55,7 +55,7 @@ mid-sweep repair that grew a validator fix upstream.
 **Rationale:** `stack-split.md` drifted precisely because a project doc
 asserted one package's internals — nothing that changed those internals
 ever touched it. Scoping docs to the package whose changes invalidate
-them removes the drift class, not just the instance.
+them removes the drift class, not just the instance.\
 **Alternatives considered:** fold entries into the project tower
 (recreates the failure mode at scale); leave the kb in the closed
 incubator (link rot); leave pointer stubs behind (interim convention is

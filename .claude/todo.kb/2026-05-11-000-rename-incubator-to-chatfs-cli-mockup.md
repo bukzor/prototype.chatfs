@@ -26,8 +26,8 @@ cost-benefit-sweh:
 
 # Rename incubator to chatfs-cli-mockup
 
-**Priority:** Medium (precursor to multi-provider sketch)
-**Complexity:** Low (mechanical rename + targeted reference updates)
+**Priority:** Medium (precursor to multi-provider sketch)\
+**Complexity:** Low (mechanical rename + targeted reference updates)\
 **Context:** Conversation 2026-05-11; project todo item 4 (Multi-provider sketch).
 
 ## Problem Statement

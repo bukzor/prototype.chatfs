@@ -47,7 +47,7 @@ everywhere, with no baked default, so the daemon can point arbitrary
 mounts at arbitrary cache roots", and the graduation planning devlog
 called XDG defaults "deferrable ergonomics". platformdirs is gone;
 url-addressed and index commands take `--cache <dir>`, path-addressed
-commands infer the root from their path argument.
+commands infer the root from their path argument.\
 **Alternatives considered:** positional cache argument (rejected: ordering
 ambiguity beside the URL positional; a flag can later relax to optional
 without breaking invocations); XDG default (rejected as above).

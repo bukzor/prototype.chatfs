@@ -33,9 +33,9 @@ cost-benefit-sweh:
 
 # har-browse: switch from HAR-entry stream to public-events stream
 
-**Priority:** Medium
+**Priority:** Medium\
 **Complexity:** Medium (~150 line rewrite of `capture.mjs`, drop
-`playwright/har.mjs`, refactor tests)
+`playwright/har.mjs`, refactor tests)\
 **Driver:** HAR-entry shape was the wrong seam — see postscript on
 `2026-04-24-000-har-browse-streaming-refactor.md`. Replace in place.
 

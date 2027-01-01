@@ -79,7 +79,7 @@ four "frontier-optimal" candidates to one near-term winner
 (`puppeteer-core`/chromiumoxide: same architecture, library choice only)
 plus one longer-term winner (`browser-extension-tap`) that answers a
 different question (production login/fingerprint UX) and depends on the
-first winner's capture-semantics layer being stable first.
+first winner's capture-semantics layer being stable first.\
 **Alternatives considered:** Picking a single "best" candidate from the
 table as written — rejected; the table's ranking doesn't encode the
 requirement-weighting the project itself asserts elsewhere.
@@ -92,7 +92,7 @@ cheap; its outcome is the natural trigger — a can't-carry verdict makes
 the migration urgent (auto-attach, a completeness *requirement*, would
 otherwise be blocked), a can-carry verdict just removes the urgency, not
 the rationale (the ~180-line Playwright-fight stratum stays dominated
-either way).
+either way).\
 **Alternatives considered:** Migrating immediately, ahead of the spike —
 rejected as premature; the spike is nearly free and its outcome changes
 the priority, not the destination.

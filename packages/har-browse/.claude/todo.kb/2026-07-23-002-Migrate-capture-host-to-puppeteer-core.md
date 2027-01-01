@@ -41,8 +41,8 @@ cost-benefit-sweh:
 
 # Migrate capture host to puppeteer-core; demote Playwright to dev/test-only
 
-**Priority:** High -- next major work item (2026-07-26 re-ordering): the abort-based cut and the auto-attach implementation both queue behind it; only the venue-independent todo.md quick items precede it.
-**Complexity:** Medium — shell-only swap behind the capture-semantics seam; risk concentrates in launch/profile parity and browser acquisition.
+**Priority:** High -- next major work item (2026-07-26 re-ordering): the abort-based cut and the auto-attach implementation both queue behind it; only the venue-independent todo.md quick items precede it.\
+**Complexity:** Medium — shell-only swap behind the capture-semantics seam; risk concentrates in launch/profile parity and browser acquisition.\
 **Context:** Ratified 2026-07-23 frontier plan (survey: `design.kb/070-future-work.kb/capture-implementation-frontier.md`). The current Playwright host is off the frontier: largest middleware footprint of any candidate, with ~180 owned lines existing only to fight it (UA probe/cache subsystem, `playwright.mjs` launch workarounds, popup-attach race machinery), while its page-automation value goes unused in production (the human drives). Both open completeness todos already route around it.
 
 ## Problem Statement

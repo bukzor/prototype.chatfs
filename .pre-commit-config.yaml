@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://json.schemastore.org/pre-commit-config.json
+
+# Formatters and autofixers only: CI pushes whatever these change, once a
+# second run changes nothing (.github/workflows/lint.yaml). Checks that cannot
+# fix what they find belong in ci.yaml.
+
+# vendored submodules, and files whose exact bytes are test input
+exclude: ^(docs/dev/reference-implementations|packages/har-browse/toy_server)/
+
+repos:
+  # Local hooks so dev tooling and pre-commit always run the same versions
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: bin/pnpm-run eslint --fix
+        language: system
+        types: [javascript]
+        files: ^packages/
+
+      # configured in .prettierrc.json5, .prettierignore
+      - id: prettier
+        name: prettier
+        entry: bin/pnpm-run prettier --write --ignore-unknown
+        language: system
+        types: [text]
+
+      # Python formatting chain, in the order that settles in one pass
+      - id: pyupgrade
+        name: pyupgrade
+        entry: pyupgrade --py312-plus
+        language: system
+        types: [python]
+
+      - id: isort
+        name: isort
+        entry: isort
+        language: system
+        types: [python]
+
+      - id: black
+        name: black
+        entry: black
+        language: system
+        types: [python]
+
+      - id: rustfmt
+        name: rustfmt
+        entry: cargo fmt --all
+        language: system
+        types: [rust]
+        pass_filenames: false
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer

@@ -1,6 +1,6 @@
 # Claude API Fork Investigation
 
-**Status:** TODO (fill during M1-CLAUDE implementation)
+**Status:** TODO (fill during M1-CLAUDE implementation)\
 **Purpose:** Document actual Claude API behavior for forked conversations
 
 ## Investigation Checklist

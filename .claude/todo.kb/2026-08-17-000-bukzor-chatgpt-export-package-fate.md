@@ -21,8 +21,8 @@ cost-benefit-sweh:
 
 # bukzor.chatgpt-export package fate
 
-**Priority:** Low
-**Complexity:** Low
+**Priority:** Low\
+**Complexity:** Low\
 **Context:** 2026-08-16, `chatgpt conversation splat` was folded into
 `chatfs.provider.chatgpt.conversation.splat` (the "stays external"
 carve-out in `docs/dev/design.kb/040-design.kb/package-division.md` and

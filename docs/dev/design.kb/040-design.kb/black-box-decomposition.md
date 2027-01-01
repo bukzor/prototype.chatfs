@@ -19,7 +19,7 @@ The capture-to-rendering pipeline is decomposed into three opaque components:
 - **BB3 (emit):** Consumes structured data, writes rendered files (`.md`) and
   metadata into an output directory.
 
-**Conceptually:** Three logical phases of extraction.
+**Conceptually:** Three logical phases of extraction.\
 **Operationally:** May be one CLI command or three. Each sync invocation is
 short-lived with clean failure semantics — no long-running agent.
 

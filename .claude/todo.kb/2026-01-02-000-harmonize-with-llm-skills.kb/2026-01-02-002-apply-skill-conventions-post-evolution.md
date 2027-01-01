@@ -36,8 +36,8 @@ cost-benefit-sweh:
 
 # Apply Skill Conventions Post-Evolution
 
-**Priority:** Medium
-**Complexity:** Medium
+**Priority:** Medium\
+**Complexity:** Medium\
 **Context:** Part of harmonize-with-llm-skills effort, runs after skill evolution complete
 
 ## Problem Statement

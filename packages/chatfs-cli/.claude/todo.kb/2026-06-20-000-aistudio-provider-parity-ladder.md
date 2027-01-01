@@ -21,7 +21,7 @@ cost-benefit-sweh:
 
 # AI Studio provider parity ladder
 
-**Priority:** Medium — third provider; first JSPB source.
+**Priority:** Medium — third provider; first JSPB source.\
 **Complexity:** Medium — orchestration mirrors claude; the new cost is
 JSPB positional decoding (see `docs/dev/design-incubators/chatfs-cli-mockup/dev.kb/claims.kb/aistudio-jspb-prompt-shape.md`).
 

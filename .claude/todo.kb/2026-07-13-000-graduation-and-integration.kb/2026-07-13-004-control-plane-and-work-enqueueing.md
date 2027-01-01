@@ -26,8 +26,8 @@ cost-benefit-sweh:
 
 # Control plane + work-enqueueing (in-integration, as-needed)
 
-**Priority:** Medium — final integration child; starts after 002/003.
-**Complexity:** High
+**Priority:** Medium — final integration child; starts after 002/003.\
+**Complexity:** High\
 **Context:** Design already written:
 `docs/dev/design.kb/040-design.kb/sync-control-plane.md` (`control` /
 `status` / `needs_sync/`, write-to-trigger, never sync-on-read) and

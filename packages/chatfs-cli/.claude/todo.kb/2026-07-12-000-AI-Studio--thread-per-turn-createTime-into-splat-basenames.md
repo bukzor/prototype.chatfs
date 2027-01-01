@@ -19,8 +19,8 @@ cost-benefit-sweh:
 
 # AI Studio: thread per-turn createTime into splat basenames
 
-**Priority:** Low — deferred scope, not a live bug.
-**Complexity:** Low
+**Priority:** Low — deferred scope, not a live bug.\
+**Complexity:** Low\
 **Context:** Extracted 2026-07-12 from
 `todo.kb/2026-07-03-000-cross-provider-data-flow-drift--pre-unification-fixes-vs-unification-scope.md`
 (deleted after this promotion) § "Fix before unification" item 1's nested

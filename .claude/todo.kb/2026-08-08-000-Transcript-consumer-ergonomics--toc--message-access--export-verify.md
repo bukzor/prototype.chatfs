@@ -21,8 +21,8 @@ cost-benefit-sweh:
 
 # Transcript consumer ergonomics: toc, message access, export verify
 
-**Priority:** Medium
-**Complexity:** Low–Medium
+**Priority:** Medium\
+**Complexity:** Low–Medium\
 **Context:** Filed 2026-08-08 from the consumer side: an agent session
 in `prototype.llm-stet` serialized the export at
 `chatfs/Building a reasoning audit system/` (69 messages, 1733-line

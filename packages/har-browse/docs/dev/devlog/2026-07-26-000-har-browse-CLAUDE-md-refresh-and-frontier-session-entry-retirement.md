@@ -23,7 +23,7 @@ protocol summaries (formal invariant pointer:
 `tests/barrier_consumed.spec.mjs`), the puppeteer-core-migration
 warning so new work doesn't deepen Playwright coupling, a Current Work
 section (todo.md / todo.kb / ideas.kb / sessions.kb-by-cwd), and
-`Skill(llm-subtask)` added to `depends:`.
+`Skill(llm-subtask)` added to `depends:`.\
 **Alternatives considered:** Minimal patch of the Key Files list —
 rejected; the header framing ("cleanroom subproject… local-only toy
 app") was as misleading as the stale symbols.
@@ -36,7 +36,7 @@ session's header-comment edit was clobbered mid-flight by that
 session's save (last-writer-wins). Rather than contend for the file,
 the comment is carved out as its own todo.md bullet to land with the
 hydration work, and CLAUDE.md's "mechanics:" pointer targets the
-existing `inFlight`/`onBindingCalled` inline comments meanwhile.
+existing `inFlight`/`onBindingCalled` inline comments meanwhile.\
 **Alternatives considered:** Re-applying the edit — rejected: two
 sessions racing on one file guarantees silent losses in one direction
 or the other.
@@ -54,7 +54,7 @@ history preserves them). Backlink grep before deletion found only
 topic mentions (design.kb paths), no links to the entry file itself.
 This leaves `har-browse-completeness-bugs` as the sole open capture
 thread at that cwd; the two rust-port entries remain open because
-their work is genuinely pending.
+their work is genuinely pending.\
 **Alternatives considered:** Setting `ended:` with a closing note —
 rejected; the cwd-grep discovery recipe matches ended entries just the
 same, so only deletion actually removes the false "open thread" signal.
@@ -73,7 +73,7 @@ nine har-browse-scoped entries to
 added the skeleton `CLAUDE.md`, and left a breadcrumb in the root
 devlog README. Reference sweep: sessions.kb devlog lists repointed to
 the full repo-relative package path; moved-file sibling references
-reduced to bare basenames.
+reduced to bare basenames.\
 **Alternatives considered:** package-root `devlog/` (incubator style)
 — rejected for consistency with har-browse's existing `docs/dev/`
 tree and the llm-collab skeleton.

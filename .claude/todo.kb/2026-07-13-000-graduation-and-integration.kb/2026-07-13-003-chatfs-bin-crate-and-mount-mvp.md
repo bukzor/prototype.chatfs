@@ -23,8 +23,8 @@ cost-benefit-sweh:
 
 # `chatfs` bin crate + `chatfs mount` read-only MVP
 
-**Priority:** High
-**Complexity:** Medium
+**Priority:** High\
+**Complexity:** Medium\
 **Context:** Package division:
 `docs/dev/design.kb/040-design.kb/package-division.md` (crate `chatfs` =
 the umbrella binary; `chatfs-fuser` stays a generic lib). Mount UX:

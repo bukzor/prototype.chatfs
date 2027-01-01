@@ -25,8 +25,8 @@ cost-benefit-sweh:
 # Generalize the Created= symlink-view mechanism; add a pulled/unpulled status view
 
 **Priority:** Low-medium — cheap, low-risk, no external deadline, but
-unlocks external consumers who would otherwise re-derive this themselves.
-**Complexity:** Low — extends an existing pattern; no new data collection.
+unlocks external consumers who would otherwise re-derive this themselves.\
+**Complexity:** Low — extends an existing pattern; no new data collection.\
 **Context:** `chatfs.layout` (`packages/chatfs-cli/lib/chatfs/layout.py`)
 already builds one such view: `$root/YYYY/MM/DD/HH:MM:SS±HH:MM/$TITLE/`,
 a directory-symlink per chat pointing at `.chat/$UUID/`, generated from

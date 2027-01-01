@@ -28,8 +28,8 @@ cost-benefit-sweh:
 
 # har-browse: handle EPIPE on stdout cleanly
 
-**Priority:** Medium
-**Complexity:** Low (~10 line fix, plus a test)
+**Priority:** Medium\
+**Complexity:** Low (~10 line fix, plus a test)\
 **Context:** Observed in the wild on chatgpt.com capture — piping to a
 consumer that exits early (e.g. `head`, or any `toy_pluck` that finds what
 it wants and bails) kills `har-browse` with a noisy unhandled-error stack:

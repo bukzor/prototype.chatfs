@@ -34,8 +34,8 @@ cost-benefit-sweh:
 
 # claude.ai revisits render from persisted React Query IndexedDB cache, so capture sees no conversation traffic
 
-**Priority:** High — silently produces "successful" captures with no conversation payload; the capture layer cannot fix this after the fact.
-**Complexity:** Low for the mechanism (one CDP call); unknown for policy (which origins/providers, which storage types).
+**Priority:** High — silently produces "successful" captures with no conversation payload; the capture layer cannot fix this after the fact.\
+**Complexity:** Low for the mechanism (one CDP call); unknown for policy (which origins/providers, which storage types).\
 **Context:** Root-caused 2026-07-22 by forensics on `docs/dev/design-incubators/chatfs-cli-mockup/chatfs.demo/claude/.data/a59dc891-0f4c-4db8-8fd2-d7b679d2743d/cdp.jsonl` — the run originally misattributed to the Done-click drain race (see `2026-07-22-000-*.md`, Current Situation, for the full forensic trail).
 
 ## Problem Statement

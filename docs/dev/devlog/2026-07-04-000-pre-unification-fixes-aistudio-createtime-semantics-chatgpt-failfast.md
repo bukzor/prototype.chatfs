@@ -27,7 +27,7 @@ providers' date trees now bucket by the same semantic.
 function; baking a wrong (modification-time) semantic into aistudio
 before that landed would have meant fixing it twice, or worse, fixing
 it once and silently changing the other two providers' semantics to
-match the wrong one.
+match the wrong one.\
 **Alternatives considered:** keep `revisionTime` but rename the field
 honestly (e.g. `modified_time`) — rejected because neither chatgpt's
 nor claude's `IndexItem` carries a modified-time field, so adding one
@@ -70,7 +70,7 @@ didn't split into exactly 4 dot-separated parts) — landed as
 risk claude's assertion also catches is already fully covered
 upstream, at the source, by splat's raise (which runs before any
 message in the file gets written, so render.py can assume every
-`.json` it finds came from a fully-recognized content_type).
+`.json` it finds came from a fully-recognized content_type).\
 **Alternatives considered:** broaden the prune-list criteria to accept
 non-leaf bodiless nodes too — rejected as pointless: once you accept
 that most bodiless nodes are legitimate regardless of leaf-ness, the

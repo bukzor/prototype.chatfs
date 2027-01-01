@@ -30,8 +30,8 @@ cost-benefit-sweh:
 
 # Implement har-browse real-site capture
 
-**Priority:** High (blocks BB1 against real providers)
-**Complexity:** Small (~30-50 line rewrite of one file + doc updates)
+**Priority:** High (blocks BB1 against real providers)\
+**Complexity:** Small (~30-50 line rewrite of one file + doc updates)\
 **Discovered:** 2026-04-20 session (see devlog)
 
 ## Problem Statement

@@ -43,7 +43,7 @@ typed-json boundary through a normal dependency. End state: typed-json's
 `chatgpt_export/json.py` keeps its own cast because `parse_float=Decimal`
 is a different invariant (its `JsonValue` has `Decimal`, no `float` —
 outside typed-json's contract); `convert.py` keeps its zero-trust
-`cast(object, ...)`, which claims nothing.
+`cast(object, ...)`, which claims nothing.\
 **Alternatives considered:** A shared helper under docs/ — recreates the
 rosetta extraPaths problem; forcing Decimal or float repo-wide — falsifies
 one side's types.
@@ -54,7 +54,7 @@ one side's types.
 drift from the canonical repo. User preferred a GitHub reference; precedent
 already in-tree (`basedpyright-as-pyright` git source). uv.lock pins the
 rev. Scripts reference the same git source in PEP 723 blocks, keeping them
-single-file and repo-independent.
+single-file and repo-independent.\
 **Alternatives considered:** workspace member (drift, two copies); PyPI
 (not yet published — the natural next step, after which the sources tables
 can be dropped).

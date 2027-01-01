@@ -16,7 +16,7 @@ migration precisely so the churn here wouldn't absorb it silently).
 `session(target)`, rather than ready-made sessions, so the core's
 `track(wireSession(t))` covers the CDP-attach latency window — the
 exact window `popup_race.spec.mjs` pins. A host that delivered
-sessions post-attach would reopen that race by construction.
+sessions post-attach would reopen that race by construction.\
 **Alternatives considered:** async-iterable of sessions (couldn't
 express "initial target wired before attach returns" without extra
 protocol); delivering sessions via callback (untracked attach window).
@@ -36,7 +36,7 @@ then exercise the identical browser build production captures use
 (`unblocked-sessions` fingerprint stability). `$HAR_BROWSE_BROWSER`
 overrides. The dynamic import keeps the static production graph
 playwright-free, which `tests/import_graph.test.mjs` now guards
-(red-verified against the Playwright shell).
+(red-verified against the Playwright shell).\
 **Alternatives considered:** system Chrome (not reliably present in
 Crostini containers); `@puppeteer/browsers` (a second browser install
 to drift from the test suite's).
@@ -49,7 +49,7 @@ puppeteer host asks the running browser (`Browser.getVersion`) and
 overrides per session — the probe's staleness/mode-parity hazards
 cannot arise. 13 UA-scoped mutation entries retired with it;
 `cache.mjs` survives because `cachePath` serves the CLI's profile
-dirs (the taskfile's "delete cache.mjs" overreached).
+dirs (the taskfile's "delete cache.mjs" overreached).\
 **The trade:** launch-time UA branded the whole context; per-session
 override leaves popup-first-request and non-page-target traffic
 unbranded until `Target.setAutoAttach` (`2026-07-23-001-*`) covers

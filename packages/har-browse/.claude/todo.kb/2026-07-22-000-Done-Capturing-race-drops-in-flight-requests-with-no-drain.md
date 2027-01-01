@@ -41,8 +41,8 @@ cost-benefit-sweh:
 
 # Done Capturing race drops in-flight requests with no drain
 
-**Priority:** Medium — silent data loss, no error surfaced; timing-dependent so easy to miss.
-**Complexity:** Low-Medium — fix is localized to `capture.mjs`; the hard part is constructing a regression test for the race window, not the fix itself.
+**Priority:** Medium — silent data loss, no error surfaced; timing-dependent so easy to miss.\
+**Complexity:** Low-Medium — fix is localized to `capture.mjs`; the hard part is constructing a regression test for the race window, not the fix itself.\
 **Context:** Discovered 2026-07-22 during the chatfs-cli-mockup module-shape-refactor's deferred "live end-to-end run" verification (see `docs/dev/design-incubators/chatfs-cli-mockup/.claude/todo.kb/2026-07-13-000-graduation-and-integration.kb/2026-07-13-000-module-shape-refactor.md`'s Success Criteria). A live `claude.provider.conversation.url_browse` capture, run twice against the same real conversation, produced a `cdp.jsonl` with **zero** `/chat_conversations/{uuid}` or `/chat_conversations_v2` events on the second run — not even headers-only, nothing — despite the user seeing the conversation content render on screen before clicking "Done Capturing" fairly quickly. *(2026-07-22, later analysis: that specific symptom was subsequently re-attributed — see Current Situation. Kept here as discovery history.)*
 
 ## Problem Statement
