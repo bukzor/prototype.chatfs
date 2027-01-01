@@ -41,7 +41,12 @@ class DescribePipe:
         with pytest.raises(UserError) as excinfo:
             pipe(
                 [sys.executable, "-c", "print('page')"],
-                [sys.executable, "-c", "raise SystemExit(4)"],
+                # unread, the producer can die of a broken pipe instead
+                [
+                    sys.executable,
+                    "-c",
+                    "import sys; sys.stdin.read(); raise SystemExit(4)",
+                ],
             )
 
         assert excinfo.value.status == 4
