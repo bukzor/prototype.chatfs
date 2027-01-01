@@ -3,6 +3,7 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch: # lint.yaml starts it on the commits it pushes
 
 permissions:
   contents: read
@@ -53,7 +54,6 @@ jobs:
           node-version: 22
       # pnpm-lock.yaml is gitignored
       - run: pnpm install --no-frozen-lockfile
-      - run: pnpm exec eslint packages
       - run:
           pnpm --filter har-browse exec playwright install --with-deps chromium
       # Ubuntu 24.04 denies Chromium the user namespaces its sandbox needs

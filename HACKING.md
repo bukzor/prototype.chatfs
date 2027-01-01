@@ -57,6 +57,18 @@ docs/
 
 See [docs/dev/design.kb/] for architecture details.
 
+## Formatting
+
+```bash
+pre-commit run --all-files   # .pre-commit-config.yaml
+```
+
+Running it is optional: on every push, [lint.yaml] does the same, and pushes a
+commit with whatever it changed -- so `git pull --rebase` before pushing again.
+It refuses to push if a second run would change anything more.
+
+[lint.yaml]: .github/workflows/lint.yaml
+
 ## Running Tests
 
 **Rust (chatfs-fuser):**

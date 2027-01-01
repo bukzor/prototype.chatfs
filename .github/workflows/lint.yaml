@@ -1,0 +1,87 @@
+name: lint
+
+# Reformat, commit, reformat again: if the second pass changes nothing, push.
+# On a fork's pull request there is nowhere to push, so a needed fix is a
+# failure.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: write # push the fixes
+  actions: write # start ci on them
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    # a pull request from this repo is already covered by its push
+    if:
+      github.event_name == 'push' ||
+      github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: prototype.chatfs
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: prototype.chatfs
+      # pyproject.toml's llm-kb is `../bukzor-agent-skills/llm-kb`
+      - uses: actions/checkout@v7
+        with:
+          repository: bukzor/bukzor-agent-skills
+          path: bukzor-agent-skills
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: prototype.chatfs/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: uv sync
+      # pnpm-lock.yaml is gitignored
+      - run: pnpm install --no-frozen-lockfile
+      - run: echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: reformat
+        id: reformat
+        continue-on-error: true
+        run: pre-commit run --all-files
+
+      - name: commit
+        if: steps.reformat.outcome == 'failure'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --stat --exit-code ||
+            git commit --all --message 'lint: pre-commit run --all-files'
+
+      - name: reformat again -- must change nothing
+        if: steps.reformat.outcome == 'failure'
+        run: pre-commit run --all-files --show-diff-on-failure
+
+      # GitHub refuses this push if it touches .github/workflows/; reformat
+      # those by hand
+      - name: push
+        if: steps.reformat.outcome == 'failure' && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push origin "HEAD:$GITHUB_REF"
+          # a push made with this token starts no workflows by itself
+          gh workflow run ci.yaml --ref "$GITHUB_REF_NAME"
+
+      - name: needs reformatting
+        if:
+          steps.reformat.outcome == 'failure' && github.event_name ==
+          'pull_request'
+        run: |
+          git show --format=
+          echo '::error::run: pre-commit run --all-files, and commit the result'
+          exit 1
