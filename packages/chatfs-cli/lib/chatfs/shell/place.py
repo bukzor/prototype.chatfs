@@ -132,7 +132,9 @@ def _recorded_view(data_dir: Path) -> Path | None:
     return Path(os.path.normpath(data_dir / os.readlink(link)))
 
 
-def _purge_prior_view(uuid: str, root: Path, *, keep: Path, placed_before: bool) -> None:
+def _purge_prior_view(
+    uuid: str, root: Path, *, keep: Path, placed_before: bool
+) -> None:
     """Remove the view symlink this chat had before `keep` was placed.
 
     One readlink for a chat carrying a back-pointer, whatever the

@@ -32,8 +32,10 @@ const CLI = join(__dirname, "..", "src", "har_browse.mjs");
  */
 function runCli(args) {
   return new Promise((resolve) => {
-    execFile("timeout", ["-s", "TERM", "15s", "node", CLI, "--headless", ...args], () =>
-      resolve(undefined),
+    execFile(
+      "timeout",
+      ["-s", "TERM", "15s", "node", CLI, "--headless", ...args],
+      () => resolve(undefined),
     );
   });
 }
@@ -68,7 +70,9 @@ test("CLI clears origin storage by default; --keep-origin-storage opts out", asy
       { timeout: 15_000 },
     );
     await seed.close();
-    expect(hydrateFetches(payloadServer), "seed run fetched the payload").toBe(1);
+    expect(hydrateFetches(payloadServer), "seed run fetched the payload").toBe(
+      1,
+    );
 
     await runCli(["--profile", profileName, "--keep-origin-storage", url]);
     expect(

@@ -8,14 +8,13 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Protocol
 
-import pytest
-
 import chatfs.provider.aistudio.index.__main__ as aistudio_index
 import chatfs.provider.aistudio.refresh as aistudio_refresh
 import chatfs.provider.chatgpt.index.__main__ as chatgpt_index
 import chatfs.provider.chatgpt.refresh as chatgpt_refresh
 import chatfs.provider.claude_ai.index.__main__ as claude_ai_index
 import chatfs.provider.claude_ai.refresh as claude_ai_refresh
+import pytest
 from chatfs.shell import sh as chatfs_sh
 
 

@@ -68,7 +68,10 @@ class DescribeRenderConversation:
         }
         markdown, count = render_conversation(conversation, stems, turns)
         assert count == 3
-        assert "[000 · system · 2026-06-01T12:00](messages/2026-06-01T12:00:00,000000000-0500.system.sys.text.json)" in markdown, markdown
+        assert (
+            "[000 · system · 2026-06-01T12:00](messages/2026-06-01T12:00:00,000000000-0500.system.sys.text.json)"
+            in markdown
+        ), markdown
 
 
 class DescribeMakeTurn:
@@ -77,7 +80,9 @@ class DescribeMakeTurn:
         # keeps the heading a real, dereferenceable file even with no .md
         s = stem("sys", "system", "text")
         turn = make_turn("sys", {"sys": s})
-        assert turn == Turn("system", "2026-06-01T12:00", f"messages/{s.stem}.json", "", "")
+        assert turn == Turn(
+            "system", "2026-06-01T12:00", f"messages/{s.stem}.json", "", ""
+        )
 
     def it_carries_the_content_type_note(self):
         turn = make_turn("t", {"t": stem("t", "assistant", "thoughts")})

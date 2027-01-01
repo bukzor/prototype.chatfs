@@ -21,14 +21,15 @@ Steps:
     4. place_meta from the raw doc (writes meta.json, view dir-symlink)
     5. delegate to path_render
 """
+
 import typed_json
 from chatfs.cli import extract_cache
 from chatfs.layout import chat_dir_for
+from chatfs.parsing import parsing
 from chatfs.provider.aistudio import layout as aistudio_layout
 from chatfs.provider.aistudio.types import is_conversation
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.capture import run_module
-from chatfs.parsing import parsing
 from chatfs.user_error import reports_user_errors
 
 

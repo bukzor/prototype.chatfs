@@ -29,11 +29,11 @@ from typing import NamedTuple
 
 import typed_json
 from chatfs.layout import DATA_DIR_NAME
+from chatfs.parsing import parsing
 from chatfs.provider.chatgpt.types import Conversation, is_conversation
 from chatfs.render import ConversationTree, Turn, normalize_turnless, render_tree
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.place import resolve_chat_dir
-from chatfs.parsing import parsing
 from chatfs.user_error import reports_user_errors
 
 VIRTUAL_ROOT = ""
@@ -51,7 +51,9 @@ class Stem(NamedTuple):
 
     def note(self) -> str:
         """The heading qualifier: the content type, except `text` (the norm)."""
-        return "" if self.content_type == "text" else self.content_type.replace("_", " ")
+        return (
+            "" if self.content_type == "text" else self.content_type.replace("_", " ")
+        )
 
 
 def load_stems(messages_dir: Path) -> dict[str, Stem]:
@@ -110,7 +112,9 @@ def build_tree(conversation: Conversation) -> ConversationTree:
             uncaptured.add(nid)
     return ConversationTree(
         root=VIRTUAL_ROOT,
-        parent_of={nid: node.get("parent") or VIRTUAL_ROOT for nid, node in mapping.items()},
+        parent_of={
+            nid: node.get("parent") or VIRTUAL_ROOT for nid, node in mapping.items()
+        },
         children=children,
         created=created,
         current=conversation["current_node"],
@@ -162,9 +166,9 @@ def main() -> None:
     # placeholders, empty thought summaries -- so this checks .json coverage,
     # not .md coverage; `extract_text_content` raising on an unknown
     # content_type is what guards the .md side, at splat time.)
-    assert set(stems) == set(conversation["mapping"]), (
-        set(conversation["mapping"]) ^ set(stems)
-    )
+    assert set(stems) == set(conversation["mapping"]), set(
+        conversation["mapping"]
+    ) ^ set(stems)
 
     turns = load_turns(messages_dir, stems)
     markdown, count = render_conversation(conversation, stems, turns)

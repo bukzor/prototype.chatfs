@@ -9,11 +9,7 @@ dependencies = []
 chatgpt-har2jsonl = "bukzor.chatgpt_export.har2jsonl:main"
 
 [project.optional-dependencies]
-dev = [
-    "basedpyright-as-pyright",
-    "pytest",
-    "pytest-pyright",
-]
+dev = ["basedpyright-as-pyright", "pytest", "pytest-pyright"]
 
 [build-system]
 requires = ["hatchling"]
@@ -26,7 +22,15 @@ packages = ["lib/bukzor"]
 python_classes = ["Describe*", "When*", "Test*"]
 python_functions = ["it_*", "test_*"]
 # pytest defaults, plus trash/ (scratch)
-norecursedirs = ["*.egg", ".*", "build", "dist", "node_modules", "venv", "trash"]
+norecursedirs = [
+  "*.egg",
+  ".*",
+  "build",
+  "dist",
+  "node_modules",
+  "venv",
+  "trash",
+]
 
 [tool.pyright]
 typeCheckingMode = "strict"

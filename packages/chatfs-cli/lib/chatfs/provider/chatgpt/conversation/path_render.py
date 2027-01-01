@@ -23,6 +23,7 @@ boundary stays crossable only through argv/stdio, so the CLI-shaped
 calling convention stays exercised and no subsystem can grow a coupling
 wider than that peephole.
 """
+
 from chatfs.layout import data_dir_of
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.atomic import staged
@@ -42,11 +43,13 @@ def main() -> None:
     uuid = chat_dir.name
     data_dir = data_dir_of(chat_dir)
     meta_path = data_dir / "meta.json"
-    assert meta_path.exists(), f"missing meta.json: run index browse first ({meta_path})"
+    assert (
+        meta_path.exists()
+    ), f"missing meta.json: run index browse first ({meta_path})"
     conversation = data_dir / "conversation.json"
-    assert conversation.exists(), (
-        f"missing conversation.json: run conversation browse first ({conversation})"
-    )
+    assert (
+        conversation.exists()
+    ), f"missing conversation.json: run conversation browse first ({conversation})"
 
     with staged(chat_dir, anchor=data_dir) as tmp:
         tmp.mkdir(parents=True)

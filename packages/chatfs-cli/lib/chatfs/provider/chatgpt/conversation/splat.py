@@ -20,11 +20,11 @@ from decimal import Decimal
 from pathlib import Path
 from typing import override
 
+from chatfs.parsing import parsing
 from chatfs.provider.chatgpt import json
 from chatfs.provider.chatgpt.json import JsonObj
 from chatfs.shell import sh as chatfs_sh
 from chatfs.splat import fenced_json, render_details
-from chatfs.parsing import parsing
 from chatfs.user_error import reports_user_errors
 
 MARKDOWN_PLACEHOLDER = "$MARKDOWN"
@@ -94,7 +94,9 @@ class ConversationLink:
 
     def write(self, conversations_dir: Path, messages_dir: Path) -> None:
         """Write this link to the filesystem."""
-        conv_dir = conversations_dir / Path(*self.path) if self.path else conversations_dir
+        conv_dir = (
+            conversations_dir / Path(*self.path) if self.path else conversations_dir
+        )
         conv_dir.mkdir(parents=True, exist_ok=True)
         link_name = str(self)
         basename = str(self.message)
@@ -386,7 +388,10 @@ def extract_text_content(raw: JsonObj) -> str | None:
             file=sys.stderr,
         )
         return render_details(
-            "unmodeled", "❓", f"Unrecognized content: {content_type}", fenced_json(content)
+            "unmodeled",
+            "❓",
+            f"Unrecognized content: {content_type}",
+            fenced_json(content),
         )
 
 
@@ -504,7 +509,10 @@ def prepare_message(raw: JsonObj) -> JsonObj:
     assert isinstance(parts, list), parts
     if not any(isinstance(p, str) and p.strip() for p in parts):
         return raw
-    return {**raw, "message": {**inner, "content": {**content, "parts": [MARKDOWN_PLACEHOLDER]}}}
+    return {
+        **raw,
+        "message": {**inner, "content": {**content, "parts": [MARKDOWN_PLACEHOLDER]}},
+    }
 
 
 def splat(src: Path, base_dir: Path) -> tuple[int, int]:

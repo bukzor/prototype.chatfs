@@ -26,6 +26,6 @@ interface.
 
 ## Design Constraint
 
-Control plane reads are an exception to "no work on read" — they compute
-dynamic content but must still be fast (no network, no subprocesses). They
-read in-memory state, not external resources.
+Control plane reads are an exception to "no work on read" — they compute dynamic
+content but must still be fast (no network, no subprocesses). They read
+in-memory state, not external resources.

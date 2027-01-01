@@ -1,6 +1,7 @@
 # Technical Policy
 
-Cross-cutting normative guidance — how we achieve requirements (means, not ends).
+Cross-cutting normative guidance — how we achieve requirements (means, not
+ends).
 
 ## What belongs here
 

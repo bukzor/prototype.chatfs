@@ -30,9 +30,15 @@ pub enum Path {
 impl Clone for Path {
     fn clone(&self) -> Self {
         match self {
-            Path::Dir { read } => Path::Dir { read: Arc::clone(read) },
-            Path::File { read } => Path::File { read: Arc::clone(read) },
-            Path::Symlink { read } => Path::Symlink { read: Arc::clone(read) },
+            Path::Dir { read } => Path::Dir {
+                read: Arc::clone(read),
+            },
+            Path::File { read } => Path::File {
+                read: Arc::clone(read),
+            },
+            Path::Symlink { read } => Path::Symlink {
+                read: Arc::clone(read),
+            },
         }
     }
 }

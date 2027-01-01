@@ -10,7 +10,7 @@ keeps this from becoming a second, drifting copy of each leaf's argv contract.
 from collections.abc import Sequence
 from urllib.parse import urlparse
 
-from chatfs.provider.registry import PROVIDERS, PROVIDER_BY_HOST, module_for
+from chatfs.provider.registry import PROVIDER_BY_HOST, PROVIDERS, module_for
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.place import resolve_chat_dir
 

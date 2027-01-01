@@ -6,9 +6,8 @@ why:
 
 # No Network Activity on Read
 
-All filesystem read operations (readdir, getattr, open, read) serve from
-cache. No network requests, no subprocess invocations, no file generation
-during reads.
+All filesystem read operations (readdir, getattr, open, read) serve from cache.
+No network requests, no subprocess invocations, no file generation during reads.
 
 This is load-bearing. Editors, ripgrep, shell completion, and file watchers
 generate rapid, speculative reads. If reads triggered network activity, the

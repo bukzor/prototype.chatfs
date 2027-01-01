@@ -29,8 +29,8 @@ test("startCapture → chrome-har produces usable HAR", async ({
 
   /** @param {string} suffix */
   const byUrl = (suffix) =>
-    har.log.entries.find(
-      (/** @type {any} */ e) => e.request.url.endsWith(suffix),
+    har.log.entries.find((/** @type {any} */ e) =>
+      e.request.url.endsWith(suffix),
     );
 
   const root = byUrl(`:${toyServer.port}/`);

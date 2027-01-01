@@ -11,8 +11,8 @@
 //! cat /tmp/dyn_fs/counters/hits.txt  # => "0\n", "1\n", "2\n", ...
 //! ```
 
-use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use chatfs_fuser::prelude::*;
 
@@ -33,7 +33,9 @@ fn main() -> Result<()> {
         })
         .build()?;
 
-    let mountpoint = std::env::args().nth(1).expect("usage: dynamic <mountpoint>");
+    let mountpoint = std::env::args()
+        .nth(1)
+        .expect("usage: dynamic <mountpoint>");
     fs.mount(&mountpoint)?;
 
     Ok(())

@@ -21,16 +21,15 @@ bb1-purity:
 # In-Page `fetch`/XHR Wrapping
 
 Monkey-patch `fetch` and `XMLHttpRequest` in injected page JS. No
-browser-automation layer at all beyond driving navigation — on paper
-the cheapest candidate in the set.
+browser-automation layer at all beyond driving navigation — on paper the
+cheapest candidate in the set.
 
-**Why it's dominated, not frontier:** vetoed by silent-miss risk, the
-decisive axis. It misses document loads and any subresource not
-fetched through the wrapped APIs, plus workers, WebSockets, and SSE
-entirely — and there is no way to detect what was missed, because the
-miss happens outside any code this design controls. `capture-everything`
-is precisely the guarantee this design cannot make, and cannot even
-report failing to make.
+**Why it's dominated, not frontier:** vetoed by silent-miss risk, the decisive
+axis. It misses document loads and any subresource not fetched through the
+wrapped APIs, plus workers, WebSockets, and SSE entirely — and there is no way
+to detect what was missed, because the miss happens outside any code this design
+controls. `capture-everything` is precisely the guarantee this design cannot
+make, and cannot even report failing to make.
 
-Illustrative as the shape "small code, unbounded blind spot" takes —
-the failure mode `capture-everything` exists to rule out.
+Illustrative as the shape "small code, unbounded blind spot" takes — the failure
+mode `capture-everything` exists to rule out.

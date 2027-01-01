@@ -35,7 +35,7 @@ Use an incubator when you find yourself saying:
 - "I need to prototype this to understand the implications"
 - "This decision affects too many things to rush it"
 
-**Multi-phase incubators:** Some design problems span multiple milestones.
-Each phase informs the next.
+**Multi-phase incubators:** Some design problems span multiple milestones. Each
+phase informs the next.
 
 For current status of any incubator, read its own CLAUDE.md and README.md.

@@ -27,8 +27,9 @@ Seven constraints that define the architecture. Breaking any breaks the design.
 7. **Linux-first (FUSE3) + WSL2 counts as Linux**
 
 **Gotchas:**
-- Tool chatter (editors, ripgrep, completion) causes many FS ops — the
-  "no network on read" + explicit trigger design neutralizes this
+
+- Tool chatter (editors, ripgrep, completion) causes many FS ops — the "no
+  network on read" + explicit trigger design neutralizes this
 - Pick a simple stable inode scheme early (`inode = hash(path)`) to avoid
   weirdness with tools that cache inodes
 

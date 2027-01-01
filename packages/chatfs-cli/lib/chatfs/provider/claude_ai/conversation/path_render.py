@@ -26,6 +26,7 @@ stage is still factored into its own importable, testable function
 (`splat.splat`, `render.render_chat_dir`) — just not called that way
 from here.
 """
+
 from pathlib import Path
 
 from chatfs.layout import data_dir_of
@@ -41,11 +42,13 @@ def path_render(chat_dir: Path) -> None:
     uuid = chat_dir.name
     data_dir = data_dir_of(chat_dir)
     meta_path = data_dir / "meta.json"
-    assert meta_path.exists(), f"missing meta.json: run index browse first ({meta_path})"
+    assert (
+        meta_path.exists()
+    ), f"missing meta.json: run index browse first ({meta_path})"
     conversation = data_dir / "conversation.json"
-    assert conversation.exists(), (
-        f"missing conversation.json: run conversation browse first ({conversation})"
-    )
+    assert (
+        conversation.exists()
+    ), f"missing conversation.json: run conversation browse first ({conversation})"
 
     with staged(chat_dir, anchor=data_dir) as tmp:
         tmp.mkdir(parents=True)

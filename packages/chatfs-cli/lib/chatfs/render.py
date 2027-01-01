@@ -150,7 +150,12 @@ def normalize_turnless(
         if node not in turns:
             turns[node] = make_turn(node)
     tree = ConversationTree(
-        tree.root, parent_of, children, tree.created, tree.current, tree.uncaptured_versions
+        tree.root,
+        parent_of,
+        children,
+        tree.created,
+        tree.current,
+        tree.uncaptured_versions,
     )
     return tree, turns
 
@@ -281,7 +286,9 @@ class Renderer:
             if primary is not None and node != primary
             else ""
         )
-        priors = [self.number(c) for c in kids if c != primary] if node == primary else []
+        priors = (
+            [self.number(c) for c in kids if c != primary] if node == primary else []
+        )
         if node in self.uncaptured:
             priors.append("not captured")
         revisions = f"prior revisions: {', '.join(priors)}" if priors else ""
@@ -294,7 +301,9 @@ class Renderer:
         # turn.time can be "" (e.g. aistudio turns from an era whose capture
         # didn't carry createTime) -- drop it rather than leave a dangling
         # separator in the heading.
-        meta = " · ".join(part for part in (self.number(node), turn.sender, turn.time) if part)
+        meta = " · ".join(
+            part for part in (self.number(node), turn.sender, turn.time) if part
+        )
         title = f"# [{meta}{note}]({turn.link})"
         title += self.backlink(node, prev_seq)
         parts = (
@@ -309,7 +318,9 @@ class Renderer:
         prefix = "> " * depth
         return "".join((prefix + line).rstrip() + "\n" for line in body.splitlines())
 
-    def divider(self, node: str, depth: int, prev_depth: int, prev_seq: int | None) -> str:
+    def divider(
+        self, node: str, depth: int, prev_depth: int, prev_seq: int | None
+    ) -> str:
         """The separator above this section. A later sibling attempt gets a
         rule at the fork's depth, closing the previous attempt's island; every
         other boundary is a blank quoted at the shallower of the two depths,

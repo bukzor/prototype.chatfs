@@ -8,6 +8,7 @@ Resolves the conversation id from the URL and delegates to path_render
 against `.chat/$id/`, as a subprocess (see path_render's own module
 docstring for why).
 """
+
 from chatfs.cli import extract_cache
 from chatfs.layout import chat_dir_for, data_dir_for
 from chatfs.provider.aistudio import layout as aistudio_layout
@@ -28,9 +29,9 @@ def main() -> None:
 
     id_ = aistudio_layout.uuid_from_url(url)
     chat_dir = chat_dir_for(id_, root)
-    assert (data_dir_for(id_, root) / "meta.json").exists(), (
-        f"chat not yet placed: {chat_dir} (run conversation url browse first)"
-    )
+    assert (
+        data_dir_for(id_, root) / "meta.json"
+    ).exists(), f"chat not yet placed: {chat_dir} (run conversation url browse first)"
 
     _ = chatfs_sh.run(
         [

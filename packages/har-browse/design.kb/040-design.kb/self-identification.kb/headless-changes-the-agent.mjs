@@ -25,8 +25,8 @@ import { tmpdir } from "node:os";
 /** Read everything a site could compare against a real browser. */
 const PROBE = () => ({
   ua: navigator.userAgent,
-  brands: /** @type {any} */ (navigator)
-    .userAgentData.brands.map((b) => `"${b.brand}";v="${b.version}"`)
+  brands: /** @type {any} */ (navigator).userAgentData.brands
+    .map((b) => `"${b.brand}";v="${b.version}"`)
     .join(", "),
   screen: `${screen.width}x${screen.height}`,
   viewport: `${innerWidth}x${innerHeight}`,

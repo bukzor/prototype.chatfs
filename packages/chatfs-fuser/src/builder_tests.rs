@@ -1,9 +1,9 @@
 use fuser::{Errno, INodeNo};
 
+use crate::FilesystemBuilder;
 use crate::node_ops::NodeOps;
 use crate::path_segment::Path;
 use crate::resolve::{Resolved, resolve_stale};
-use crate::FilesystemBuilder;
 
 const ROOT: INodeNo = INodeNo(1);
 const UID: u32 = 1000;

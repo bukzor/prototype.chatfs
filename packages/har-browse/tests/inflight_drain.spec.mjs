@@ -30,10 +30,16 @@ test("in-flight request completing within the grace period is captured", async (
   const messages = await drainMessages(session);
 
   const rr = findRR(messages, "id=inflight");
-  expect(rr, "response arriving after Done click, within grace, is captured").toBeTruthy();
+  expect(
+    rr,
+    "response arriving after Done click, within grace, is captured",
+  ).toBeTruthy();
 
   const rwbs = messages.filter((m) => m.method === "Network.requestWillBeSent");
-  expect(rwbs.length, "requestWillBeSent events still pass through").toBeGreaterThan(0);
+  expect(
+    rwbs.length,
+    "requestWillBeSent events still pass through",
+  ).toBeGreaterThan(0);
 });
 
 test("in-flight request completing within the DEFAULT grace period is captured", async ({
@@ -55,7 +61,10 @@ test("in-flight request completing within the DEFAULT grace period is captured",
   const messages = await drainMessages(session);
 
   const rr = findRR(messages, "id=default-grace");
-  expect(rr, "response arriving shortly after Done click is captured under the default grace period").toBeTruthy();
+  expect(
+    rr,
+    "response arriving shortly after Done click is captured under the default grace period",
+  ).toBeTruthy();
 });
 
 test("capture ends promptly once in-flight requests settle, not after the full grace period", async ({
@@ -87,7 +96,10 @@ test("capture ends promptly once in-flight requests settle, not after the full g
     elapsed,
     `drain ended promptly (${elapsed}ms), not after the ${HUGE_GRACE_MS}ms grace period`,
   ).toBeLessThan(5000);
-  expect(findRR(messages, "id=finished"), "finished request captured").toBeTruthy();
+  expect(
+    findRR(messages, "id=finished"),
+    "finished request captured",
+  ).toBeTruthy();
 });
 
 test("hung request does not block capture end past the grace period", async ({
@@ -111,7 +123,10 @@ test("hung request does not block capture end past the grace period", async ({
 
   const start = Date.now();
   const guard = new Promise((_, rej) =>
-    setTimeout(() => rej(new Error("drain did not end after the grace period")), 10_000),
+    setTimeout(
+      () => rej(new Error("drain did not end after the grace period")),
+      10_000,
+    ),
   );
   await Promise.race([drainMessages(session), guard]);
   const elapsed = Date.now() - start;

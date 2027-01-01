@@ -110,7 +110,9 @@ def _locked(anchor: Path, mode: Mode) -> Generator[None]:
         yield  # borrow: no flock call (it would convert the held lock)
         return
     fd = os.open(anchor, os.O_RDONLY | os.O_DIRECTORY)
-    os.set_inheritable(fd, True)  # survive exec via chatfs.shell.sh.run's close_fds=False
+    os.set_inheritable(
+        fd, True
+    )  # survive exec via chatfs.shell.sh.run's close_fds=False
     try:
         fcntl.flock(fd, _FLOCK_OP[mode])
         registry[key] = Lock(fd, mode, owned=True)
@@ -132,7 +134,9 @@ def _key(anchor: Path) -> tuple[int, int]:
 def _sync_env() -> None:
     """Registry mutation and env rewrite are one transaction."""
     if registry:
-        os.environ[_ENV] = " ".join(f"{lock.fd}:{lock.mode}" for lock in registry.values())
+        os.environ[_ENV] = " ".join(
+            f"{lock.fd}:{lock.mode}" for lock in registry.values()
+        )
     else:
         _ = os.environ.pop(_ENV, None)
 

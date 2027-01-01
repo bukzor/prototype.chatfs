@@ -1,9 +1,8 @@
 """Shared types for the claude-ai mockup."""
 
-from typing import Literal, NotRequired, TypeGuard, TypedDict
+from typing import Literal, NotRequired, TypedDict, TypeGuard
 
 from typed_json import JsonObject, JsonValue
-
 
 type Several[T] = tuple[T, ...]
 """A read-only homogeneous sequence — covariant, unlike `list`, so a function
@@ -155,8 +154,10 @@ def is_index_page(value: JsonValue) -> TypeGuard[IndexPage]:
     if not isinstance(value, dict):
         return False
     data = value.get("data")
-    return isinstance(data, list) and isinstance(value.get("has_more"), bool) and all(
-        is_index_item(i) for i in data
+    return (
+        isinstance(data, list)
+        and isinstance(value.get("has_more"), bool)
+        and all(is_index_item(i) for i in data)
     )
 
 

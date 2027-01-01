@@ -6,19 +6,22 @@ Claude.ai conversations support forking: at any message, you can branch to
 explore alternative directions. Users often maintain 2-3 active forks per
 conversation, switching between them for different perspectives.
 
-**Challenge:** Represent this branching structure across three layers of abstraction:
+**Challenge:** Represent this branching structure across three layers of
+abstraction:
 
 1. **What does the Claude API return?** (M1-CLAUDE: claude-native layer)
 2. **What should our normalized API provide?** (M2-VFS: normalized layer)
 3. **How do we represent forks on disk?** (M3-CACHE: filesystem layer)
 
-Each question builds on the previous answer. We can't normalize what we don't understand, and we can't persist what we haven't normalized.
+Each question builds on the previous answer. We can't normalize what we don't
+understand, and we can't persist what we haven't normalized.
 
 ## Prior Art: chatgpt-splat "Rotate 90 Degrees" Layout
 
 The ChatGPT splat tool already implements a fork representation for ChatGPT
-conversations (see `packages/chatfs-cli/lib/chatfs/provider/chatgpt/conversation/splat.py`
-and `docs/dev/background.kb/canonical-conversation-graph.md`).
+conversations (see
+`packages/chatfs-cli/lib/chatfs/provider/chatgpt/conversation/splat.py` and
+`docs/dev/background.kb/canonical-conversation-graph.md`).
 
 **Key insight:** Linear chains are flat siblings; forks create subdirectories.
 This avoids unnecessary nesting while naturally representing fork-of-fork. The
@@ -36,13 +39,15 @@ ChatGPT's.
 **Question:** What does claude.ai actually return for forked conversations?
 
 **Critical unknowns:**
+
 1. How does the API represent forks? (parent_uuid? fork_point? ancestry chain?)
 2. What's in the conversation metadata for forked conversations?
 3. Can we list all forks from a parent conversation?
 4. How are forks identified? (separate UUID? same UUID + branch ID?)
 5. Do forked conversations appear in `list_conversations()`?
 
-**Action:** Investigate API responses for actual forked conversations (user has essential content on multiple forks)
+**Action:** Investigate API responses for actual forked conversations (user has
+essential content on multiple forks)
 
 **Deliverable:** Document exact API behavior in `api-investigation.md`
 
@@ -53,6 +58,7 @@ ChatGPT's.
 **Depends on:** Phase 1 findings + ChatGPT/other provider research
 
 **Critical unknowns:**
+
 1. What fork metadata is common across providers (Claude, ChatGPT, Linear)?
 2. How do we represent provider-specific fork features in normalized schema?
 3. What fork operations need to work across all providers?
@@ -66,7 +72,9 @@ ChatGPT's.
 **Depends on:** Phase 2 normalized schema
 
 **Critical unknowns:**
-1. Flat naming? Nested directories? Git-like refs? (see candidate approaches below)
+
+1. Flat naming? Nested directories? Git-like refs? (see candidate approaches
+   below)
 2. How to make fork navigation obvious with standard Unix tools?
 3. How to support lazy loading while preserving fork relationships?
 
@@ -206,20 +214,20 @@ ChatGPT's.
 ## Next Steps
 
 **Immediate (M1-CLAUDE):**
+
 1. Use existing unofficial-claude-api to inspect forked conversation responses
 2. User has forked conversations with essential content - investigate those
 3. Document exact JSON fields and relationships in `api-investigation.md`
-4. Implement `native/claude` layer (M1-CLAUDE) that outputs whatever Claude returns
+4. Implement `native/claude` layer (M1-CLAUDE) that outputs whatever Claude
+   returns
 
-**Later (M2-VFS):**
-5. Research how other chat providers (ChatGPT, Google AI Studio) handle similar concepts
-6. Design normalized schema that accommodates all chat providers
-7. See separate incubator: `../chat-provider-normalization/`
+**Later (M2-VFS):** 5. Research how other chat providers (ChatGPT, Google AI
+Studio) handle similar concepts 6. Design normalized schema that accommodates
+all chat providers 7. See separate incubator: `../chat-provider-normalization/`
 
-**Much Later (M3-CACHE):**
-8. Prototype filesystem approaches (Option A, B, C) with normalized schema
-9. User testing: which feels better for grep/navigation?
-10. Write `DECISION.md` with chosen approach
+**Much Later (M3-CACHE):** 8. Prototype filesystem approaches (Option A, B, C)
+with normalized schema 9. User testing: which feels better for
+grep/navigation? 10. Write `DECISION.md` with chosen approach
 
 ## Success Criteria
 

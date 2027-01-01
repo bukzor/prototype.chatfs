@@ -14,6 +14,12 @@ import shutil
 import sys
 from pathlib import Path
 
+from chatfs.layout import chat_dir_for, data_dir_for
+from chatfs.provider.claude_code.layout import Conversation, Meta, parse_time
+from chatfs.shell import locks as chatfs_locks
+from chatfs.shell.atomic import staged
+from chatfs.shell.place import place_meta
+from chatfs.user_error import UserError
 from claude_code_session.records import (
     message_times,
     parse_records,
@@ -21,13 +27,6 @@ from claude_code_session.records import (
     text_field,
 )
 from typed_json import JsonObject
-
-from chatfs.layout import chat_dir_for, data_dir_for
-from chatfs.provider.claude_code.layout import Conversation, Meta, parse_time
-from chatfs.shell import locks as chatfs_locks
-from chatfs.shell.atomic import staged
-from chatfs.shell.place import place_meta
-from chatfs.user_error import UserError
 
 
 def read_session(src: Path) -> list[JsonObject]:
@@ -77,7 +76,9 @@ def capture_session(src: Path, root: Path) -> Path:
         records = read_session(data_dir / "session.jsonl")
         with staged(data_dir / "conversation.json", anchor=data_dir) as tmp:
             document = Conversation(uuid=uuid, records=records)
-            _ = tmp.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n")
+            _ = tmp.write_text(
+                json.dumps(document, indent=2, ensure_ascii=False) + "\n"
+            )
 
         times = message_times(records)
         meta = Meta(

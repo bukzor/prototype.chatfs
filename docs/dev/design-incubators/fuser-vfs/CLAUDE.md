@@ -12,6 +12,7 @@ content as a filesystem.
 ## Source Material
 
 Design principles extracted from a ChatGPT design session (2026-03-04). See:
+
 - `data/todo-llmfs.chatgpt.com.splat/extracted/02-design-spec-9-section.md`
 - `data/todo-llmfs.chatgpt.com.splat/extracted/03-architectural-invariants.md`
 

@@ -4,7 +4,7 @@
 
 ## Setup
 
-To *use* chatfs rather than develop it, see [docs/how-to-chatfs.md] — the
+To _use_ chatfs rather than develop it, see [docs/how-to-chatfs.md] — the
 working pipeline is `packages/chatfs-cli/`; `uv sync` installs its
 `chatfs-provider-<provider>-<noun>-<verb>` commands.
 
@@ -55,8 +55,7 @@ docs/
     └── devlog/              # Session history
 ```
 
-See [docs/dev/design.kb/] for
-architecture details.
+See [docs/dev/design.kb/] for architecture details.
 
 ## Running Tests
 
@@ -76,9 +75,9 @@ basedpyright    # likewise; clean repo-wide, docs/ exploration scripts included
 ```
 
 `typesafety/` tests (pyright-driven, e.g. `packages/chatfs-cli/typesafety/`)
-don't run under the root-level `pytest` above -- `pytest-pyright`'s
-collection check is relative to cwd, not repo root. Run them from the
-owning package: `cd packages/chatfs-cli && pytest typesafety`.
+don't run under the root-level `pytest` above -- `pytest-pyright`'s collection
+check is relative to cwd, not repo root. Run them from the owning package:
+`cd packages/chatfs-cli && pytest typesafety`.
 
 ### Understanding Data Flow
 
@@ -96,13 +95,16 @@ See [docs/dev/design.kb/040-design.kb/black-box-decomposition.md] for details.
 
 ### Working with the Cache
 
-Sync is explicit — touch a conversation file to trigger refresh. Reads always serve from cache, never hit the network.
+Sync is explicit — touch a conversation file to trigger refresh. Reads always
+serve from cache, never hit the network.
 
-See [docs/dev/design.kb/040-design.kb/sync-control-plane.md] for cache structure and sync triggers.
+See [docs/dev/design.kb/040-design.kb/sync-control-plane.md] for cache structure
+and sync triggers.
 
 ## Architecture
 
-**Rust FUSE daemon** mounts conversations as a filesystem. A **Node/Playwright sidecar** handles browser-driven capture.
+**Rust FUSE daemon** mounts conversations as a filesystem. A **Node/Playwright
+sidecar** handles browser-driven capture.
 
 **Pipeline:** BB1 (capture) → BB2 (extract) → BB3 (render)
 
@@ -113,27 +115,30 @@ See [docs/dev/design.kb/040-design.kb/sync-control-plane.md] for cache structure
 **Key properties:**
 
 - **No network on read:** All filesystem reads serve from cache
-- **Explicit sync:** User triggers capture (e.g. `touch` a file), never a side effect of reading
-- **Provider plugins:** Adding a provider means implementing BB1/BB2 — core is unchanged
-- **Work enqueueing:** FUSE handlers stay fast; expensive work runs in a background job queue
+- **Explicit sync:** User triggers capture (e.g. `touch` a file), never a side
+  effect of reading
+- **Provider plugins:** Adding a provider means implementing BB1/BB2 — core is
+  unchanged
+- **Work enqueueing:** FUSE handlers stay fast; expensive work runs in a
+  background job queue
 
-See [docs/dev/design.kb/] for the layered design knowledge, with decision rationale inline in each entry.
+See [docs/dev/design.kb/] for the layered design knowledge, with decision
+rationale inline in each entry.
 
 ## Design Decisions
 
 For detailed rationale on architectural choices, see:
 
-- [docs/dev/design.kb/] - Layered design knowledge
-  (mission → goals → requirements → design); decision rationale is inline
-  with each entry
+- [docs/dev/design.kb/] - Layered design knowledge (mission → goals →
+  requirements → design); decision rationale is inline with each entry
 - [docs/dev/design-incubators/] - Unsolved problems being explored
 
 ## Contributing Workflow
 
 1. Read relevant design docs in [docs/dev/design.kb/]
-3. Implement changes
-4. Test with JSONL layer pipeline
-5. Update documentation if needed
+2. Implement changes
+3. Test with JSONL layer pipeline
+4. Update documentation if needed
 
 **For major changes:**
 

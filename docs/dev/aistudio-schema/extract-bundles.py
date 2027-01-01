@@ -16,6 +16,7 @@ Usage:
 Module id: the `m=<id>` segment of the gstatic module URL (`_b`, `AgQvWc`, ...).
 Bodies are deduped; a tag collision with differing content gets a `~N` suffix.
 """
+
 import os
 import re
 import sys

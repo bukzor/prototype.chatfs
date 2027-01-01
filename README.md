@@ -1,14 +1,15 @@
 # chatfs - Lazy Filesystem for Chat Conversations
 
-Browse your chat conversations (claude.ai, ChatGPT) as files and directories, with on-demand lazy loading.
+Browse your chat conversations (claude.ai, ChatGPT) as files and directories,
+with on-demand lazy loading.
 
 ## Status
 
 ⚠️ **Pre-Alpha.** The FUSE mount below doesn't exist yet.
 
 What does work today: a hand-driven CLI that pulls a conversation out of
-claude.ai, chatgpt.com, AI Studio, or Claude Code and writes it to disk as markdown. See
-[docs/how-to-chatfs.md].
+claude.ai, chatgpt.com, AI Studio, or Claude Code and writes it to disk as
+markdown. See [docs/how-to-chatfs.md].
 
 ## What This Will Do
 
@@ -37,21 +38,28 @@ Your conversations on claude.ai are trapped in a web UI. You can't:
 
 They're in browser tabs, not files - locked away from the Unix toolchain.
 
-**Technical constraints:** The official Anthropic API cannot access claude.ai conversations (separate systems). Browser extensions only do manual one-shot exports. chatfs solves this with lazy filesystem access.
+**Technical constraints:** The official Anthropic API cannot access claude.ai
+conversations (separate systems). Browser extensions only do manual one-shot
+exports. chatfs solves this with lazy filesystem access.
 
 ## The Solution
 
 chatfs mounts conversations as a FUSE filesystem, with browser-driven capture:
 
 - **FUSE mount:** Conversations appear as files at `/mnt/llmfs/<provider>/`
-- **No network on read:** All reads serve from cache — grep, ls, editors work instantly
-- **Explicit sync:** User triggers capture via control files, never as a side effect
-- **Browser-driven capture:** Playwright sidecar attaches to your browser session
-- **Standard tools:** Mounted files work with grep/cat/ls/find — no special tools needed
+- **No network on read:** All reads serve from cache — grep, ls, editors work
+  instantly
+- **Explicit sync:** User triggers capture via control files, never as a side
+  effect
+- **Browser-driven capture:** Playwright sidecar attaches to your browser
+  session
+- **Standard tools:** Mounted files work with grep/cat/ls/find — no special
+  tools needed
 
 ## Architecture
 
-**Rust FUSE daemon** mounts conversations as a filesystem. A **Node/Playwright sidecar** handles browser-driven capture.
+**Rust FUSE daemon** mounts conversations as a filesystem. A **Node/Playwright
+sidecar** handles browser-driven capture.
 
 **Pipeline:** BB1 (capture) → BB2 (extract) → BB3 (render)
 
@@ -60,6 +68,7 @@ chatfs mounts conversations as a FUSE filesystem, with browser-driven capture:
 - **BB3 (render):** Writes markdown files and metadata to cache
 
 **Key principles:**
+
 - Reads serve from cache — no network on read
 - Sync is always user-triggered (control files, not side effects)
 - Providers are plugins — adding one requires only BB1/BB2 implementation
@@ -72,7 +81,10 @@ See [HACKING.md] for development setup and architecture.
 
 ## Design Documentation
 
-- [docs/dev/design.kb/] - Layered design knowledge (mission → goals → requirements → design). Decision rationale lives inline with the relevant entries (e.g. `040-design.kb/capture-pattern.md`, `040-design.kb/user-interface.md`).
+- [docs/dev/design.kb/] - Layered design knowledge (mission → goals →
+  requirements → design). Decision rationale lives inline with the relevant
+  entries (e.g. `040-design.kb/capture-pattern.md`,
+  `040-design.kb/user-interface.md`).
 
 ## Related Projects
 

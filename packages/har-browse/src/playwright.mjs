@@ -32,7 +32,9 @@ export const chromium = {
         // manager / translate suppression). The automation itself is
         // CDP-driven and independent of this flag.
         "--enable-automation",
-        ...(Array.isArray(opts.ignoreDefaultArgs) ? opts.ignoreDefaultArgs : []),
+        ...(Array.isArray(opts.ignoreDefaultArgs)
+          ? opts.ignoreDefaultArgs
+          : []),
       ],
       args: [
         // Hides navigator.webdriver at the blink level. Empirically

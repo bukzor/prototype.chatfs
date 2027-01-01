@@ -17,7 +17,7 @@ sits at a later JSPB slot with **no accessor in these bundles**. So `walk-graph`
 recovers ~2 of the Prompt message's ~14+ fields and stops before the content.
 
 **Consequence for the enterprise.** The turn/role/content field numbers — the
-ones an extractor actually needs — are *not* recovered by this method from this
+ones an extractor actually needs — are _not_ recovered by this method from this
 capture. Closing the gap requires either the module that defines the turn
 submessage's getters (a wider re-capture), or positional reverse-engineering
 straight from payloads — which is exactly what the `.jq` already does, bypassing

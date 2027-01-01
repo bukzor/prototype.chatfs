@@ -11,5 +11,5 @@ data or an error code — nothing else.
 
 This is architectural invariant #2 from the chatfs design.
 
-**Verification:** Mount the VFS with the network disabled. All reads succeed
-(or return EAGAIN for stale entries). No timeouts.
+**Verification:** Mount the VFS with the network disabled. All reads succeed (or
+return EAGAIN for stale entries). No timeouts.

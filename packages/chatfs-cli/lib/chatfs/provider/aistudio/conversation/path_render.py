@@ -21,6 +21,7 @@ aistudio.conversation.{splat,render}`), not in-process imports,
 deliberately -- see `design.kb/040-design.kb/driver-model.md`: every
 pipeline-stage boundary stays crossable only through argv/stdio.
 """
+
 from chatfs.layout import data_dir_of
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.atomic import staged
@@ -40,13 +41,13 @@ def main() -> None:
     uuid = chat_dir.name
     data_dir = data_dir_of(chat_dir)
     meta_path = data_dir / "meta.json"
-    assert meta_path.exists(), (
-        f"missing meta.json: run conversation url browse first ({meta_path})"
-    )
+    assert (
+        meta_path.exists()
+    ), f"missing meta.json: run conversation url browse first ({meta_path})"
     conversation = data_dir / "conversation.json"
-    assert conversation.exists(), (
-        f"missing conversation.json: run conversation url browse first ({conversation})"
-    )
+    assert (
+        conversation.exists()
+    ), f"missing conversation.json: run conversation url browse first ({conversation})"
 
     with staged(chat_dir, anchor=data_dir) as tmp:
         tmp.mkdir(parents=True)

@@ -10,8 +10,8 @@ nothing until someone happens to run it. This is the enforcement.
 import ast
 import tomllib
 from collections.abc import Mapping
-from typing import cast
 from pathlib import Path
+from typing import cast
 
 PACKAGE = Path(__file__).parents[2]
 

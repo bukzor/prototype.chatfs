@@ -102,7 +102,11 @@ def has_body(msg: ChatMessage, rendered: Container[str]) -> bool:
     uses, not the raw presence of a `content` list. A `user_canceled` retry
     still gets a single content block, just one holding an empty `text`;
     checking list-truthiness alone would count that hollow block as a body."""
-    return msg["uuid"] in rendered or bool(msg["text"]) or bool(extract_text(tuple(msg["content"])))
+    return (
+        msg["uuid"] in rendered
+        or bool(msg["text"])
+        or bool(extract_text(tuple(msg["content"])))
+    )
 
 
 def normalize_bodiless_nodes(
@@ -138,7 +142,10 @@ def normalize_bodiless_nodes(
                 changed = True
             elif len(kids) == 1:
                 (child,) = kids
-                msgs[child] = {**msgs[child], "parent_message_uuid": m["parent_message_uuid"]}
+                msgs[child] = {
+                    **msgs[child],
+                    "parent_message_uuid": m["parent_message_uuid"],
+                }
                 del msgs[uuid]
                 changed = True
         if not changed:
@@ -175,13 +182,17 @@ def render_conversation(
     if not kept:
         # every message was bodiless -- no tree, and nothing to put in it.
         return "", 0
-    return render_tree(build_tree(kept, surviving_leaf(chat_messages, kept, current)), turns)
+    return render_tree(
+        build_tree(kept, surviving_leaf(chat_messages, kept, current)), turns
+    )
 
 
 def render_chat_dir(chat_dir: Path) -> tuple[str, int]:
     """Load conversation.json + messages/ under an already-splatted
     chat_dir and render markdown. Returns (markdown, turn count)."""
-    conversation = load_conversation_json(chat_dir / DATA_DIR_NAME / "conversation.json")
+    conversation = load_conversation_json(
+        chat_dir / DATA_DIR_NAME / "conversation.json"
+    )
     assert is_conversation(conversation), conversation
 
     chat_messages = tuple(conversation["chat_messages"])
@@ -190,7 +201,9 @@ def render_chat_dir(chat_dir: Path) -> tuple[str, int]:
         # A chat created and never used: no messages, no leaf to build a
         # tree from -- nothing to render (see Conversation.current_leaf_message_uuid).
         return "", 0
-    assert leaf is not None, conversation  # is_conversation guarantees this once non-empty
+    assert (
+        leaf is not None
+    ), conversation  # is_conversation guarantees this once non-empty
 
     turns = load_turns(chat_dir / "messages")
     return render_conversation(chat_messages, leaf, turns)

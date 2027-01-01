@@ -10,14 +10,13 @@ so those side branches are put back in line.
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
-from typed_json import JsonObject
-
 from claude_code_session.records import (
     is_message,
     is_prompt,
     object_field,
     text_field,
 )
+from typed_json import JsonObject
 
 ROOT = "root"
 """Virtual parent of every message that names none."""
@@ -79,7 +78,9 @@ def session_tree(records: Iterable[JsonObject]) -> SessionTree:
         live = [
             branch
             for branch in branches
-            if any(carries_on(messages[n], fork_id) for n in descendants(branch, children))
+            if any(
+                carries_on(messages[n], fork_id) for n in descendants(branch, children)
+            )
         ]
         aside = sorted(
             (n for b in branches if b not in live for n in descendants(b, children)),

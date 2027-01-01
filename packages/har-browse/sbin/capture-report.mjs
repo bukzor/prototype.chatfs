@@ -65,7 +65,8 @@ for await (const line of createInterface({ input, crlfDelay: Infinity })) {
     if (hints.length) {
       wireHinted += 1;
       if (!hintSample.length) {
-        for (const h of hints.sort()) hintSample.push(`${h}: ${params.headers[h]}`);
+        for (const h of hints.sort())
+          hintSample.push(`${h}: ${params.headers[h]}`);
       }
     }
   } else if (method === "Network.responseReceived") {
@@ -86,7 +87,9 @@ for (const ua of userAgents) console.log(`  ${ua}`);
 
 console.log(
   `\nclient hints: ${wireHinted}/${wireRequests} wire requests` +
-    (wireHinted ? "" : "   <-- STRIPPED: no request looked like a real browser"),
+    (wireHinted
+      ? ""
+      : "   <-- STRIPPED: no request looked like a real browser"),
 );
 for (const h of hintSample) console.log(`  ${h}`);
 
@@ -118,7 +121,8 @@ if (failures.length) {
   console.log(`\nfailures (${failures.length}):`);
   for (const f of failures) {
     console.log(`  ${f.status}  ${f.url}`);
-    if (f.body) console.log(`        ${f.body.slice(0, 300).replace(/\n/g, " ")}`);
+    if (f.body)
+      console.log(`        ${f.body.slice(0, 300).replace(/\n/g, " ")}`);
   }
 }
 
@@ -140,6 +144,7 @@ if (values.url) {
       }
     }
     if (postData) console.log(`     sent: ${postData.slice(0, 240)}`);
-    if (r.body) console.log(`     recv: ${r.body.slice(0, 240).replace(/\n/g, " ")}`);
+    if (r.body)
+      console.log(`     recv: ${r.body.slice(0, 240).replace(/\n/g, " ")}`);
   }
 }

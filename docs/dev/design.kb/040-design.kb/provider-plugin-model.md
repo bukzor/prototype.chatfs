@@ -19,34 +19,31 @@ cache layout rules.
 4. How to detect staleness (manual-only, TTL, version file)
 5. What the mounted directory structure looks like
 
-The filesystem core never needs to know message schemas — only that the
-provider can materialize a conversation into cache when asked.
+The filesystem core never needs to know message schemas — only that the provider
+can materialize a conversation into cache when asked.
 
-What building three providers showed about where the provider/universal
-boundary actually falls is recorded at
+What building three providers showed about where the provider/universal boundary
+actually falls is recorded at
 `packages/chatfs-cli/design.kb/040-design.kb/provider-plugin-model.md`:
-provider-shaped logic collapsed to two tiny adapters (a 3-value tuple
-plus timestamp parser for placement, a 2-value tuple for capture), with
-extractors and splat genuinely provider-only.
+provider-shaped logic collapsed to two tiny adapters (a 3-value tuple plus
+timestamp parser for placement, a 2-value tuple for capture), with extractors
+and splat genuinely provider-only.
 
-> [!QUESTION] one multi-provider mount root, or one mount per cache dir?
-> The original sketch mounts providers side by side under
-> `/mnt/llmfs/<provider>/` (`chatgpt/`, `claude.ai/`, ...). The cache
-> tree now has that shape: `--cache` names a cache holding every
-> provider, each writing under `$cache/<provider>/`
-> (`docs/dev/technical-policy.kb/path-ownership.md`, 2026-08-28). One
-> mount over one cache therefore already serves every provider, which
-> collapses most of the original either/or. Still settles with the
-> mount MVP (graduation child 003); what remains genuinely open is
-> narrower — whether the daemon ever composes *several* caches into a
-> single tree, or whether that stays the consumer's arrangement of
-> mounts.
+> [!QUESTION] one multi-provider mount root, or one mount per cache dir? The
+> original sketch mounts providers side by side under `/mnt/llmfs/<provider>/`
+> (`chatgpt/`, `claude.ai/`, ...). The cache tree now has that shape: `--cache`
+> names a cache holding every provider, each writing under `$cache/<provider>/`
+> (`docs/dev/technical-policy.kb/path-ownership.md`, 2026-08-28). One mount over
+> one cache therefore already serves every provider, which collapses most of the
+> original either/or. Still settles with the mount MVP (graduation child 003);
+> what remains genuinely open is narrower — whether the daemon ever composes
+> _several_ caches into a single tree, or whether that stays the consumer's
+> arrangement of mounts.
 
-> [!QUESTION] is a declarative provider manifest still wanted?
-> The sketched per-provider configuration record — accepted `conv_ref`
-> forms, artifact landing paths, cache locations, TTL/invalidation
-> rules, how to report "needs user interaction" — was never built.
-> Three providers landed as code-level adapters (see the package
-> lessons entry above) with no manifest. Settles when the daemon needs
-> to enumerate or configure providers it does not link against; until
-> then the adapter shape may simply have superseded this.
+> [!QUESTION] is a declarative provider manifest still wanted? The sketched
+> per-provider configuration record — accepted `conv_ref` forms, artifact
+> landing paths, cache locations, TTL/invalidation rules, how to report "needs
+> user interaction" — was never built. Three providers landed as code-level
+> adapters (see the package lessons entry above) with no manifest. Settles when
+> the daemon needs to enumerate or configure providers it does not link against;
+> until then the adapter shape may simply have superseded this.

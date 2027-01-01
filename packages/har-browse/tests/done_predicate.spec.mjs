@@ -27,7 +27,10 @@ test("Done-button click alone drains the events iterator", async ({
   // iterator timeout) rather than a generic test timeout from the
   // outer framework.
   const guard = new Promise((_, rej) =>
-    setTimeout(() => rej(new Error("iterator did not drain after click")), 8000),
+    setTimeout(
+      () => rej(new Error("iterator did not drain after click")),
+      8000,
+    ),
   );
   const messages = await Promise.race([drainMessages(session), guard]);
   expect(messages.length, "stream produced events").toBeGreaterThan(0);

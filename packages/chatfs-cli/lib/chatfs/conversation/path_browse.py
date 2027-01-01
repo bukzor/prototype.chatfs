@@ -8,6 +8,7 @@ Resolves the provider from the cache segment the path sits under and runs
 that provider's own `conversation path browse`, forwarding the path
 untouched.
 """
+
 from chatfs.conversation.dispatch import provider_for_path, run_leaf
 from chatfs.user_error import reports_user_errors
 

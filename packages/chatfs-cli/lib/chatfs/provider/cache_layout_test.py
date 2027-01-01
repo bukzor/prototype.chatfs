@@ -24,13 +24,12 @@ from pathlib import Path
 from typing import NamedTuple
 
 import pytest
-
-from typed_json import JsonValue
 from chatfs.cli import CACHE_ENV_VAR
 from chatfs.provider.aistudio.index import browse as aistudio_browse
 from chatfs.provider.chatgpt.index import browse as chatgpt_browse
 from chatfs.provider.claude_ai.index import browse as claude_ai_browse
 from chatfs.provider.registry import PROVIDERS, module_for
+from typed_json import JsonValue
 
 STUB_BIN = Path(__file__).with_suffix("")
 """Holds the `har-browse` the tests put first on PATH."""
@@ -240,9 +239,7 @@ class DescribeProviderCache:
     ):
         cache = prepare(provider, tmp_path, monkeypatch)
 
-        stdout = run_command(
-            module_for(provider.name, "index"), "--cache", str(cache)
-        )
+        stdout = run_command(module_for(provider.name, "index"), "--cache", str(cache))
 
         assert [json.loads(line)["id"] for line in stdout.splitlines()] == [
             provider.chat_id

@@ -8,16 +8,19 @@ references.
 **Start here based on your goal:**
 
 - **New user? Want overview?** → [../README.md] - What the project does
-- **Want to actually use it?** → [how-to-chatfs.md] - Pull a conversation down as markdown
+- **Want to actually use it?** → [how-to-chatfs.md] - Pull a conversation down
+  as markdown
 - **Want to contribute?** → [../HACKING.md] - Setup and development workflow
 - **Resume development session?** → Latest `../.claude/todo*`
-- **Learn system architecture?** → [dev/design.kb/] - Layered design knowledge; decision rationale lives inline with each entry
+- **Learn system architecture?** → [dev/design.kb/] - Layered design knowledge;
+  decision rationale lives inline with each entry
 - **Working with LLM assistant?** → [../CLAUDE.md] - Quick reference guide
 
 **Recommended reading flow for new contributors:**
 
 1. [../HACKING.md] - Setup and conventions
-2. [dev/design.kb/] - Layered design (mission → goals → requirements → design), with rationale inline
+2. [dev/design.kb/] - Layered design (mission → goals → requirements → design),
+   with rationale inline
 
 ## Structure
 

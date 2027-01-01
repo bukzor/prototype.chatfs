@@ -29,7 +29,9 @@ async function hostSession(context, subject) {
   // extends EventEmitter internally — cast through it to reach `.emit`.
   /** @type {Array<(method: string, params: any) => void>} */
   const listeners = [];
-  const bus = /** @type {import("node:events").EventEmitter} */ (/** @type {unknown} */ (cdp));
+  const bus = /** @type {import("node:events").EventEmitter} */ (
+    /** @type {unknown} */ (cdp)
+  );
   const origEmit = bus.emit.bind(bus);
   bus.emit = function (name, ...args) {
     if (typeof name === "string" && name.includes(".")) {
@@ -40,8 +42,7 @@ async function hostSession(context, subject) {
   };
 
   return {
-    send: (method, params) =>
-      cdp.send(/** @type {any} */ (method), params),
+    send: (method, params) => cdp.send(/** @type {any} */ (method), params),
     onEvent: (cb) => listeners.push(cb),
   };
 }

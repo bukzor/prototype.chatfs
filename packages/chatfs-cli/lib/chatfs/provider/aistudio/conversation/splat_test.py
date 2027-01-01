@@ -1,6 +1,10 @@
 """Regression tests for splat's turn classification and rendering."""
 
-from chatfs.provider.aistudio.conversation.splat import basename_for, render_turn, turn_kind
+from chatfs.provider.aistudio.conversation.splat import (
+    basename_for,
+    render_turn,
+    turn_kind,
+)
 from chatfs.provider.aistudio.types import Turn
 
 
@@ -17,7 +21,9 @@ class DescribeTurnKind:
         turn: Turn = {"role": "model", "text": "**Thinking**", "isThought": 1}
         assert turn_kind(turn) == "thought"
 
-    def it_classifies_a_model_turn_that_is_neither_thought_nor_answer_as_unmodeled(self):
+    def it_classifies_a_model_turn_that_is_neither_thought_nor_answer_as_unmodeled(
+        self,
+    ):
         # e.g. a model turn still in progress when captured -- no
         # finishReason yet, not marked as a thought either.
         turn: Turn = {"role": "model", "text": "..."}

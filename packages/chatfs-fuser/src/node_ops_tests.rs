@@ -3,9 +3,9 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use fuser::{Errno, FileType, INodeNo};
 
+use crate::FilesystemBuilder;
 use crate::node_ops::NodeOps;
 use crate::path_segment::{DirEntries, Path};
-use crate::FilesystemBuilder;
 
 const ROOT: INodeNo = INodeNo(1);
 const UID: u32 = 1000;
@@ -67,9 +67,7 @@ fn getattr_file() -> Result<(), Errno> {
 
 #[test]
 fn getattr_file_custom_mode() -> Result<(), Errno> {
-    let ops = build(
-        FilesystemBuilder::new().file("f", || crate::File::new("x").mode(0o644)),
-    );
+    let ops = build(FilesystemBuilder::new().file("f", || crate::File::new("x").mode(0o644)));
     let (lookup, _) = ops.do_lookup(ROOT, "f", UID, GID)?;
     let attr = ops.do_getattr(lookup.ino, UID, GID)?;
     assert_eq!(attr.perm, 0o644);
@@ -159,11 +157,7 @@ fn readlink_not_symlink() -> Result<(), Errno> {
 
 #[test]
 fn readdir_root() -> Result<(), Errno> {
-    let ops = build(
-        FilesystemBuilder::new()
-            .file("b", || "b")
-            .file("a", || "a"),
-    );
+    let ops = build(FilesystemBuilder::new().file("b", || "b").file("a", || "a"));
     let entries = ops.do_readdir(ROOT, 0)?;
     let names: Vec<&str> = entries.iter().map(|(_, _, n)| n.as_str()).collect();
     assert_eq!(names, vec![".", "..", "b", "a"]); // insertion order
@@ -172,11 +166,7 @@ fn readdir_root() -> Result<(), Errno> {
 
 #[test]
 fn readdir_offset() -> Result<(), Errno> {
-    let ops = build(
-        FilesystemBuilder::new()
-            .file("a", || "a")
-            .file("b", || "b"),
-    );
+    let ops = build(FilesystemBuilder::new().file("a", || "a").file("b", || "b"));
     let entries = ops.do_readdir(ROOT, 2)?; // skip . and ..
     let names: Vec<&str> = entries.iter().map(|(_, _, n)| n.as_str()).collect();
     assert_eq!(names, vec!["a", "b"]);
@@ -233,16 +223,22 @@ fn build_vanishing() -> (NodeOps, Arc<AtomicBool>) {
 #[test]
 fn getattr_stale_returns_estale() {
     let (ops, visible) = build_vanishing();
-    let (attr, _) = ops.do_lookup(ROOT, "f", UID, GID).expect("lookup should succeed");
+    let (attr, _) = ops
+        .do_lookup(ROOT, "f", UID, GID)
+        .expect("lookup should succeed");
     visible.store(false, Ordering::Relaxed);
-    let err = ops.do_getattr(attr.ino, UID, GID).expect_err("should be stale");
+    let err = ops
+        .do_getattr(attr.ino, UID, GID)
+        .expect_err("should be stale");
     assert_eq!(i32::from(err), i32::from(Errno::ESTALE));
 }
 
 #[test]
 fn read_stale_returns_estale() {
     let (ops, visible) = build_vanishing();
-    let (attr, _) = ops.do_lookup(ROOT, "f", UID, GID).expect("lookup should succeed");
+    let (attr, _) = ops
+        .do_lookup(ROOT, "f", UID, GID)
+        .expect("lookup should succeed");
     visible.store(false, Ordering::Relaxed);
     let err = ops.do_read(attr.ino, 0, 1024).expect_err("should be stale");
     assert_eq!(i32::from(err), i32::from(Errno::ESTALE));

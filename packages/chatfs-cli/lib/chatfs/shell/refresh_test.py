@@ -13,7 +13,6 @@ from pathlib import Path
 from typing import IO
 
 import pytest
-
 from chatfs.cli import CacheRoot
 from chatfs.layout import chat_dir_for, data_dir_for
 from chatfs.shell import sh as chatfs_sh
@@ -83,7 +82,10 @@ class FakeRun:
 
 class DescribeRefreshProvider:
     def it_browses_a_chat_the_provider_changed_since_the_capture(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str],
     ):
         stale = make_chat(tmp_path, "stale", days_ago(1), days_ago(2))
         anchor = make_chat(tmp_path, "anchor", days_ago(30), days_ago(30))
@@ -120,7 +122,10 @@ class DescribeRefreshProvider:
         assert fake.browsed == []
 
     def it_reports_records_carrying_no_timestamp(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str],
     ):
         undated = make_chat(tmp_path, "undated", None, None)
         anchor = make_chat(tmp_path, "anchor", days_ago(30), days_ago(30))
@@ -133,7 +138,10 @@ class DescribeRefreshProvider:
 
     class WhenTheIndexStopsShortOfTheWindow:
         def it_fails_before_browsing_anything(
-            self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+            self,
+            tmp_path: Path,
+            monkeypatch: pytest.MonkeyPatch,
+            capsys: pytest.CaptureFixture[str],
         ):
             stale = make_chat(tmp_path, "stale", days_ago(1), days_ago(2))
             also_stale = make_chat(tmp_path, "also-stale", days_ago(3), None)
@@ -148,7 +156,10 @@ class DescribeRefreshProvider:
 
     class WhenOneBrowseFails:
         def it_still_browses_the_rest(
-            self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+            self,
+            tmp_path: Path,
+            monkeypatch: pytest.MonkeyPatch,
+            capsys: pytest.CaptureFixture[str],
         ):
             doomed = make_chat(tmp_path, "doomed", days_ago(1), None)
             ok = make_chat(tmp_path, "ok", days_ago(1), None)

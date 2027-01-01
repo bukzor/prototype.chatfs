@@ -30,9 +30,9 @@ cost-benefit-sweh:
 
 **Priority:** Medium\
 **Complexity:** Low (~10 line fix, plus a test)\
-**Context:** Observed in the wild on chatgpt.com capture — piping to a
-consumer that exits early (e.g. `head`, or any `toy_pluck` that finds what
-it wants and bails) kills `har-browse` with a noisy unhandled-error stack:
+**Context:** Observed in the wild on chatgpt.com capture — piping to a consumer
+that exits early (e.g. `head`, or any `toy_pluck` that finds what it wants and
+bails) kills `har-browse` with a noisy unhandled-error stack:
 
 ```
 node:events:497
@@ -43,20 +43,19 @@ Error: write EPIPE
   errno: -32, code: 'EPIPE', syscall: 'write'
 ```
 
-This is standard Unix-pipeline behavior being surfaced as an unhandled
-exception because `process.stdout` in Node emits `error` with no default
-handler.
+This is standard Unix-pipeline behavior being surfaced as an unhandled exception
+because `process.stdout` in Node emits `error` with no default handler.
 
 ## Problem Statement
 
-`har-browse | head -n 20` (or any consumer that closes stdin before
-capture ends) should exit quietly with a non-catastrophic status, not dump
-a Node stack trace. This is the normal Unix pipeline contract.
+`har-browse | head -n 20` (or any consumer that closes stdin before capture
+ends) should exit quietly with a non-catastrophic status, not dump a Node stack
+trace. This is the normal Unix pipeline contract.
 
 ## Proposed Solution
 
-In `src/har_browse.mjs`, register an `error` handler on `process.stdout`
-that gracefully terminates on EPIPE:
+In `src/har_browse.mjs`, register an `error` handler on `process.stdout` that
+gracefully terminates on EPIPE:
 
 ```js
 process.stdout.on("error", (err) => {
@@ -67,28 +66,27 @@ process.stdout.on("error", (err) => {
 });
 ```
 
-Alternatively, wrap the `captureEvents` loop in try/catch for EPIPE and
-break out cleanly, then await the generator's finally block so the
-browser context closes.
+Alternatively, wrap the `captureEvents` loop in try/catch for EPIPE and break
+out cleanly, then await the generator's finally block so the browser context
+closes.
 
 ## Implementation Steps
 
 - [ ] Add `process.stdout.on("error", ...)` guard in `har_browse.mjs`
-- [ ] Ensure generator's `finally` (context.close) still runs — EPIPE
-      mid-write shouldn't leak the browser. May require catching inside
-      the `for await` loop rather than at process level.
-- [ ] Test: `har-browse ... | head -n 1` exits cleanly and the browser
-      process terminates (no zombie Chromium).
+- [ ] Ensure generator's `finally` (context.close) still runs — EPIPE mid-write
+      shouldn't leak the browser. May require catching inside the `for await`
+      loop rather than at process level.
+- [ ] Test: `har-browse ... | head -n 1` exits cleanly and the browser process
+      terminates (no zombie Chromium).
 
 ## Open Questions
 
-- **Exit code on EPIPE**: `0` (consumer got what it wanted, not our
-  failure) vs. `141` (POSIX convention for SIGPIPE-killed processes).
-  Probably `0` — we're the producer and the consumer's early exit isn't
-  our error.
-- **Browser cleanup on EPIPE**: Promise.allSettled drain in capture.mjs
-  happens after stream close; if EPIPE occurs mid-stream, we need the
-  generator's finally (`context.close()`) to run. Verify.
+- **Exit code on EPIPE**: `0` (consumer got what it wanted, not our failure) vs.
+  `141` (POSIX convention for SIGPIPE-killed processes). Probably `0` — we're
+  the producer and the consumer's early exit isn't our error.
+- **Browser cleanup on EPIPE**: Promise.allSettled drain in capture.mjs happens
+  after stream close; if EPIPE occurs mid-stream, we need the generator's
+  finally (`context.close()`) to run. Verify.
 
 ## Success Criteria
 

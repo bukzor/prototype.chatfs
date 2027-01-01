@@ -10,7 +10,6 @@ import sys
 from pathlib import Path
 
 import pytest
-
 from chatfs.shell import atomic as chatfs_atomic
 from chatfs.shell.atomic import recover, staged
 

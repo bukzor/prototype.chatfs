@@ -37,20 +37,21 @@ Captures are written directly into `.data/$UUID/` — no temp staging
 (matches claude-ai's `capture()` policy). If a later step fails, the
 captures remain there for inspection.
 """
+
 from pathlib import Path
 
 import typed_json
-from typed_json import JsonObject
 from chatfs.cli import extract_cache
 from chatfs.layout import chat_dir_for
+from chatfs.parsing import parsing
 from chatfs.provider.chatgpt import layout as chatgpt_layout
 from chatfs.provider.chatgpt.pluck import pluck_index_pages
 from chatfs.provider.chatgpt.types import IndexItem, is_index_item, is_index_page
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.capture import pluck
 from chatfs.url_browse import choose_meta, null_tolerant_mismatches
-from chatfs.parsing import parsing
 from chatfs.user_error import reports_user_errors
+from typed_json import JsonObject
 
 
 def find_index_item(data_dir: Path, uuid: str) -> IndexItem | None:
@@ -72,9 +73,9 @@ def find_index_item(data_dir: Path, uuid: str) -> IndexItem | None:
         for item in page["items"]:
             if item["id"] == uuid:
                 matches.append(item)
-    assert all(m == matches[0] for m in matches), (
-        f"index endpoint returned divergent items for {uuid}: {matches}"
-    )
+    assert all(
+        m == matches[0] for m in matches
+    ), f"index endpoint returned divergent items for {uuid}: {matches}"
     return matches[0] if matches else None
 
 

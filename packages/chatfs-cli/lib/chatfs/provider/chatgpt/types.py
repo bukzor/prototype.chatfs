@@ -1,4 +1,5 @@
 """Shared types for the chatgpt mockup."""
+
 from typing import NotRequired, TypedDict, TypeGuard
 
 from typed_json import JsonValue

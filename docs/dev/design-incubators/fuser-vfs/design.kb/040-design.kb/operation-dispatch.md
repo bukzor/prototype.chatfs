@@ -6,10 +6,11 @@ why:
 
 # FUSE Operation Dispatch
 
-fuser exposes a trait (`Filesystem`) with methods for each FUSE operation.
-The toy needs to implement:
+fuser exposes a trait (`Filesystem`) with methods for each FUSE operation. The
+toy needs to implement:
 
 **Read-path operations (all milestones):**
+
 - `lookup` — resolve name within directory → inode + attributes
 - `getattr` — return file/directory attributes for an inode
 - `readdir` — list directory contents
@@ -17,6 +18,7 @@ The toy needs to implement:
 - `read` — return file data at offset
 
 **Write-path operations (future milestone):**
+
 - `write` — accept data written to control files
 - `setattr` — handle `touch` (timestamp update as sync trigger)
 

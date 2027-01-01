@@ -1,7 +1,5 @@
 """What a record says about itself."""
 
-from typed_json import JsonObject
-
 from claude_code_session.records import (
     content_blocks,
     is_prompt,
@@ -9,6 +7,7 @@ from claude_code_session.records import (
     parse_records,
     session_title,
 )
+from typed_json import JsonObject
 
 
 class DescribeParseRecords:
@@ -39,9 +38,11 @@ class DescribeIsPrompt:
             "type": "user",
             "message": {"content": [{"type": "tool_result"}]},
         }
-        assert [
-            is_prompt(r) for r in (prompt, result, {**prompt, "isMeta": True})
-        ] == [True, False, False]
+        assert [is_prompt(r) for r in (prompt, result, {**prompt, "isMeta": True})] == [
+            True,
+            False,
+            False,
+        ]
 
 
 class DescribeSessionTitle:

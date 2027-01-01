@@ -52,7 +52,10 @@ function branded(meta) {
   return {
     ...meta,
     brands: [...meta.brands, { brand: NAME, version: VERSION.split(".")[0] }],
-    fullVersionList: [...meta.fullVersionList, { brand: NAME, version: VERSION }],
+    fullVersionList: [
+      ...meta.fullVersionList,
+      { brand: NAME, version: VERSION },
+    ],
   };
 }
 
@@ -101,7 +104,11 @@ const VARIANTS = [
   // Is any trailing product refused, or only a name that reads like a
   // tool? Distinguishes "unknown token in the product list" from a
   // keyword match on ours.
-  { name: "`+ Foo/1.0` after `Safari/537.36`", hints: "absent", ua: (base) => `${base} Foo/1.0` },
+  {
+    name: "`+ Foo/1.0` after `Safari/537.36`",
+    hints: "absent",
+    ua: (base) => `${base} Foo/1.0`,
+  },
   {
     name: "`(X11; Linux x86_64; har-browse/1.0.0)`",
     hints: "absent",
@@ -110,7 +117,8 @@ const VARIANTS = [
   {
     name: "`(X11; Linux x86_64; har-browse/1.0.0; +URL)`",
     hints: "absent",
-    ua: (base) => base.replace(PLATFORM, `(X11; Linux x86_64; ${TOOL}; +${HOME})`),
+    ua: (base) =>
+      base.replace(PLATFORM, `(X11; Linux x86_64; ${TOOL}; +${HOME})`),
   },
   // Not a UA edit at all: the tidiest disclosure imaginable, and the
   // one CORS forbids.
@@ -142,7 +150,8 @@ const VARIANTS = [
   {
     name: "`(X11; Linux x86_64; har-browse/1.0.0; +URL)`",
     hints: "truthful + `har-browse;v=1`",
-    ua: (base) => base.replace(PLATFORM, `(X11; Linux x86_64; ${TOOL}; +${HOME})`),
+    ua: (base) =>
+      base.replace(PLATFORM, `(X11; Linux x86_64; ${TOOL}; +${HOME})`),
     meta: branded,
   },
   // A dozen real generations in a row can draw rate limiting, which
@@ -181,24 +190,31 @@ async function templateFrom(path, match) {
 
 const capture = positionals[0];
 if (!capture) {
-  console.error("usage: ua-position-gate.mjs <capture.jsonl> [--match SUBSTRING]");
+  console.error(
+    "usage: ua-position-gate.mjs <capture.jsonl> [--match SUBSTRING]",
+  );
   process.exit(2);
 }
 const template = await templateFrom(capture, values.match);
 if (!template) {
-  console.error(`no request with a body matching ${values.match} in ${capture}`);
+  console.error(
+    `no request with a body matching ${values.match} in ${capture}`,
+  );
   process.exit(1);
 }
 
 // The browser owns these: sending captured copies would either be
 // ignored or would contradict the UA we are testing.
-const BROWSER_OWNED = /^(sec-ch-ua|user-agent|host|origin|referer|content-length|cookie)/i;
+const BROWSER_OWNED =
+  /^(sec-ch-ua|user-agent|host|origin|referer|content-length|cookie)/i;
 const headers = Object.fromEntries(
   Object.entries(template.headers).filter(([k]) => !BROWSER_OWNED.test(k)),
 );
 
 console.log(`replaying ${template.url.slice(0, 90)}`);
-console.log(`  ${Object.keys(headers).length} headers, ${template.postData.length} byte body\n`);
+console.log(
+  `  ${Object.keys(headers).length} headers, ${template.postData.length} byte body\n`,
+);
 
 const browser = await puppeteer.launch({
   executablePath: process.env.HAR_BROWSE_BROWSER ?? chromium.executablePath(),
@@ -207,7 +223,10 @@ const browser = await puppeteer.launch({
   defaultViewport: null,
   networkEnabled: false,
   ignoreDefaultArgs: ["--enable-automation"],
-  args: ["--disable-blink-features=AutomationControlled", "--hide-crash-restore-bubble"],
+  args: [
+    "--disable-blink-features=AutomationControlled",
+    "--hide-crash-restore-bubble",
+  ],
 });
 try {
   const baseUA = await browser.userAgent();
@@ -217,7 +236,9 @@ try {
   const cdp = await page.createCDPSession();
 
   console.log(`base UA: ${baseUA}`);
-  console.log(`base brands: ${truthful.brands.map((b) => b.brand).join(", ")}\n`);
+  console.log(
+    `base brands: ${truthful.brands.map((b) => b.brand).join(", ")}\n`,
+  );
 
   /** @type {Array<{name: string, hints: string, status: number}>} */
   const summary = [];
@@ -251,15 +272,22 @@ try {
       variant.header ?? null,
     );
 
-    summary.push({ name: variant.name, hints: variant.hints, status: result.status });
+    summary.push({
+      name: variant.name,
+      hints: variant.hints,
+      status: result.status,
+    });
 
     console.log(`[${n + 1}/${VARIANTS.length}] ${variant.name}`);
     console.log(`   UA  ${ua}`);
     console.log(
       `   CH  ${metadata ? metadata.brands.map((b) => `"${b.brand}";v="${b.version}"`).join(", ") : "(none sent -- Sec-CH-UA* suppressed)"}`,
     );
-    if (variant.header) console.log(`   +   ${variant.header[0]}: ${variant.header[1]}`);
-    console.log(`   ==> ${result.status === 200 ? "OK" : "REFUSED"} ${result.status}`);
+    if (variant.header)
+      console.log(`   +   ${variant.header[0]}: ${variant.header[1]}`);
+    console.log(
+      `   ==> ${result.status === 200 ? "OK" : "REFUSED"} ${result.status}`,
+    );
     if (result.status !== 200) {
       console.log(`       ${result.text.replace(/\s+/g, " ").trim()}`);
     }
@@ -280,7 +308,9 @@ try {
   console.log("| edit | `Sec-CH-UA` | result |");
   console.log("| --- | --- | --- |");
   for (const { name, hints, status } of summary) {
-    console.log(`| ${name} | ${hints} | ${status || "did not reach the wire"} |`);
+    console.log(
+      `| ${name} | ${hints} | ${status || "did not reach the wire"} |`,
+    );
   }
   const recheck = summary[summary.length - 1];
   if (summary.length === VARIANTS.length && recheck.status !== 200) {

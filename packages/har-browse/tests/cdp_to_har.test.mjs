@@ -89,8 +89,8 @@ test("cdp-to-har includes response body text in HAR entries", async () => {
   const { code, stdout, stderr } = await runCdpToHar(fixture());
   assert.equal(code, 0, `non-zero exit; stderr: ${stderr}`);
   const har = JSON.parse(stdout);
-  const entry = har.log.entries.find(
-    (/** @type {any} */ e) => e.request.url.endsWith("/api"),
+  const entry = har.log.entries.find((/** @type {any} */ e) =>
+    e.request.url.endsWith("/api"),
   );
   assert.ok(entry, "api entry present in HAR");
   assert.equal(entry.response.content.text, '{"hello":"world"}');

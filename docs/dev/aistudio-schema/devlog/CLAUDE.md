@@ -5,12 +5,13 @@ requires:
 
 # Development Log
 
-Chronological record of development sessions scoped to this package
-(`../`). See `../../devlog/` for the project-wide log.
+Chronological record of development sessions scoped to this package (`../`). See
+`../../devlog/` for the project-wide log.
 
 ## What Belongs
 
 Devlogs capture what diffs can't — reasoning, principles, conventions:
+
 - Decisions and their rationale (especially rejected alternatives)
 - Conventions established and principles discovered
 - Tradeoffs that shaped the approach

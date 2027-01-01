@@ -5,7 +5,6 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import pytest
-
 from chatfs.conversation.dispatch import (
     provider_for_path,
     provider_for_url,
@@ -82,7 +81,9 @@ class DescribeProviderForPath:
     land on the same answer."""
 
     def it_reads_the_segment_from_a_chat_dir(self, tmp_path: Path):
-        assert provider_for_path(str(tmp_path / "claude-ai/.chat" / UUID)) == "claude-ai"
+        assert (
+            provider_for_path(str(tmp_path / "claude-ai/.chat" / UUID)) == "claude-ai"
+        )
 
     def it_reads_the_segment_from_a_path_inside_a_chat_dir(self, tmp_path: Path):
         inside = tmp_path / "chatgpt/.chat" / UUID / "messages/001.md"

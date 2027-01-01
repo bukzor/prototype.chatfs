@@ -52,11 +52,20 @@ test("startCapture creates profileDir recursively (parents missing)", async () =
           assert.equal(dir, profileDir);
           throw new Error(SENTINEL);
         },
-        () => startCapture({ url: "http://127.0.0.1:1", profileDir, headless: true }),
+        () =>
+          startCapture({
+            url: "http://127.0.0.1:1",
+            profileDir,
+            headless: true,
+          }),
       ),
     new RegExp(SENTINEL),
   );
 
-  assert.equal(launched, true, "expected to reach chromium.launchPersistentContext");
+  assert.equal(
+    launched,
+    true,
+    "expected to reach chromium.launchPersistentContext",
+  );
   assert.equal(existsSync(profileDir), true, "profileDir not created");
 });

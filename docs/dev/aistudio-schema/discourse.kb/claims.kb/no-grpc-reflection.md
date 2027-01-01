@@ -10,8 +10,8 @@ formal **schema** (descriptor / `.proto`) cannot be obtained from the server.
 Now verified empirically: live probes of reflection (400), `/$discovery/rest`
 (404), and `/discovery/v1/apis` (404) all fail.
 
-Scope: this is about a schema *document*. The server is not otherwise opaque —
-it returns named field *data* via `?alt=json`
-(`claims.kb/alt-json-yields-named-projection.md`), and leaks *request* field
+Scope: this is about a schema _document_. The server is not otherwise opaque —
+it returns named field _data_ via `?alt=json`
+(`claims.kb/alt-json-yields-named-projection.md`), and leaks _request_ field
 names + proto types through structured `google.rpc.BadRequest` errors when sent
 wrong-typed values.

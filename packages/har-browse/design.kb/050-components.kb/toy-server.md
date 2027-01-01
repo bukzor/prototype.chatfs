@@ -16,7 +16,8 @@ Minimal HTTP server on `http://127.0.0.1:8000`.
 ## Responsibilities
 
 - Serve deterministic JSON responses
-- Provide a page with a fetchable endpoint (the capture script drives interaction)
+- Provide a page with a fetchable endpoint (the capture script drives
+  interaction)
 
 ## Implementation
 

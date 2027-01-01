@@ -8,9 +8,15 @@ type TargetFn = Box<dyn Fn() -> String + Send + Sync>;
 
 /// A tree entry before conversion to `Path`.
 enum BuilderEntry {
-    File { read: ReadFn },
-    Dir { entries: Vec<(String, BuilderEntry)> },
-    Symlink { target: TargetFn },
+    File {
+        read: ReadFn,
+    },
+    Dir {
+        entries: Vec<(String, BuilderEntry)>,
+    },
+    Symlink {
+        target: TargetFn,
+    },
 }
 
 impl std::fmt::Debug for BuilderEntry {
@@ -21,9 +27,7 @@ impl std::fmt::Debug for BuilderEntry {
                 let names: Vec<_> = entries.iter().map(|(n, _)| n.as_str()).collect();
                 f.debug_struct("Dir").field("entries", &names).finish()
             }
-            BuilderEntry::Symlink { .. } => {
-                f.debug_struct("Symlink").finish_non_exhaustive()
-            }
+            BuilderEntry::Symlink { .. } => f.debug_struct("Symlink").finish_non_exhaustive(),
         }
     }
 }
@@ -80,8 +84,12 @@ fn wrap_in_path(path: &str, entries: Vec<(String, BuilderEntry)>) -> (String, Bu
 /// cloned map of the children (Clone is cheap — Arc refcount bumps).
 fn convert(entry: BuilderEntry) -> Path {
     match entry {
-        BuilderEntry::File { read } => Path::File { read: Arc::from(read) },
-        BuilderEntry::Symlink { target } => Path::Symlink { read: Arc::from(target) },
+        BuilderEntry::File { read } => Path::File {
+            read: Arc::from(read),
+        },
+        BuilderEntry::Symlink { target } => Path::Symlink {
+            read: Arc::from(target),
+        },
         BuilderEntry::Dir { entries } => {
             let children: DirEntries = entries
                 .into_iter()
@@ -117,7 +125,11 @@ impl FilesystemBuilder {
     }
 
     /// Add a symlink. The closure produces the target path.
-    pub fn symlink(mut self, name: &str, target: impl Fn() -> String + Send + Sync + 'static) -> Self {
+    pub fn symlink(
+        mut self,
+        name: &str,
+        target: impl Fn() -> String + Send + Sync + 'static,
+    ) -> Self {
         self.entries.push((
             name.to_owned(),
             BuilderEntry::Symlink {
@@ -198,7 +210,11 @@ impl DirBuilder {
     }
 
     /// Add a symlink.
-    pub fn symlink(&mut self, name: &str, target: impl Fn() -> String + Send + Sync + 'static) -> &mut Self {
+    pub fn symlink(
+        &mut self,
+        name: &str,
+        target: impl Fn() -> String + Send + Sync + 'static,
+    ) -> &mut Self {
         self.entries.push((
             name.to_owned(),
             BuilderEntry::Symlink {

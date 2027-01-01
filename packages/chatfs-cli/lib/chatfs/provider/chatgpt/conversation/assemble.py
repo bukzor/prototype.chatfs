@@ -20,6 +20,7 @@ newest turns arrive in the conversation endpoint's own body and older
 ones in `/messages?before=<cursor>` responses fired as the reader
 scrolls back; those chain through `page_info` into a linear mapping.
 """
+
 import sys
 from collections.abc import Iterable, Mapping, Sequence
 from urllib.parse import parse_qs, urlparse
@@ -79,9 +80,9 @@ def chain_pages(records: Sequence[JsonObj]) -> list[JsonObj]:
         else:
             pages_by_before[cursor] = body
 
-    assert head is not None, (
-        f"no conversation document among {len(records)} plucked response(s)"
-    )
+    assert (
+        head is not None
+    ), f"no conversation document among {len(records)} plucked response(s)"
     chain = [head]
     seen: set[str] = set()
     while page_info(chain[-1])["has_previous_page"]:

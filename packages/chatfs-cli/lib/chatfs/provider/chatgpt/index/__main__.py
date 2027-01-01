@@ -12,6 +12,7 @@ Run the two stages by hand instead when you want to see or filter the
 pages in between; browse's stdout is the raw index pages, which are
 bulky.
 """
+
 from chatfs.cli import cache_root, extract_cache
 from chatfs.provider.chatgpt.layout import PROVIDER
 from chatfs.provider.registry import module_for

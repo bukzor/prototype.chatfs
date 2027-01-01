@@ -10,7 +10,7 @@ The conversation's receive-path field names exist **only in the server's
 captures (case-insensitive, incl. snake_case / kebab-case) finds no
 `chunkedPrompt` / `isThought` / `thoughtSignature` in any form — only the
 unrelated enum value `CHUNKED_PROMPT` in `metadata.customProperties`. Only
-*send/config*-path names (`runSettings`, `maxOutputTokens`, `topP`, `topK`)
+_send/config_-path names (`runSettings`, `maxOutputTokens`, `topP`, `topK`)
 appear as bundle string literals.
 
 The CDP holds no hidden copy either: no websocket/SSE frames, no `base64Encoded`

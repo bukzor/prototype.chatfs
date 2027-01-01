@@ -10,12 +10,12 @@ depends: [claims.kb/alt-json-yields-named-projection.md]
 tags: [rationale]
 ---
 
-**Undercut.** The premises rule out a schema *document* from the server, but the
+**Undercut.** The premises rule out a schema _document_ from the server, but the
 conclusion ("bundle is the only source") overreaches: `?alt=json` yields the
-named field structure directly (`claims.kb/alt-json-yields-named-projection.md`).
-The entailment holds only if "schema source" means a formal descriptor, or if
-work is constrained to be offline from a capture. See the contested conclusion.
-
+named field structure directly
+(`claims.kb/alt-json-yields-named-projection.md`). The entailment holds only if
+"schema source" means a formal descriptor, or if work is constrained to be
+offline from a capture. See the contested conclusion.
 
 The proto is in an unpublished `google.internal.*` package, so no `.proto` can
 be obtained out of band; and the `$rpc` front end offers neither reflection nor

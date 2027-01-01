@@ -12,10 +12,10 @@ tags: [rationale]
 ---
 
 Because the bundle uses immutable JS protos, each field is exposed through a
-generated accessor that simultaneously reveals its number (integer literal),
-its name (survives minification), and its type/cardinality plus submessage edge
-(the primitive). Reading these across all accessors reconstructs the message
-graph — entailing `claims.kb/schema-recoverable-from-bundle.md`.
+generated accessor that simultaneously reveals its number (integer literal), its
+name (survives minification), and its type/cardinality plus submessage edge (the
+primitive). Reading these across all accessors reconstructs the message graph —
+entailing `claims.kb/schema-recoverable-from-bundle.md`.
 
 Caveat: soundness is bounded by `claims.kb/primitive-legend-partial.md` — fields
 whose primitive is not yet in the legend are recovered in number and name but

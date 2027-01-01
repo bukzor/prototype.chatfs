@@ -35,7 +35,9 @@ class DescribeMessage:
 
 class DescribeConversationLink:
     def it_formats_as_seq_dot_role(self):
-        msg = M.Message(uuid="x", timestamp=Decimal(0), role="user", text_content=None, raw={})
+        msg = M.Message(
+            uuid="x", timestamp=Decimal(0), role="user", text_content=None, raw={}
+        )
         link = M.ConversationLink(path=(), seq=95, message=msg)
         assert str(link) == "095.user.root"
 
@@ -330,7 +332,9 @@ class DescribePrepareMessage:
         assert content["parts"] == [M.MARKDOWN_PLACEHOLDER]
 
     def it_returns_raw_unchanged_when_no_text(self):
-        raw: JsonObj = {"message": {"content": {"content_type": "code", "parts": ["x"]}}}
+        raw: JsonObj = {
+            "message": {"content": {"content_type": "code", "parts": ["x"]}}
+        }
         result = M.prepare_message(raw)
         assert result is raw
 
@@ -385,7 +389,9 @@ class DescribeFindRoots:
 
 
 class DescribeEnumerateConversationLinks:
-    def _make_messages(self, spec: dict[str, dict[str, object]]) -> dict[str, M.Message]:
+    def _make_messages(
+        self, spec: dict[str, dict[str, object]]
+    ) -> dict[str, M.Message]:
         """Build messages from {id: {parent, ts, role}} shorthand."""
         messages: dict[str, M.Message] = {}
         for msg_id, info in spec.items():
@@ -431,7 +437,11 @@ class DescribeEnumerateConversationLinks:
         tree = M.build_tree(self._make_mapping(spec))
         links = list(M.enumerate_conversation_links(messages, tree, "root"))
         assert len(links) == 3
-        assert [str(l) for l in links] == ["000.root.root", "001.user.root", "002.assistant.root"]
+        assert [str(l) for l in links] == [
+            "000.root.root",
+            "001.user.root",
+            "002.assistant.root",
+        ]
         assert all(l.path == () for l in links)
         assert links[0].message is messages["root"]
         assert links[1].message is messages["a"]

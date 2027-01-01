@@ -22,12 +22,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import typed_json
+from chatfs.parsing import parsing
 from chatfs.provider.aistudio.types import Turn as RawTurn
 from chatfs.provider.aistudio.types import is_turn
 from chatfs.render import ConversationTree, Turn, render_tree
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.place import resolve_chat_dir
-from chatfs.parsing import parsing
 from chatfs.user_error import reports_user_errors
 
 VIRTUAL_ROOT = ""
@@ -82,7 +82,11 @@ def load_turns(messages_dir: Path) -> tuple[dict[str, Turn], dict[str, float]]:
             raw = typed_json.loads(entry.read_text())
         assert is_turn(raw), raw
         turns[entry.stem] = Turn(
-            role, _time(raw), f"messages/{entry.stem}.md", md_path.read_text().rstrip(), note
+            role,
+            _time(raw),
+            f"messages/{entry.stem}.md",
+            md_path.read_text().rstrip(),
+            note,
         )
         created[entry.stem] = int(raw["createTime"][0]) if "createTime" in raw else 0
     return turns, created

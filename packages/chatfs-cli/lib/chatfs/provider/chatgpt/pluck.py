@@ -5,15 +5,17 @@ the CDP-response filters built on chatfs.pluck's shared skeleton.
 import re
 from collections.abc import Iterable, Iterator
 
-from typed_json import JsonValue
 from chatfs.pluck import iter_response_bodies, iter_responses
+from typed_json import JsonValue
 
 # Matches every response that carries conversation content, across both
 # shapes chatgpt serves it in: the whole-document `/conversation/{id}`
 # and the paginated `/conversations/{id}` plus its `/messages` pages.
 # Requiring `?` or end-of-string after the id excludes the sub-resources
 # that share the prefix -- /stream_status, /textdocs, /init.
-CONVERSATION_URL = re.compile(r"/backend-api/conversations?/[0-9a-f-]+(?:/messages)?(?:\?|$)")
+CONVERSATION_URL = re.compile(
+    r"/backend-api/conversations?/[0-9a-f-]+(?:/messages)?(?:\?|$)"
+)
 INDEX_URL = re.compile(r"/backend-api/conversations\?")
 
 

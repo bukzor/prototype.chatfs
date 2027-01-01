@@ -1,12 +1,16 @@
 """Rewinds fork the tree; parallel tool calls don't."""
 
-from typed_json import JsonObject
-
 from claude_code_session.tree import ROOT, session_tree
+from typed_json import JsonObject
 
 
 def prompt(uuid: str, parent: str | None) -> JsonObject:
-    return {"type": "user", "uuid": uuid, "parentUuid": parent, "message": {"content": uuid}}
+    return {
+        "type": "user",
+        "uuid": uuid,
+        "parentUuid": parent,
+        "message": {"content": uuid},
+    }
 
 
 def reply(uuid: str, parent: str | None, message_id: str) -> JsonObject:
@@ -39,7 +43,12 @@ def line_from(children: dict[str, list[str]], node: str) -> list[str]:
 class DescribeSessionTree:
     def it_keeps_a_rewind_as_a_fork(self):
         tree = session_tree(
-            [prompt("p1", None), reply("a1", "p1", "m1"), prompt("p2", "a1"), prompt("p2b", "a1")]
+            [
+                prompt("p1", None),
+                reply("a1", "p1", "m1"),
+                prompt("p2", "a1"),
+                prompt("p2b", "a1"),
+            ]
         )
         assert tree.children["a1"] == ["p2", "p2b"]
 
@@ -73,7 +82,9 @@ class DescribeSessionTree:
         ]  # fmt: skip
 
     def it_keeps_a_retried_reply_as_a_fork(self):
-        tree = session_tree([prompt("p1", None), reply("a1", "p1", "m1"), reply("a2", "p1", "m2")])
+        tree = session_tree(
+            [prompt("p1", None), reply("a1", "p1", "m1"), reply("a2", "p1", "m2")]
+        )
         assert tree.children["p1"] == ["a1", "a2"]
 
     def it_joins_a_compaction_to_the_conversation_it_summarized(self):

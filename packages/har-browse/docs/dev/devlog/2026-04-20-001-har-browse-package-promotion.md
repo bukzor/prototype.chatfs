@@ -3,8 +3,8 @@
 ## Focus
 
 Promote the `playwright-har-capture` incubator to a proper pnpm workspace
-package (`packages/har-browse/`), rename the entry point to match the bin
-name, and lock in the design for the real-site capture rewrite.
+package (`packages/har-browse/`), rename the entry point to match the bin name,
+and lock in the design for the real-site capture rewrite.
 
 ## What Happened
 
@@ -21,8 +21,8 @@ Two commits.
 **`b4f72f4` — `har-browse: wire pnpm workspace, rename entry to match bin`**
 
 - New `package.json` + `pnpm-workspace.yaml` at repo root
-- `har-browse` declared as `devDependency` of root (`workspace:*`) —
-  required for pnpm to link the bin into `node_modules/.bin/`
+- `har-browse` declared as `devDependency` of root (`workspace:*`) — required
+  for pnpm to link the bin into `node_modules/.bin/`
 - `git mv packages/har-browse/toy_capture` → `src`
 - `git mv packages/har-browse/src/capture.mjs` → `src/har_browse.mjs`
 - Added `"bin": { "har-browse": "./src/har_browse.mjs" }`
@@ -34,22 +34,20 @@ Two commits.
 ## Decisions
 
 **Name: `har-browse`.** "Browse" is a human verb — signals interactive use,
-unlike "capture" or "record" which are mode-agnostic. Forms a natural
-command family (`har-browse`, `har-pluck`, `har-extract` later).
+unlike "capture" or "record" which are mode-agnostic. Forms a natural command
+family (`har-browse`, `har-pluck`, `har-extract` later).
 
-**Directory `src/`.** Conventional for package source; keeps overlay/test
-files together with the entry point. Ruled out keeping `toy_capture/`
-(misaligned now) and ruled out flat-at-package-root (would scatter the
-overlay support files).
+**Directory `src/`.** Conventional for package source; keeps overlay/test files
+together with the entry point. Ruled out keeping `toy_capture/` (misaligned now)
+and ruled out flat-at-package-root (would scatter the overlay support files).
 
-**File `har_browse.mjs` (underscore).** Matches repo convention
-(`toy_capture/`, `test_persistent_injection.mjs`, `inject.mjs`). External
-CLI name is hyphenated (`har-browse`) per Unix convention.
+**File `har_browse.mjs` (underscore).** Matches repo convention (`toy_capture/`,
+`test_persistent_injection.mjs`, `inject.mjs`). External CLI name is hyphenated
+(`har-browse`) per Unix convention.
 
-**pnpm workspace needed a root devDependency** on the package
-(`workspace:*`) for pnpm to wire up the bin symlink. Without it, `pnpm
-install` recognizes the workspace but doesn't link bins. Discovered
-during verification.
+**pnpm workspace needed a root devDependency** on the package (`workspace:*`)
+for pnpm to wire up the bin symlink. Without it, `pnpm install` recognizes the
+workspace but doesn't link bins. Discovered during verification.
 
 ## Design Locked (for next-session rewrite)
 
@@ -71,9 +69,9 @@ Full spec in
 
 ## Next Session
 
-Implement the rewrite per the locked design. Estimated ~30-50 line change
-to one file plus doc updates (CLAUDE.md, README, cli-interface.md,
-toy-capture.md component doc).
+Implement the rewrite per the locked design. Estimated ~30-50 line change to one
+file plus doc updates (CLAUDE.md, README, cli-interface.md, toy-capture.md
+component doc).
 
 ## Links
 

@@ -61,7 +61,8 @@ export function brandUserAgent(userAgent) {
   // unremarkable: Windows and Android ship more than two.
   const branded = userAgent.replace(
     /^([^(]*\()([^)]*)(\))/,
-    (_, head, platform, close) => `${head}${platform}; ${UA_COMMENT_FIELDS}${close}`,
+    (_, head, platform, close) =>
+      `${head}${platform}; ${UA_COMMENT_FIELDS}${close}`,
   );
   // Fallback for an unrecognized shape (no comment at all): identifying
   // in the refused position beats not identifying. Trailing product plus

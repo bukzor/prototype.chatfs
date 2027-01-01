@@ -7,9 +7,9 @@ why:
 
 # M2 — Dynamic Cache Updates
 
-The VFS reflects changes to the backing cache directory without remounting.
-When external processes update the cache (simulating sync pipeline output),
-the mounted filesystem shows new/changed/removed files.
+The VFS reflects changes to the backing cache directory without remounting. When
+external processes update the cache (simulating sync pipeline output), the
+mounted filesystem shows new/changed/removed files.
 
 ## Acceptance
 

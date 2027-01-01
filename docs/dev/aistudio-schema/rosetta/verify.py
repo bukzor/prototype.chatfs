@@ -42,9 +42,9 @@ def discover_endpoints() -> list[Path]:
         endpoint_dir = jspb_path.parent
         assert (endpoint_dir / ALT_NAME).exists(), f"{endpoint_dir} has no {ALT_NAME}"
         dirs.append(endpoint_dir)
-    assert dirs, (
-        "no endpoint/*/jspb.json found — run from rosetta/, or pass ENDPOINT_DIR"
-    )
+    assert (
+        dirs
+    ), "no endpoint/*/jspb.json found — run from rosetta/, or pass ENDPOINT_DIR"
     return dirs
 
 

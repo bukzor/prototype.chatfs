@@ -14,7 +14,7 @@ This is a live-payload check, stronger than the README's prescribed cross-check
 against `aistudio-jspb-prompt-shape.md`.
 
 **Scope.** The validation covers only the ~2 getter-exposed Prompt fields. The
-turn/role/content positions are *not* covered — they have no getter
+turn/role/content positions are _not_ covered — they have no getter
 (`claims.kb/getter-recovery-is-partial.md`), so there is nothing recovered to
 check there. Correctness of the recovered subset: high (~0.9). Coverage of that
 subset: low.

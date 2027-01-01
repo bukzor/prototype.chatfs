@@ -16,15 +16,15 @@ downstream handles honestly-typed values.
 
 - The laundering primitive is `cast`, adjacent to the producing call, with the
   invariant stated. Never an ignore comment (banned repo-wide). Never a
-  TypeGuard *at* the boundary: its argument expression is still `Any` at the
+  TypeGuard _at_ the boundary: its argument expression is still `Any` at the
   call site, so the diagnostic fires before narrowing can help.
 - **One boundary per (program × parser configuration).** A cast asserts "this
   invocation, with these options, yields this shape" — it cannot be shared
   across configurations that guarantee different shapes.
 - Cast to the strongest type the producing call guarantees **by construction**:
   - Default-decoder JSON: `typed_json.loads`/`load` (PyPI dist
-    `python-typed-json`; source `github.com/bukzor/typed-json`). Never write
-    a new local JSON alias/cast.
+    `python-typed-json`; source `github.com/bukzor/typed-json`). Never write a
+    new local JSON alias/cast.
   - Nonstandard decoder: its own boundary module, one cast, config-specific
     alias (e.g. `bukzor.chatgpt_export.json` — `parse_float=Decimal`, so its
     `JsonValue` contains `Decimal` and no `float`).
@@ -39,8 +39,8 @@ exactly what it claims. Two anti-patterns:
   verification costume, worse than an overt cast.
 - A deep runtime walk re-proving what the parser guarantees by construction —
   O(n) per load for a tautology. (Deep guards like `typed_json.is_json_value`
-  are for values of genuinely *unknown* origin, where no construction
-  guarantee exists.)
+  are for values of genuinely _unknown_ origin, where no construction guarantee
+  exists.)
 
 ## Audit
 

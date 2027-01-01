@@ -2,9 +2,12 @@
 
 ## Problem Statement
 
-**Strategic decision:** Should chatfs support only chat LLM providers (Claude/ChatGPT/Google AI Studio), or also extend to other domains (Linear/GitHub/AWS/GCP)?
+**Strategic decision:** Should chatfs support only chat LLM providers
+(Claude/ChatGPT/Google AI Studio), or also extend to other domains
+(Linear/GitHub/AWS/GCP)?
 
-This is about scope and architecture strategy, not the technical details of normalization (see `chat-provider-normalization/` for that).
+This is about scope and architecture strategy, not the technical details of
+normalization (see `chat-provider-normalization/` for that).
 
 ## Current Status
 
@@ -31,11 +34,14 @@ This is about scope and architecture strategy, not the technical details of norm
 ## Deliverables
 
 When resolved:
-- `DECISION.md` - Chosen scope strategy with rationale (chat-only, universal, or tiered)
+
+- `DECISION.md` - Chosen scope strategy with rationale (chat-only, universal, or
+  tiered)
 - Update `design.kb/` with long-term architecture strategy
 - If tiered: Define tier boundaries and shared infrastructure
 
 ## Related Incubators
 
-- **chat-provider-normalization/** - Technical design for normalizing chat providers (Category 1)
+- **chat-provider-normalization/** - Technical design for normalizing chat
+  providers (Category 1)
 - **fork-representation/** - Fork models vary significantly between providers

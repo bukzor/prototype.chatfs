@@ -60,7 +60,8 @@ function overlayInit({ html, css, howto }) {
     // is the only Trusted Types touch-point, so cast narrowly here
     // rather than add ambient global types for one call site.
     const trustedTypes = /** @type {any} */ (window).trustedTypes;
-    const trustedHtml = trustedTypes
+    const trustedHtml =
+      trustedTypes
         ?.createPolicy("har-browse-inject", {
           createHTML: (/** @type {string} */ s) => s,
         })

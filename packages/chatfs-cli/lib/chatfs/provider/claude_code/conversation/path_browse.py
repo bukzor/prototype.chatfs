@@ -10,7 +10,6 @@ Re-reads the session file that meta.json names as its `source`.
 from pathlib import Path
 
 import typed_json
-
 from chatfs.layout import data_dir_of
 from chatfs.parsing import parsing
 from chatfs.provider.claude_code.capture import capture_session

@@ -15,13 +15,13 @@ from pathlib import Path
 from typing import NamedTuple
 
 import typed_json
-from typed_json import JsonObject
 from chatfs.cli import CacheRoot
 from chatfs.provider.registry import module_for
 from chatfs.refresh import covers, cutoff_for, in_window, is_stale
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.capture import captured_at
 from chatfs.user_error import UserError
+from typed_json import JsonObject
 
 
 class IndexedChat(NamedTuple):

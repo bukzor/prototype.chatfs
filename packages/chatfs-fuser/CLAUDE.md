@@ -14,8 +14,10 @@ cargo build -p chatfs-fuser
 
 Project-level docs (paths relative to repo root):
 
-- `docs/technical-policy.kb/` — design rules (stateless re-evaluation, POSIX error semantics, inode lifecycle)
-- `docs/design-incubators/dynamic-routing/` — lazy VFS design sketch and analysis
+- `docs/technical-policy.kb/` — design rules (stateless re-evaluation, POSIX
+  error semantics, inode lifecycle)
+- `docs/design-incubators/dynamic-routing/` — lazy VFS design sketch and
+  analysis
 
 ## Conventions
 

@@ -94,7 +94,11 @@ test("clearOriginStorage forces a revisit to refetch; payload body is captured",
   const first = await startCapture({ url, profileDir });
   await runToDone(first, "fetched");
 
-  const second = await startCapture({ url, profileDir, clearOriginStorage: true });
+  const second = await startCapture({
+    url,
+    profileDir,
+    clearOriginStorage: true,
+  });
   const secondMessages = await runToDone(second, "fetched");
 
   expect(
@@ -103,7 +107,9 @@ test("clearOriginStorage forces a revisit to refetch; payload body is captured",
   ).toBe(1);
   const rr = findRR(secondMessages, "id=hydrate");
   expect(rr, "payload response captured on revisit").toBeTruthy();
-  const body = JSON.parse(/** @type {string} */ (decodeRRBody(/** @type {any} */ (rr))));
+  const body = JSON.parse(
+    /** @type {string} */ (decodeRRBody(/** @type {any} */ (rr))),
+  );
   expect(body.id).toBe("hydrate");
 });
 
@@ -123,7 +129,9 @@ test("clearOriginStorage is scoped to the target origin", async ({
     const bystanderUrl = `http://127.0.0.1:${bystander.port}/hydrate`;
 
     const first = await startCapture({ url, profileDir });
-    expect(await settledHow(first.page), "target origin fetches").toBe("fetched");
+    expect(await settledHow(first.page), "target origin fetches").toBe(
+      "fetched",
+    );
     await first.page.goto(bystanderUrl);
     expect(await settledHow(first.page), "bystander origin fetches").toBe(
       "fetched",
@@ -132,7 +140,11 @@ test("clearOriginStorage is scoped to the target origin", async ({
     await drainMessages(first);
     await first.close();
 
-    const second = await startCapture({ url, profileDir, clearOriginStorage: true });
+    const second = await startCapture({
+      url,
+      profileDir,
+      clearOriginStorage: true,
+    });
     expect(await settledHow(second.page), "target origin was cleared").toBe(
       "fetched",
     );
@@ -166,7 +178,11 @@ test("clearOriginStorage preserves cookies (login state)", async ({
   ]);
   await runToDone(first, "fetched");
 
-  const second = await startCapture({ url, profileDir, clearOriginStorage: true });
+  const second = await startCapture({
+    url,
+    profileDir,
+    clearOriginStorage: true,
+  });
   // The clear already ran (inside startCapture, pre-goto); check before
   // runToDone closes the context.
   const cookies = await second.context.cookies(payloadServer.url);

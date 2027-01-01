@@ -43,9 +43,7 @@ test("BARRIER: pending /payload responses precede BARRIER in stream", async ({
       m.params?.name === "harBrowseMark" &&
       m.params?.payload === "BARRIER:end",
   );
-  expect(barrierIdx, "BARRIER bindingCalled emitted").toBeGreaterThanOrEqual(
-    0,
-  );
+  expect(barrierIdx, "BARRIER bindingCalled emitted").toBeGreaterThanOrEqual(0);
 
   const payloadIndices = messages
     .map((m, i) =>
@@ -58,9 +56,7 @@ test("BARRIER: pending /payload responses precede BARRIER in stream", async ({
 
   expect(payloadIndices.length, "all /payload responses captured").toBe(N);
   for (const idx of payloadIndices) {
-    expect(idx, "/payload response precedes BARRIER").toBeLessThan(
-      barrierIdx,
-    );
+    expect(idx, "/payload response precedes BARRIER").toBeLessThan(barrierIdx);
   }
 
   // Every emitted method matches `Foo.bar` shape — the emit-override's

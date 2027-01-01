@@ -1,7 +1,8 @@
 # Chat Provider Normalization
 
 This incubator focuses on: **How to design M2-VFS to normalize across chat LLM
-providers (Claude, ChatGPT, Google AI Studio) while preserving their unique features.**
+providers (Claude, ChatGPT, Google AI Studio) while preserving their unique
+features.**
 
 ## Why This Matters
 

@@ -22,9 +22,7 @@ test("Network.loadingFailed emitted for failed fetch", async ({
 
   const messages = await drainMessages(session);
 
-  const failed = messages.filter(
-    (m) => m.method === "Network.loadingFailed",
-  );
+  const failed = messages.filter((m) => m.method === "Network.loadingFailed");
   expect(failed.length, "at least one loadingFailed event").toBeGreaterThan(0);
 });
 

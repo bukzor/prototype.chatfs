@@ -6,12 +6,13 @@ Usage:
 
 stdout: one /backend-api/conversations page per line (jsonl).
 """
+
 from chatfs.cli import extract_cache
 from chatfs.layout import DATA_DIR_NAME
+from chatfs.parsing import parsing
 from chatfs.provider.chatgpt.layout import PROVIDER
 from chatfs.provider.chatgpt.pluck import pluck_index_pages
 from chatfs.shell.capture import browse, dump_jsonl
-from chatfs.parsing import parsing
 from chatfs.user_error import reports_user_errors
 
 URL = "https://chatgpt.com"

@@ -155,7 +155,10 @@ impl NodeOps {
             Resolved::File(file) => {
                 let size = file.data.len() as u64;
                 let mtime = file.mtime.unwrap_or(SystemTime::UNIX_EPOCH);
-                #[expect(clippy::cast_possible_truncation, reason = "mode fits in u16 by construction")]
+                #[expect(
+                    clippy::cast_possible_truncation,
+                    reason = "mode fits in u16 by construction"
+                )]
                 let perm = file.mode.map_or(0o444, |m| m as u16);
                 FileAttr {
                     ino,

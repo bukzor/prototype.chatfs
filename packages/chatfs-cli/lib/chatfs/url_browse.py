@@ -8,11 +8,11 @@ chatgpt have two endpoints today; AI Studio's single
 `ResolveDriveResource` body carries both identity and turn content, so
 it has nothing to cross-check.
 """
+
 from collections.abc import Callable, Mapping
 
-from typed_json import JsonObject, JsonValue
-
 from chatfs.user_error import UserError
+from typed_json import JsonObject, JsonValue
 
 
 def choose_meta[Item](

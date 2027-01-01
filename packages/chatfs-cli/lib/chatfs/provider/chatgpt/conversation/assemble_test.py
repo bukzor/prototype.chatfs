@@ -1,7 +1,6 @@
 """Tests for chatfs.provider.chatgpt.conversation.assemble."""
 
 import pytest
-
 from chatfs.provider.chatgpt.json import JsonObj, JsonValue
 from chatfs.user_error import UserError
 
@@ -48,7 +47,12 @@ class DescribeAssemble:
     def it_links_a_single_page_into_a_mapping(self):
         result = M.assemble([record(CONV, head_page("a", "b", has_previous=False))])
         assert result["mapping"] == {
-            "a": {"id": "a", "message": message("a"), "parent": None, "children": ["b"]},
+            "a": {
+                "id": "a",
+                "message": message("a"),
+                "parent": None,
+                "children": ["b"],
+            },
             "b": {"id": "b", "message": message("b"), "parent": "a", "children": []},
         }
 
@@ -86,7 +90,9 @@ class DescribeAssemble:
             **head_page("b", has_previous=True),
             "safe_urls": ["http://two", "http://three"],
         }
-        result = M.assemble([record(CONV, head), record(f"{CONV}/messages?before=b", older)])
+        result = M.assemble(
+            [record(CONV, head), record(f"{CONV}/messages?before=b", older)]
+        )
         assert result["safe_urls"] == ["http://one", "http://two", "http://three"]
 
     def it_raises_when_a_message_id_repeats_across_pages(self):
@@ -118,6 +124,8 @@ class DescribeLinkMessages:
     def it_makes_one_root(self):
         mapping = M.link_messages([message("a"), message("b")])
         roots: list[JsonValue] = [
-            node for node in mapping.values() if isinstance(node, dict) and node["parent"] is None
+            node
+            for node in mapping.values()
+            if isinstance(node, dict) and node["parent"] is None
         ]
         assert len(roots) == 1

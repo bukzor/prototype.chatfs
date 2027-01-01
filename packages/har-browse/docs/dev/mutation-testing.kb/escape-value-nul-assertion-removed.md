@@ -6,8 +6,8 @@ status: done
 
 `escape()`'s NUL guard is the only thing keeping a NUL byte from reaching
 `mkdirSync` (which would reject on POSIX, or truncate the path on
-malicious-input platforms). Defensive — the upstream key check covers
-keys, but values flow through `escape()` only.
+malicious-input platforms). Defensive — the upstream key check covers keys, but
+values flow through `escape()` only.
 
 ## Injection
 
@@ -24,7 +24,6 @@ keys, but values flow through `escape()` only.
 
 ## Test Coverage
 
-`src/cache.test.mjs`: "cachePath rejects NUL in hive value" —
-pre-existing `assert.throws` against the exact error message. Verified
-on the inject→test→revert cycle: 1 fail with mutation, all-green
-after revert.
+`src/cache.test.mjs`: "cachePath rejects NUL in hive value" — pre-existing
+`assert.throws` against the exact error message. Verified on the
+inject→test→revert cycle: 1 fail with mutation, all-green after revert.

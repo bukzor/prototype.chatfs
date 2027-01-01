@@ -5,8 +5,8 @@ depends:
 
 # chatfs Design Knowledge
 
-Layered design documentation for the chatfs project. Each layer justifies
-the one below via `why:` frontmatter links.
+Layered design documentation for the chatfs project. Each layer justifies the
+one below via `why:` frontmatter links.
 
 ## Collections
 

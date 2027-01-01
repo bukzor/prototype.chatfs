@@ -12,7 +12,10 @@
 import { test, expect } from "./fixtures.mjs";
 import { drainMessages } from "./_common/testing.mjs";
 
-test("initial navigation RR is captured", async ({ startCapture, payloadServer }) => {
+test("initial navigation RR is captured", async ({
+  startCapture,
+  payloadServer,
+}) => {
   test.setTimeout(10_000);
 
   const session = await startCapture({ url: `${payloadServer.url}/` });

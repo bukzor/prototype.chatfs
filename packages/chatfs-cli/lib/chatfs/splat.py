@@ -28,7 +28,11 @@ def _json_default(obj: object) -> object:
 def fenced_json(value: object) -> str:
     """Render `value` as a fenced ```json code block, for a raw dump inside
     a `render_details` disclosure."""
-    return "```json\n" + json.dumps(value, indent=2, ensure_ascii=False, default=_json_default) + "\n```"
+    return (
+        "```json\n"
+        + json.dumps(value, indent=2, ensure_ascii=False, default=_json_default)
+        + "\n```"
+    )
 
 
 def fenced_text(text: str) -> str:
@@ -38,7 +42,9 @@ def fenced_text(text: str) -> str:
     return f"{fence}\n{text.rstrip()}\n{fence}"
 
 
-def render_details(kind: str, icon: str, label: str, body: str, tool: str | None = None) -> str:
+def render_details(
+    kind: str, icon: str, label: str, body: str, tool: str | None = None
+) -> str:
     """Wrap non-answer content in a collapsible `<details>`, tagged for grep.
 
     `type="{kind}"` makes each block kind searchable across every provider

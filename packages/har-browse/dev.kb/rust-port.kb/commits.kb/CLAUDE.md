@@ -4,7 +4,9 @@ Per-commit records for the rust-port work.
 
 ## What belongs here
 
-One file per landed or in-progress commit, named `NNNN-slug.md`. See `../decisions.kb/documentation-conventions.md` for numbering (`0N00` initial, inserts via `0150`/`0825`/etc).
+One file per landed or in-progress commit, named `NNNN-slug.md`. See
+`../decisions.kb/documentation-conventions.md` for numbering (`0N00` initial,
+inserts via `0150`/`0825`/etc).
 
 ## What does NOT belong here
 
@@ -14,9 +16,14 @@ One file per landed or in-progress commit, named `NNNN-slug.md`. See `../decisio
 
 ## Section contracts
 
-- **`## Plan`** is for the doer. Approach, files touched, helpful hints. Loose. Removed or left as history at landing.
-- **`## Outcomes`** is for the reviewer + resumer. Pre-defined acceptance criteria as checkboxes. Each criterion must be **observable** (testable / verifiable) — quality goals like "code is clean" belong in code review, not here. Ticked boxes = what shipped; unticked = what's pending.
-- **`## Notes`** captures emergent findings (surprises during implementation). Distinct from Outcomes, which is for *intended* acceptance.
+- **`## Plan`** is for the doer. Approach, files touched, helpful hints. Loose.
+  Removed or left as history at landing.
+- **`## Outcomes`** is for the reviewer + resumer. Pre-defined acceptance
+  criteria as checkboxes. Each criterion must be **observable** (testable /
+  verifiable) — quality goals like "code is clean" belong in code review, not
+  here. Ticked boxes = what shipped; unticked = what's pending.
+- **`## Notes`** captures emergent findings (surprises during implementation).
+  Distinct from Outcomes, which is for _intended_ acceptance.
 
 ## See also
 

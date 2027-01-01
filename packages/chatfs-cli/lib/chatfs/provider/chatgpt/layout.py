@@ -3,6 +3,7 @@ URL <-> uuid conversion and create_time parsing. See chatfs.layout for the
 shared storage/view-tree vocabulary and chatfs.shell.{capture,place} for the
 side-effecting operations built on it.
 """
+
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Final
@@ -16,7 +17,6 @@ from chatfs.shell.capture import capture as _capture
 from chatfs.shell.capture import run_module
 from chatfs.shell.place import Placement
 from chatfs.shell.place import place_meta as _place_meta
-
 
 HOST: Final = "chatgpt.com"
 """The web host this provider serves conversations from -- the half of a
@@ -70,7 +70,10 @@ def capture(url: str, chat_dir: Path) -> Path:
     sibling (`path-ownership.md`) rather than a second contract name.
     """
     return _capture(
-        url, chat_dir, pluck_conversation, conversation_filename="conversation.json.d/raw.jsonl"
+        url,
+        chat_dir,
+        pluck_conversation,
+        conversation_filename="conversation.json.d/raw.jsonl",
     )
 
 

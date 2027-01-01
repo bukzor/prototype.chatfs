@@ -2,29 +2,43 @@ use std::sync::Arc;
 
 use fuser::Errno;
 
-use crate::path_segment::{DirEntries, Path};
 use super::{Resolved, resolve_stale};
+use crate::path_segment::{DirEntries, Path};
 
 fn make_test_tree() -> Path {
-    Path::Dir { read: Arc::new(|| {
-        let mut children = DirEntries::new();
-        children.insert("README.md".to_owned(), Path::File {
-            read: Arc::new(|| "# hello\n".into()),
-        });
-        children.insert("link".to_owned(), Path::Symlink {
-            read: Arc::new(|| "/target".to_owned()),
-        });
-        children.insert("docs".to_owned(), Path::Dir {
-            read: Arc::new(|| {
-                let mut inner = DirEntries::new();
-                inner.insert("api.md".to_owned(), Path::File {
-                    read: Arc::new(|| "# API\n".into()),
-                });
-                inner
-            }),
-        });
-        children
-    })}
+    Path::Dir {
+        read: Arc::new(|| {
+            let mut children = DirEntries::new();
+            children.insert(
+                "README.md".to_owned(),
+                Path::File {
+                    read: Arc::new(|| "# hello\n".into()),
+                },
+            );
+            children.insert(
+                "link".to_owned(),
+                Path::Symlink {
+                    read: Arc::new(|| "/target".to_owned()),
+                },
+            );
+            children.insert(
+                "docs".to_owned(),
+                Path::Dir {
+                    read: Arc::new(|| {
+                        let mut inner = DirEntries::new();
+                        inner.insert(
+                            "api.md".to_owned(),
+                            Path::File {
+                                read: Arc::new(|| "# API\n".into()),
+                            },
+                        );
+                        inner
+                    }),
+                },
+            );
+            children
+        }),
+    }
 }
 
 fn assert_errno(actual: Errno, expected: Errno) {

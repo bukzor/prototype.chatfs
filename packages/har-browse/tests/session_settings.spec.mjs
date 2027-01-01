@@ -24,9 +24,13 @@ test("HTTP-cacheable payload is refetched on revisit, not served from cache", as
   const session = await startCapture({ url: `${payloadServer.url}/` });
 
   const fetchTwice = async () => {
-    await session.page.evaluate(() => fetch("/cacheable").then((r) => r.json()));
+    await session.page.evaluate(() =>
+      fetch("/cacheable").then((r) => r.json()),
+    );
     await session.page.reload();
-    await session.page.evaluate(() => fetch("/cacheable").then((r) => r.json()));
+    await session.page.evaluate(() =>
+      fetch("/cacheable").then((r) => r.json()),
+    );
   };
   await fetchTwice();
   await session.page.click("#capture-done");
@@ -51,7 +55,9 @@ test("service-worker-mediated payload still crosses the network", async ({
   const settled = () =>
     session.page.waitForFunction(
       () =>
-        (document.getElementById("content")?.textContent ?? "").startsWith("sw:"),
+        (document.getElementById("content")?.textContent ?? "").startsWith(
+          "sw:",
+        ),
       null,
       { timeout: 15_000 },
     );

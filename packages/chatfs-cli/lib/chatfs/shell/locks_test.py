@@ -9,7 +9,6 @@ import sys
 from pathlib import Path
 
 import pytest
-
 from chatfs.shell import locks as chatfs_locks
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.locks import Lock, read_locked, registry, run, write_locked
@@ -107,7 +106,9 @@ class DescribeBorrowing:
 
 
 class DescribeSeeding:
-    def _hold_and_publish(self, anchor: Path, mode: str, monkeypatch: pytest.MonkeyPatch) -> int:
+    def _hold_and_publish(
+        self, anchor: Path, mode: str, monkeypatch: pytest.MonkeyPatch
+    ) -> int:
         """Simulate the parent's half: a real flocked dir fd + env entry."""
         fd = os.open(anchor, os.O_RDONLY | os.O_DIRECTORY)
         fcntl.flock(fd, fcntl.LOCK_EX if mode == "w" else fcntl.LOCK_SH)
@@ -127,7 +128,10 @@ class DescribeSeeding:
         os.close(fd)
 
     def it_warns_and_drops_a_closed_fd(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str],
     ):
         fd = self._hold_and_publish(tmp_path, "w", monkeypatch)
         os.close(fd)
@@ -137,7 +141,10 @@ class DescribeSeeding:
         assert "not open" in capsys.readouterr().err
 
     def it_ignores_a_non_directory_fd(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str],
     ):
         plain = tmp_path / "plain"
         plain.touch()
@@ -203,7 +210,9 @@ class DescribeSubprocessReentry:
         stdout, stderr = proc.communicate(timeout=10)
         assert proc.returncode == 0, stderr
         assert stdout == b"ok\n"
-        assert b"not open" in stderr  # dead fd from the inherited-but-unshared env entry
+        assert (
+            b"not open" in stderr
+        )  # dead fd from the inherited-but-unshared env entry
 
     def it_survives_a_grandchild_two_execs_deep(self, tmp_path: Path):
         with write_locked(tmp_path):

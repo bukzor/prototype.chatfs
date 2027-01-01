@@ -1,9 +1,8 @@
 """Who wrote each record, and that each renders as what it is."""
 
 import pytest
-from typed_json import JsonObject, JsonValue
-
 from chatfs.provider.claude_code.conversation.splat import render_record, sender_of
+from typed_json import JsonObject, JsonValue
 
 
 def user(content: JsonValue, **fields: JsonValue) -> JsonObject:
@@ -22,7 +21,11 @@ QUEUED: JsonObject = {
         "origin": {"kind": "human"},
     },
 }
-RESULT: JsonObject = {"type": "tool_result", "tool_use_id": "t1", "content": "# not a heading"}
+RESULT: JsonObject = {
+    "type": "tool_result",
+    "tool_use_id": "t1",
+    "content": "# not a heading",
+}
 
 
 class DescribeSenderOf:
@@ -56,7 +59,9 @@ class DescribeRenderRecord:
         assert render_record(QUEUED, {}) == "also this"
 
     def it_undoes_command_markup(self):
-        assert render_record(user("<bash-input>ls</bash-input>"), {}) == "```\n! ls\n```"
+        assert (
+            render_record(user("<bash-input>ls</bash-input>"), {}) == "```\n! ls\n```"
+        )
         assert (
             render_record(
                 user(

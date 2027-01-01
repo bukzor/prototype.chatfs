@@ -22,6 +22,12 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 import typed_json
+from chatfs.layout import safe_filename
+from chatfs.parsing import parsing
+from chatfs.provider.claude_code.layout import Conversation, is_conversation, parse_time
+from chatfs.shell import sh as chatfs_sh
+from chatfs.splat import fenced_json, fenced_text, render_details
+from chatfs.user_error import reports_user_errors
 from claude_code_session.records import (
     HUMAN,
     content_blocks,
@@ -32,13 +38,6 @@ from claude_code_session.records import (
     text_field,
 )
 from typed_json import JsonObject, JsonValue
-
-from chatfs.layout import safe_filename
-from chatfs.parsing import parsing
-from chatfs.provider.claude_code.layout import Conversation, is_conversation, parse_time
-from chatfs.shell import sh as chatfs_sh
-from chatfs.splat import fenced_json, fenced_text, render_details
-from chatfs.user_error import reports_user_errors
 
 ENVELOPE = frozenset(
     {
@@ -59,7 +58,8 @@ LABEL_LENGTH = 100
 
 SHELL_COMMAND = re.compile(r"<bash-input>(.*)</bash-input>", re.DOTALL)
 COMMAND_OUTPUT = re.compile(
-    r"<(bash-stdout|bash-stderr|local-command-stdout|local-command-stderr)>.*", re.DOTALL
+    r"<(bash-stdout|bash-stderr|local-command-stdout|local-command-stderr)>.*",
+    re.DOTALL,
 )
 SLASH_COMMAND = re.compile(r"<command-name>(.*?)</command-name>", re.DOTALL)
 SLASH_ARGS = re.compile(r"<command-args>(.*?)</command-args>", re.DOTALL)
@@ -103,7 +103,9 @@ def render_prompt(text: str) -> str:
     if shell := SHELL_COMMAND.fullmatch(stripped):
         return fenced_text(f"! {shell[1]}")
     if COMMAND_OUTPUT.fullmatch(stripped):
-        return render_details("command_output", "🖥️", "Command output", fenced_text(stripped))
+        return render_details(
+            "command_output", "🖥️", "Command output", fenced_text(stripped)
+        )
     if stripped.startswith("<command-") and (name := SLASH_COMMAND.search(stripped)):
         args = SLASH_ARGS.search(stripped)
         return " ".join(part for part in (name[1], args[1] if args else "") if part)
@@ -142,7 +144,9 @@ def render_tool_result(block: JsonObject, tool_names: Mapping[str, str]) -> str:
     lines that markdown would read as headings."""
     name = tool_names.get(text_field(block, "tool_use_id") or "", "tool")
     content = block.get("content")
-    items: Sequence[JsonValue] = content if isinstance(content, list) else [content or ""]
+    items: Sequence[JsonValue] = (
+        content if isinstance(content, list) else [content or ""]
+    )
     error = " — ERROR" if block.get("is_error") else ""
     return render_details(
         "tool_result",
@@ -171,7 +175,10 @@ def render_block(block: JsonObject, tool_names: Mapping[str, str]) -> str:
             kind = text_field(block, "type") or "?"
             warn_unmodeled(f"content block type {kind!r}")
             return render_details(
-                "unmodeled", "❓", label(f"Unrecognized content: {kind}"), fenced_json(block)
+                "unmodeled",
+                "❓",
+                label(f"Unrecognized content: {kind}"),
+                fenced_json(block),
             )
 
 
@@ -223,7 +230,10 @@ def render_record(record: JsonObject, tool_names: Mapping[str, str]) -> str:
         case kind:
             warn_unmodeled(f"record type {kind!r}")
             body = render_details(
-                "unmodeled", "❓", label(f"Unrecognized record: {kind}"), fenced_json(record)
+                "unmodeled",
+                "❓",
+                label(f"Unrecognized record: {kind}"),
+                fenced_json(record),
             )
     return body or "*(empty)*"
 

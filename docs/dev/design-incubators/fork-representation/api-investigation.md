@@ -16,6 +16,7 @@
 ### 1. How does Claude.ai represent forks in the API?
 
 **Unknown:**
+
 - Do forks appear as separate conversation UUIDs?
 - Is there a parent_uuid field?
 - How is fork ancestry represented?
@@ -25,6 +26,7 @@
 ### 2. What fork metadata exists?
 
 **Unknown:**
+
 - fork_point (message ID where fork occurred)?
 - created_at for forks?
 - fork_name or auto-generated identifier?
@@ -35,6 +37,7 @@
 ### 3. How are fork relationships represented?
 
 **Unknown:**
+
 - Tree structure with parent references?
 - Graph with bidirectional links?
 - Linear linked list?
@@ -44,6 +47,7 @@
 ### 4. What happens when you fork a fork?
 
 **Unknown:**
+
 - Multiple levels of nesting supported?
 - How is multi-level ancestry tracked?
 
@@ -52,6 +56,7 @@
 ### 5. Do forked conversations appear in list_conversations()?
 
 **Unknown:**
+
 - Separate entries for each fork?
 - Grouped with parent somehow?
 - Special filter/flag needed?
@@ -85,6 +90,7 @@ TODO: Add actual JSON showing sibling forks
 **Relationship type:** (tree? graph? list?)
 
 **Key fields:**
+
 - conversation_uuid: ...
 - parent_uuid: ...
 - fork_point: ...
@@ -92,9 +98,11 @@ TODO: Add actual JSON showing sibling forks
 
 ## Implications for M2-VFS
 
-(TODO: After investigation complete, note what this means for normalized schema design)
+(TODO: After investigation complete, note what this means for normalized schema
+design)
 
 **For M2-VFS normalization:**
+
 - What fields are Claude-specific vs. universal?
 - What should the normalized fork schema look like?
 - How does this compare to other providers?

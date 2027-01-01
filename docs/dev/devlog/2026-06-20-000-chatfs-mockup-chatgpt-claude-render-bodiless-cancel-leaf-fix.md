@@ -25,20 +25,20 @@ genuinely produced nothing.
 tolerates a turn-less node (skips numbering, recurses), but `replies()` /
 `version_status()` call `self.number(c)` on every child of a fork — and in
 `8ca43a18` the empty node sits at a fork (its human parent has the canceled
-attempt *and* the real answer as children). A turn-less sibling there would
+attempt _and_ the real answer as children). A turn-less sibling there would
 `KeyError`. So the node had to leave the tree, not merely skip a turn.
 
-**Fix: `prune_bodiless_leaves()`** drops a message only when it is bodiless
-(not in `turns`), contentless (`not text and not content`), *and* a childless
-leaf — before the structure maps are built. A bodiless node that still has
-content or children is a real splat/render bug, so it is retained and the strict
-assertion still fires. Both empty nodes here are childless leaves (a canceled
-generation has no continuation), so pruning is clean and needs no re-parenting.
+**Fix: `prune_bodiless_leaves()`** drops a message only when it is bodiless (not
+in `turns`), contentless (`not text and not content`), _and_ a childless leaf —
+before the structure maps are built. A bodiless node that still has content or
+children is a real splat/render bug, so it is retained and the strict assertion
+still fires. Both empty nodes here are childless leaves (a canceled generation
+has no continuation), so pruning is clean and needs no re-parenting.
 
 **The chatgpt renderer is already immune** and was left untouched. Its walk
 skips a node whose `.md` is absent and recurses into children, with no
 `set(turns)==by_uuid` assertion and no sibling-number lookup. The chatgpt splat
-*can* produce the same `.json`-without-`.md` asymmetry (`.md` only written when
+_can_ produce the same `.json`-without-`.md` asymmetry (`.md` only written when
 `text_content is not None`), but the renderer tolerates it structurally. Scope
 of the fix is therefore claude-only.
 
@@ -53,9 +53,10 @@ of the fix is therefore claude-only.
 - **`ChatMessage.text` / `.content` declared** in the TypedDict (the renderer
   now reads them; basedpyright flagged the closed dict).
 - **Regression test** `chatfs_claude_conversation_render_test.py` — co-located,
-  house `Describe*`/`it_*` style, four cases over the pure `prune_bodiless_leaves`.
-  Collected by the repo-root pytest config (no `testpaths`); pyright resolves
-  imports via the incubator `extraPaths` already in root `[tool.pyright]`.
+  house `Describe*`/`it_*` style, four cases over the pure
+  `prune_bodiless_leaves`. Collected by the repo-root pytest config (no
+  `testpaths`); pyright resolves imports via the incubator `extraPaths` already
+  in root `[tool.pyright]`.
 
 ## State
 
@@ -68,9 +69,10 @@ of the fix is therefore claude-only.
 
 - Untracked third-provider (Google AI Studio) work is sitting in the incubator —
   `chatfs_aistudio_conversation_{pluck.jq,splat.py}` and two `dev.kb/claims.kb/`
-  notes (`aistudio-jspb-prompt-shape`, `reasoning-turn-mapping-differs-by-provider`).
-  Not part of this session; left as-is for its author. Their presence is more
-  evidence that todo item 4 (rename incubator off the single-provider name) is ripe.
-- The built-in-LSP-uses-basedpyright question was answered (plugin with `.lsp.json`,
-  no `settings.json` knob); adopting it is a user-side global config choice, not
-  tracked here.
+  notes (`aistudio-jspb-prompt-shape`,
+  `reasoning-turn-mapping-differs-by-provider`). Not part of this session; left
+  as-is for its author. Their presence is more evidence that todo item 4 (rename
+  incubator off the single-provider name) is ripe.
+- The built-in-LSP-uses-basedpyright question was answered (plugin with
+  `.lsp.json`, no `settings.json` knob); adopting it is a user-side global
+  config choice, not tracked here.

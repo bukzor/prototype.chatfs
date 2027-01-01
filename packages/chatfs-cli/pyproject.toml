@@ -4,17 +4,10 @@ version = "0.1.0"
 description = "Lazy filesystem for chat conversations (claude.ai, ChatGPT)"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = [
-    "claude-code-session",
-    "python-typed-json",
-]
+dependencies = ["claude-code-session", "python-typed-json"]
 
 [project.optional-dependencies]
-dev = [
-    "basedpyright-as-pyright",
-    "pytest",
-    "pytest-pyright",
-]
+dev = ["basedpyright-as-pyright", "pytest", "pytest-pyright"]
 
 # One command per pipeline leaf, plus a bare-noun driver where a noun's
 # stages compose into a single default: kebab name == module path, per
@@ -81,7 +74,15 @@ packages = ["lib/chatfs"]
 python_classes = ["Describe*", "When*", "Test*"]
 python_functions = ["it_*", "test_*"]
 # pytest defaults, plus trash/ (scratch)
-norecursedirs = ["*.egg", ".*", "build", "dist", "node_modules", "venv", "trash"]
+norecursedirs = [
+  "*.egg",
+  ".*",
+  "build",
+  "dist",
+  "node_modules",
+  "venv",
+  "trash",
+]
 
 [tool.uv.sources]
 claude-code-session = { workspace = true }

@@ -5,23 +5,24 @@ why:
 
 # On-Disk Representation: "Rotate 90 Degrees"
 
-The splat format (originated as prior art in
-`packages/bukzor.chatgpt-export`, folded into
+The splat format (originated as prior art in `packages/bukzor.chatgpt-export`,
+folded into
 `packages/chatfs-cli/lib/chatfs/provider/chatgpt/conversation/splat.py`
-2026-08-16; every provider's splat stage produces the same layout under
-each chat dir — see
-`packages/chatfs-cli/design.kb/040-design.kb/chat-as-directory.md`)
-uses a "rotated" layout where:
+2026-08-16; every provider's splat stage produces the same layout under each
+chat dir — see
+`packages/chatfs-cli/design.kb/040-design.kb/chat-as-directory.md`) uses a
+"rotated" layout where:
 
 - **Linear chains -> flat siblings.** Sequential messages are symlinks in the
   same directory, ordered by `{seq:03d}.{role}.{content_type}`.
 - **Forks -> subdirectories.** When a message has multiple children, each child
-  becomes a subdirectory named `{seq}.{role}.{content_type}.{timestamp}/`.
-  The linear chain continues as flat siblings inside each fork directory.
-- **Symlinks** point into a deduplicated `messages/` directory (one copy of
-  each message's `.json` and `.md`).
+  becomes a subdirectory named `{seq}.{role}.{content_type}.{timestamp}/`. The
+  linear chain continues as flat siblings inside each fork directory.
+- **Symlinks** point into a deduplicated `messages/` directory (one copy of each
+  message's `.json` and `.md`).
 
 Concrete example (a conversation that forks at message 116 into two branches):
+
 ```
 conversations/
   095.user.text.md -> ../messages/...
@@ -39,6 +40,7 @@ conversations/
 ```
 
 Key properties:
+
 - No unnecessary nesting for linear conversation — flat until a fork occurs
 - Fork directories are self-describing (who forked, when)
 - The pattern recurses naturally for fork-of-fork

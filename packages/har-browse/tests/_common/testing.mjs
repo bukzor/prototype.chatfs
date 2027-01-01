@@ -106,11 +106,17 @@ export function assertNoGaps({ events, requestLog, pathname = "/payload" }) {
  * @param {{ requestLog: Array<{pathname: string}> }} args.server
  * @param {string} [args.pathname]
  */
-export function assertCapturedConsistent({ messages, server, pathname = "/payload" }) {
+export function assertCapturedConsistent({
+  messages,
+  server,
+  pathname = "/payload",
+}) {
   const rrs = parsedPayloadRRs(messages, pathname);
   const ns = rrs.map((rr) => rr.body.n);
   expect(new Set(ns).size, "captured n values unique").toBe(ns.length);
-  const served = server.requestLog.filter((r) => r.pathname === pathname).length;
+  const served = server.requestLog.filter(
+    (r) => r.pathname === pathname,
+  ).length;
   for (const n of ns) {
     expect(
       Number.isInteger(n) && n >= 1 && n <= served,

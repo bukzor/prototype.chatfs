@@ -21,12 +21,8 @@ def _conversation_entry(
     if body is None:
         body = {"title": "Test Chat", "mapping": {}}
     return {
-        "request": {
-            "url": f"https://chatgpt.com/backend-api/conversation/{uuid}"
-        },
-        "response": {
-            "content": {"text": json.dumps(body)}
-        },
+        "request": {"url": f"https://chatgpt.com/backend-api/conversation/{uuid}"},
+        "response": {"content": {"text": json.dumps(body)}},
     }
 
 
@@ -116,7 +112,9 @@ class DescribeMain:
     """Tests for main() JSONL file output."""
 
     def it_writes_single_conversation_as_jsonl(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
     ):
         body: JsonObj = {"title": "My Chat", "mapping": {}}
         har = _har([_conversation_entry(body=body)])
@@ -132,7 +130,9 @@ class DescribeMain:
         assert json.loads(lines[0]) == body
 
     def it_writes_multiple_conversations_as_jsonl(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
     ):
         entry1 = _conversation_entry(
             uuid="aaaaaaaa-0000-0000-0000-000000000001",
@@ -156,7 +156,9 @@ class DescribeMain:
         assert json.loads(lines[1]) == {"title": "Chat 2"}
 
     def it_writes_empty_file_when_no_conversations(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
     ):
         har = _har([])
         src = tmp_path / "test.har"
@@ -169,7 +171,9 @@ class DescribeMain:
         assert dest.read_text() == ""
 
     def it_infers_jsonl_extension(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
     ):
         har = _har([_conversation_entry()])
         src = tmp_path / "export.har"

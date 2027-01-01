@@ -13,7 +13,8 @@ segment. No framework-level caching. `entry_valid=0` extends this to the kernel
 
 Caching is the caller's responsibility. The VFS framework lacks the information
 to determine cache validity — only the user's callbacks know when their data is
-stale. Callers that find re-evaluation expensive should cache in their callbacks.
+stale. Callers that find re-evaluation expensive should cache in their
+callbacks.
 
 ## Consequences
 

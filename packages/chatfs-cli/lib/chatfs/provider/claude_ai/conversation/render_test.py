@@ -5,7 +5,6 @@ from pathlib import Path
 from textwrap import dedent
 
 import pytest
-
 from chatfs.provider.claude_ai.conversation.render import (
     build_tree,
     load_turns,
@@ -76,7 +75,10 @@ class DescribeNormalizeBodilessNodes:
             msg("c", parent="empty", text="hi"),
         )
         kept = normalize_bodiless_nodes(msgs, rendered={"a", "c"})
-        assert {m["uuid"]: m["parent_message_uuid"] for m in kept} == {"a": "root", "c": "a"}, kept
+        assert {m["uuid"]: m["parent_message_uuid"] for m in kept} == {
+            "a": "root",
+            "c": "a",
+        }, kept
 
 
 class DescribePrimaryChild:
@@ -164,7 +166,9 @@ class DescribeRenderConversation:
             msg("cancel", parent="a", content=[{"type": "text", "text": ""}]),
             msg("b", parent="cancel", text="body b", created_at="2026-06-03T00:00:01Z"),
         )
-        turns = {m["uuid"]: Turn("human", "T", "L", m["text"]) for m in msgs if m["text"]}
+        turns = {
+            m["uuid"]: Turn("human", "T", "L", m["text"]) for m in msgs if m["text"]
+        }
         markdown, count = render_conversation(msgs, "b", turns)
         assert count == 2
         assert markdown == dedent("""\
@@ -188,7 +192,9 @@ class DescribeRenderConversation:
             msg("b", parent="a", text="body b", created_at="2026-06-03T00:00:01Z"),
             msg("empty", parent="b", created_at="2026-06-03T00:00:02Z"),
         )
-        turns = {m["uuid"]: Turn("human", "T", "L", m["text"]) for m in msgs if m["text"]}
+        turns = {
+            m["uuid"]: Turn("human", "T", "L", m["text"]) for m in msgs if m["text"]
+        }
         markdown, count = render_conversation(msgs, "empty", turns)
         assert count == 2
         assert "body b" in markdown

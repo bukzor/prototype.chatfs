@@ -24,16 +24,17 @@ is re-written but not re-announced, so the line count matches the
 "placed N item(s)" summary. Feed it to whatever acts on a fresh
 index -- `jq -r .chat_dir | xargs -rL1 chatfs-provider-aistudio-conversation-path-browse`.
 """
+
 import json
 
 import typed_json
-from typed_json import JsonObject, JsonValue
 from chatfs.cli import extract_cache
 from chatfs.provider.aistudio.conversation.massage_json import PROMPT, from_message
 from chatfs.provider.aistudio.layout import PROVIDER, index_item, place_meta
 from chatfs.provider.aistudio.types import Conversation, is_conversation
 from chatfs.shell import sh as chatfs_sh
 from chatfs.user_error import reports_user_errors
+from typed_json import JsonObject, JsonValue
 
 
 def massage_entry(entry: JsonValue) -> Conversation:

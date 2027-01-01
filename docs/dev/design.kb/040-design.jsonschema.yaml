@@ -10,7 +10,9 @@ properties:
     items:
       type: string
   source:
-    description: Primary-source content paths (conversation transcripts, extracted docs) this design derives from
+    description:
+      Primary-source content paths (conversation transcripts, extracted docs)
+      this design derives from
     type: array
     items:
       type: string

@@ -102,7 +102,10 @@ fn mount_static_tree() -> Result<()> {
     let doc_entries = read_dir_sorted(&mnt.join("docs"))?;
     assert_eq!(doc_entries, ["api.md", "guide.md"]);
 
-    assert_eq!(fs::read_to_string(mnt.join("docs/api.md"))?, "# API Reference\n");
+    assert_eq!(
+        fs::read_to_string(mnt.join("docs/api.md"))?,
+        "# API Reference\n"
+    );
     assert_eq!(
         fs::read_to_string(mnt.join("docs/guide.md"))?,
         "# User Guide\n\nGetting started...\n"
@@ -120,10 +123,17 @@ fn mount_dynamic() -> Result<()> {
     assert_eq!(entries, ["counters", "time.txt"]);
 
     let content = fs::read_to_string(mnt.join("time.txt"))?;
-    assert!(content.contains("tv_sec"), "expected timestamp, got: {content}");
+    assert!(
+        content.contains("tv_sec"),
+        "expected timestamp, got: {content}"
+    );
 
-    let v1: u64 = fs::read_to_string(mnt.join("counters/hits.txt"))?.trim().parse()?;
-    let v2: u64 = fs::read_to_string(mnt.join("counters/hits.txt"))?.trim().parse()?;
+    let v1: u64 = fs::read_to_string(mnt.join("counters/hits.txt"))?
+        .trim()
+        .parse()?;
+    let v2: u64 = fs::read_to_string(mnt.join("counters/hits.txt"))?
+        .trim()
+        .parse()?;
     assert!(v2 > v1, "counter should increment: v1={v1}, v2={v2}");
 
     assert_eq!(fs::read_to_string(mnt.join("counters/misses.txt"))?, "");
@@ -144,8 +154,14 @@ fn mount_procfs() -> Result<()> {
     let target_pid: u32 = target.to_string_lossy().parse()?;
     assert!(target_pid > 0, "symlink target should be a valid PID");
 
-    assert_eq!(fs::read_to_string(mnt.join("uptime"))?, "12345.67 98765.43\n");
-    assert_eq!(fs::read_to_string(mnt.join("meminfo"))?, "MemTotal: 16384 kB\n");
+    assert_eq!(
+        fs::read_to_string(mnt.join("uptime"))?,
+        "12345.67 98765.43\n"
+    );
+    assert_eq!(
+        fs::read_to_string(mnt.join("meminfo"))?,
+        "MemTotal: 16384 kB\n"
+    );
 
     let sys_entries = read_dir_sorted(&mnt.join("sys"))?;
     assert_eq!(sys_entries, ["vm"]);
@@ -154,9 +170,15 @@ fn mount_procfs() -> Result<()> {
     // dir_each: pid directories
     assert_eq!(fs::read_to_string(mnt.join("1/status"))?, "Pid: 1\n");
     assert_eq!(fs::read_to_string(mnt.join("1/cmdline"))?, "/usr/bin/1\n");
-    assert_eq!(fs::read_link(mnt.join("1/exe"))?.to_string_lossy(), "/usr/bin/1");
+    assert_eq!(
+        fs::read_link(mnt.join("1/exe"))?.to_string_lossy(),
+        "/usr/bin/1"
+    );
 
     assert_eq!(fs::read_to_string(mnt.join("42/status"))?, "Pid: 42\n");
-    assert_eq!(fs::read_link(mnt.join("42/exe"))?.to_string_lossy(), "/usr/bin/42");
+    assert_eq!(
+        fs::read_link(mnt.join("42/exe"))?.to_string_lossy(),
+        "/usr/bin/42"
+    );
     Ok(())
 }

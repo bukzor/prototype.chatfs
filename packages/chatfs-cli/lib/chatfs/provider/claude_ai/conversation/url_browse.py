@@ -28,13 +28,14 @@ Steps:
 Captures are written directly into `.data/$UUID/` — no temp staging.
 If a later step fails, the captures remain there for inspection.
 """
+
 from pathlib import Path
 from typing import cast
 
 import typed_json
-from typed_json import JsonObject
 from chatfs.cli import extract_cache
 from chatfs.layout import chat_dir_for
+from chatfs.parsing import parsing
 from chatfs.provider.claude_ai import layout as claude_ai_layout
 from chatfs.provider.claude_ai.pluck import pluck_conversation, pluck_index_pages
 from chatfs.provider.claude_ai.types import IndexItem, is_index_item, is_index_page
@@ -42,8 +43,8 @@ from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.capture import capture, pluck
 from chatfs.shell.place import place_meta
 from chatfs.url_browse import choose_meta, null_tolerant_mismatches
-from chatfs.parsing import parsing
 from chatfs.user_error import reports_user_errors
+from typed_json import JsonObject
 
 
 def find_index_item(data_dir: Path, uuid: str) -> IndexItem | None:

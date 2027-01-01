@@ -10,7 +10,6 @@ from urllib.parse import urlparse
 
 from chatfs.provider.claude_ai.types import IndexItem
 
-
 HOST: Final = "claude.ai"
 """The web host this provider serves conversations from -- the half of a
 URL that identifies which provider a link belongs to."""

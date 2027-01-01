@@ -1,7 +1,6 @@
 """A UserError reaches the user as its message and status, not a traceback."""
 
 import pytest
-
 from chatfs.user_error import UserError, reports_user_errors
 
 

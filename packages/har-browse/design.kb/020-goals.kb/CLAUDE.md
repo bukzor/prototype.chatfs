@@ -1,6 +1,7 @@
 # Goals — Playwright HAR Capture
 
-Aspirational outcomes that guide requirements. Stable over the subproject lifetime.
+Aspirational outcomes that guide requirements. Stable over the subproject
+lifetime.
 
 ## What belongs here
 

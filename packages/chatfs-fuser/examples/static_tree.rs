@@ -13,11 +13,13 @@ fn main() -> Result<()> {
         .file("README.md", || "# My Project\n")
         .dir("docs", |d| {
             d.file("guide.md", || "# User Guide\n\nGetting started...\n")
-             .file("api.md", || "# API Reference\n");
+                .file("api.md", || "# API Reference\n");
         })
         .build()?;
 
-    let mountpoint = std::env::args().nth(1).expect("usage: static_tree <mountpoint>");
+    let mountpoint = std::env::args()
+        .nth(1)
+        .expect("usage: static_tree <mountpoint>");
     fs.mount(&mountpoint)?;
 
     Ok(())

@@ -15,6 +15,7 @@ is re-written but not re-announced, so the line count matches the
 "placed N item(s)" summary. Feed it to whatever acts on a fresh
 index -- `jq -r .chat_dir | xargs -rL1 chatfs-provider-chatgpt-conversation-path-browse`.
 """
+
 import json
 
 import typed_json

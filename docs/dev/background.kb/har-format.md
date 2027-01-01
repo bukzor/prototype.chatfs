@@ -1,8 +1,8 @@
 # HAR (HTTP Archive) Format
 
 HAR is a JSON-based format for recording HTTP transactions. Playwright and
-browser DevTools can produce HAR files capturing all network activity during
-a browsing session.
+browser DevTools can produce HAR files capturing all network activity during a
+browsing session.
 
 **Relevant properties for chatfs:**
 

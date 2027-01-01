@@ -55,9 +55,11 @@ function parseUserAgent(ua) {
           break;
         }
       }
-      if (depth !== 0) throw new Error(`unterminated comment: ${ua.slice(start)}`);
+      if (depth !== 0)
+        throw new Error(`unterminated comment: ${ua.slice(start)}`);
       const text = ua.slice(start + 1, i - 1);
-      if (!COMMENT_CHAR.test(text)) throw new Error(`non-ctext in comment: ${text}`);
+      if (!COMMENT_CHAR.test(text))
+        throw new Error(`non-ctext in comment: ${text}`);
       elements.push({ kind: "comment", text });
       continue;
     }
@@ -67,7 +69,8 @@ function parseUserAgent(ua) {
     const [name, version, ...rest] = text.split("/");
     if (rest.length) throw new Error(`product has two versions: ${text}`);
     for (const tok of version === undefined ? [name] : [name, version]) {
-      if (!TCHAR.test(tok)) throw new Error(`not a token: ${JSON.stringify(tok)}`);
+      if (!TCHAR.test(tok))
+        throw new Error(`not a token: ${JSON.stringify(tok)}`);
     }
     elements.push({ kind: "product", text });
   }
@@ -78,7 +81,9 @@ function parseUserAgent(ua) {
 }
 
 test("the oracle rejects the ungrammatical spellings it exists to catch", () => {
-  assert.throws(() => parseUserAgent(`${CHROMIUM} har-browse/1.0.0; +https://x.y`));
+  assert.throws(() =>
+    parseUserAgent(`${CHROMIUM} har-browse/1.0.0; +https://x.y`),
+  );
   assert.throws(() => parseUserAgent("Mozilla/5.0 (unterminated"));
   assert.throws(() => parseUserAgent("(comment-first)"));
   assert.doesNotThrow(() => parseUserAgent(CHROMIUM));
@@ -89,7 +94,10 @@ test("branding a Chromium UA extends the system-information comment", () => {
   const elements = parseUserAgent(branded);
 
   assert.equal(elements[1].kind, "comment");
-  assert.match(elements[1].text, /^X11; Linux x86_64; har-browse\/\d[\d.]*; \+https?:\/\//);
+  assert.match(
+    elements[1].text,
+    /^X11; Linux x86_64; har-browse\/\d[\d.]*; \+https?:\/\//,
+  );
   // The gate Google enforces is on shape: nothing may trail the
   // browser's product list (design.kb/040-design.kb/self-identification.kb/).
   assert.deepEqual(

@@ -10,12 +10,13 @@ har-browse's session actually triggers. This account's 42 prompts fit
 one page, so a scroll-triggered second page is unverified here — same
 har-browse "wait until has_more=false" gap tracked for claude-ai (todo.md).
 """
+
 from chatfs.cli import extract_cache
 from chatfs.layout import DATA_DIR_NAME
+from chatfs.parsing import parsing
 from chatfs.provider.aistudio.layout import PROVIDER
 from chatfs.provider.aistudio.pluck import pluck_index_pages
 from chatfs.shell.capture import browse, dump_jsonl
-from chatfs.parsing import parsing
 from chatfs.user_error import reports_user_errors
 
 URL = "https://aistudio.google.com/library"

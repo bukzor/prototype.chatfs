@@ -4,11 +4,10 @@ status: done
 
 # `cache.mjs`: drop the `=`-in-key assertion
 
-The hive encoding is `k=v/k=v/...`. A key containing `=` would parse
-ambiguously (e.g. `a=b=c` could mean key `a` value `b=c` or key `a=b`
-value `c`). The assertion is the only thing guaranteeing the encoding
-is round-trippable. Without it, silent collisions between distinct
-keys become possible.
+The hive encoding is `k=v/k=v/...`. A key containing `=` would parse ambiguously
+(e.g. `a=b=c` could mean key `a` value `b=c` or key `a=b` value `c`). The
+assertion is the only thing guaranteeing the encoding is round-trippable.
+Without it, silent collisions between distinct keys become possible.
 
 ## Injection
 

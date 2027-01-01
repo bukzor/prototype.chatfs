@@ -10,6 +10,7 @@ Chronological record of development sessions.
 ## What Belongs
 
 Devlogs capture what diffs can't — reasoning, principles, conventions:
+
 - Decisions and their rationale (especially rejected alternatives)
 - Conventions established and principles discovered
 - Tradeoffs that shaped the approach

@@ -2,11 +2,11 @@
 
 ## Focus
 
-User asked: "use chatfs to pull down a .md of `https://claude.ai/chat/00bd72f3-...`".
-Doing it cost ~55k tokens of source-reading to find *which command to run*. The
-session's real output is the fix for that: `docs/how-to-chatfs.md`, the first
-file in the top-level user-facing namespace `docs/README.md` has been reserving
-since day one.
+User asked: "use chatfs to pull down a .md of
+`https://claude.ai/chat/00bd72f3-...`". Doing it cost ~55k tokens of
+source-reading to find _which command to run_. The session's real output is the
+fix for that: `docs/how-to-chatfs.md`, the first file in the top-level
+user-facing namespace `docs/README.md` has been reserving since day one.
 
 The capture itself worked first try, unattended-clean: 101 messages, 102 turns
 rendered, no manual recovery. That is the second data point worth recording —
@@ -40,7 +40,7 @@ disk.
 
 ## Conventions Established
 
-- The status line in `README.md` scopes its "pre-alpha" claim to the *unbuilt*
+- The status line in `README.md` scopes its "pre-alpha" claim to the _unbuilt_
   part (FUSE mount, `chatfs` command) and points at what does work. A blanket
   "not ready for use" on a repo that has a working path is a lie that costs the
   next reader real time.
@@ -50,8 +50,8 @@ disk.
   `cd claude-api && uv sync` (that directory is long gone) and a
   `CLAUDE_SESSION_KEY` cookie, which now survives only in `trash/`. Replaced
   with the real `uv sync` + `pnpm install` and an explicit "no API key needed".
-  Worth a periodic grep: setup instructions rot silently because nobody
-  who already has a working checkout ever runs them.
+  Worth a periodic grep: setup instructions rot silently because nobody who
+  already has a working checkout ever runs them.
 
 ## Open Questions
 

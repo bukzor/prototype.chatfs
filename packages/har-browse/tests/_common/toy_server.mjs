@@ -12,7 +12,12 @@ import { spawn } from "node:child_process";
  * @param {number} [args.delayMs=100]
  * @returns {Promise<import("node:child_process").ChildProcess>}
  */
-export async function spawnToyServer({ port, directory, tries = 50, delayMs = 100 }) {
+export async function spawnToyServer({
+  port,
+  directory,
+  tries = 50,
+  delayMs = 100,
+}) {
   const proc = spawn(
     "python3",
     ["-m", "http.server", String(port), "--directory", directory],

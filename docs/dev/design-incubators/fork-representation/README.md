@@ -7,11 +7,16 @@ forked Claude.ai conversations in a lazy filesystem.**
 
 Fork representation splits across three milestones:
 
-- **Phase 1 (M1-CLAUDE):** Investigate what Claude API returns → `api-investigation.md`
-- **Phase 2 (M2-VFS):** Define normalized fork schema → `../chat-provider-normalization/`
-- **Phase 3 (M3-CACHE):** Choose filesystem layout → This incubator's primary focus
+- **Phase 1 (M1-CLAUDE):** Investigate what Claude API returns →
+  `api-investigation.md`
+- **Phase 2 (M2-VFS):** Define normalized fork schema →
+  `../chat-provider-normalization/`
+- **Phase 3 (M3-CACHE):** Choose filesystem layout → This incubator's primary
+  focus
 
-Each phase depends on the previous. We can't normalize what we don't understand (Phase 2 needs Phase 1), and we can't persist what we haven't normalized (Phase 3 needs Phase 2).
+Each phase depends on the previous. We can't normalize what we don't understand
+(Phase 2 needs Phase 1), and we can't persist what we haven't normalized (Phase
+3 needs Phase 2).
 
 ## Why This Matters
 
@@ -60,16 +65,19 @@ Create `api-investigation.md` with:
 **Milestone:** M2-VFS implementation\
 **Deliverable:** See `../chat-provider-normalization/` incubator
 
-Phase 2 designs the normalized JSONL schema for forks that works across chat providers (Claude, ChatGPT, Google AI Studio). This depends on Phase 1 findings.
+Phase 2 designs the normalized JSONL schema for forks that works across chat
+providers (Claude, ChatGPT, Google AI Studio). This depends on Phase 1 findings.
 
-**Key question:** How do we represent fork relationships in a provider-agnostic way?
+**Key question:** How do we represent fork relationships in a provider-agnostic
+way?
 
 ## Phase 3: Filesystem Layout (M3-CACHE)
 
 **Milestone:** M3-CACHE implementation\
 **Deliverable:** `DECISION.md` with chosen filesystem approach
 
-This is the primary focus of this incubator. Once we have the normalized schema from Phase 2, we prototype and choose a filesystem layout.
+This is the primary focus of this incubator. Once we have the normalized schema
+from Phase 2, we prototype and choose a filesystem layout.
 
 ### Step 3: Prototype Filesystem Layouts
 
@@ -117,13 +125,16 @@ Create `DECISION.md` with:
 ## Current Status
 
 **Phase 1 (M1-CLAUDE):**
+
 - [ ] API investigation (need forked conversation UUIDs)
 - [ ] Document API structure (`api-investigation.md`)
 
 **Phase 2 (M2-VFS):**
+
 - [ ] Normalized fork schema design (see `../chat-provider-normalization/`)
 
 **Phase 3 (M3-CACHE):**
+
 - [ ] Prototype Option A (flat naming)
 - [ ] Prototype Option B (nested directories)
 - [ ] Prototype Option C (git-like refs)

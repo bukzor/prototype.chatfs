@@ -6,8 +6,8 @@ why:
 
 # Inode Table
 
-Maps paths to inodes and inodes back to paths. Provides the stable, deterministic
-inode assignments the VFS depends on.
+Maps paths to inodes and inodes back to paths. Provides the stable,
+deterministic inode assignments the VFS depends on.
 
 ## Responsibilities
 

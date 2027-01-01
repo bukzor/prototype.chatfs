@@ -64,15 +64,20 @@ test("har-browse | head -n 1 exits cleanly", { timeout: 25000 }, async () => {
   // costs flakes.
   const bin = join(__dirname, "..", "src", "har_browse.mjs");
   const cmd = `node ${JSON.stringify(bin)} --headless --profile ${profileName} http://127.0.0.1:${port}/ | head -n 1`;
-  const { stdout, stderr } = await exec(
-    "timeout",
-    ["15s", "sh", "-c", cmd],
-    { timeout: 20000 },
-  );
+  const { stdout, stderr } = await exec("timeout", ["15s", "sh", "-c", cmd], {
+    timeout: 20000,
+  });
 
-  assert.notEqual(stdout.trim(), "", `har-browse printed nothing; its stderr:\n${stderr}`);
+  assert.notEqual(
+    stdout.trim(),
+    "",
+    `har-browse printed nothing; its stderr:\n${stderr}`,
+  );
   const parsed = JSON.parse(stdout.trim());
-  assert.ok(Object.keys(parsed).length > 0, "first line parses as non-empty JSON");
+  assert.ok(
+    Object.keys(parsed).length > 0,
+    "first line parses as non-empty JSON",
+  );
   assert.doesNotMatch(stderr, /Error: write EPIPE/);
   assert.doesNotMatch(stderr, /Unhandled 'error' event/);
 });

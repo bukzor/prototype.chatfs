@@ -82,16 +82,23 @@ async function trialPosition() {
   try {
     const pg = (await browser.pages())[0] ?? (await browser.newPage());
     const session = await pg.createCDPSession();
-    const { windowId } = await session.send(/** @type {any} */ ("Browser.getWindowForTarget"), {});
+    const { windowId } = await session.send(
+      /** @type {any} */ ("Browser.getWindowForTarget"),
+      {},
+    );
     await session
       .send(/** @type {any} */ ("Browser.setWindowBounds"), {
         windowId,
         bounds: { left: -32000, top: -32000, windowState: "normal" },
       })
-      .catch((e) => log(`  (setWindowBounds off-screen rejected: ${e.message})`));
+      .catch((e) =>
+        log(`  (setWindowBounds off-screen rejected: ${e.message})`),
+      );
 
     await pg.goto(colorPage("position", "HIDDEN-FAILED-if-visible", "crimson"));
-    log(`  holding ${HOLD_MS}ms -- watch now (expect: nothing, window off-screen)`);
+    log(
+      `  holding ${HOLD_MS}ms -- watch now (expect: nothing, window off-screen)`,
+    );
     await new Promise((r) => setTimeout(r, HOLD_MS));
 
     await session
@@ -99,7 +106,9 @@ async function trialPosition() {
         windowId,
         bounds: { left: 200, top: 200, windowState: "normal" },
       })
-      .catch((e) => log(`  (setWindowBounds on-screen rejected: ${e.message})`));
+      .catch((e) =>
+        log(`  (setWindowBounds on-screen rejected: ${e.message})`),
+      );
     await pg.goto(colorPage("position", "REVEALED-OK", "seagreen"));
     await pg.bringToFront();
     log(`  holding ${HOLD_MS}ms -- watch now (phase: revealed)`);
@@ -116,17 +125,24 @@ async function trialMinimize() {
   try {
     const pg = (await browser.pages())[0] ?? (await browser.newPage());
     const session = await pg.createCDPSession();
-    const { windowId } = await session.send(/** @type {any} */ ("Browser.getWindowForTarget"), {});
+    const { windowId } = await session.send(
+      /** @type {any} */ ("Browser.getWindowForTarget"),
+      {},
+    );
 
     fireAndForget(session, windowId, { windowState: "minimized" }, "minimize");
     await pg.goto(colorPage("minimize", "HIDDEN-FAILED-if-visible", "crimson"));
-    log(`  holding ${HOLD_MS}ms -- watch now (phase: hidden / should be minimized)`);
+    log(
+      `  holding ${HOLD_MS}ms -- watch now (phase: hidden / should be minimized)`,
+    );
     await new Promise((r) => setTimeout(r, HOLD_MS));
 
     fireAndForget(session, windowId, { windowState: "normal" }, "restore");
     await pg.goto(colorPage("minimize", "REVEALED-OK", "seagreen"));
     await pg.bringToFront();
-    log(`  holding ${HOLD_MS}ms -- watch now (phase: revealed -- expect this to FAIL, per xdg-shell spec)`);
+    log(
+      `  holding ${HOLD_MS}ms -- watch now (phase: revealed -- expect this to FAIL, per xdg-shell spec)`,
+    );
     await new Promise((r) => setTimeout(r, HOLD_MS));
   } finally {
     await browser.close().catch(() => {});
@@ -135,8 +151,12 @@ async function trialMinimize() {
 
 // --- Trial: focus-steal (Target.createTarget background:true + --no-startup-window) ---
 async function trialFocus() {
-  log("=== trial: focus-steal (createTarget background:true, --no-startup-window) ===");
-  const browser = await launch(["--no-startup-window"], { waitForInitialPage: false });
+  log(
+    "=== trial: focus-steal (createTarget background:true, --no-startup-window) ===",
+  );
+  const browser = await launch(["--no-startup-window"], {
+    waitForInitialPage: false,
+  });
   try {
     await new Promise((r) => setTimeout(r, 1500));
     const created = new Promise((resolve) =>
@@ -151,12 +171,17 @@ async function trialFocus() {
     const page = /** @type {any} */ (await created);
     if (!page) throw new Error("targetcreated fired but .page() was null");
 
-    log(`  holding ${FOCUS_HOLD_MS}ms -- type elsewhere now (this chat / your terminal), don't touch the new window`);
+    log(
+      `  holding ${FOCUS_HOLD_MS}ms -- type elsewhere now (this chat / your terminal), don't touch the new window`,
+    );
     await new Promise((r) => setTimeout(r, FOCUS_HOLD_MS));
 
     const captured = await page
       .$eval("#in", /** @param {any} el */ (el) => el.value)
-      .catch((e) => `<eval failed, browser/frame likely already torn down: ${e.message}>`);
+      .catch(
+        (e) =>
+          `<eval failed, browser/frame likely already torn down: ${e.message}>`,
+      );
     log(`  RESULT captured.value = ${JSON.stringify(captured)}`);
   } finally {
     await browser.close().catch(() => {});

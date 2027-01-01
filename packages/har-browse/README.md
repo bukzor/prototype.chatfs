@@ -9,8 +9,8 @@ Learn browser-driven HAR capture using Playwright against a local-only toy app.
 ## Intended use
 
 Personal-scale capture of your own sessions (login → navigate → record) for
-local archival and processing. Assumes you own the account, are acting at
-human scale, and have read the target site's terms of service.
+local archival and processing. Assumes you own the account, are acting at human
+scale, and have read the target site's terms of service.
 
 Not intended for: scraping third-party content, bulk account automation,
 circumventing rate limits that apply to your account, or any task a target
@@ -18,27 +18,26 @@ site's anti-bot defenses are specifically designed to stop.
 
 ## Risks
 
-**Terms of service.** Many sites prohibit or restrict browser automation
-against their web interface, even for access to your own account's data.
-Using this tool may violate those terms and put your account at risk of
-restriction or termination. Read the ToS for your target site — this tool
-does not read it for you.
+**Terms of service.** Many sites prohibit or restrict browser automation against
+their web interface, even for access to your own account's data. Using this tool
+may violate those terms and put your account at risk of restriction or
+termination. Read the ToS for your target site — this tool does not read it for
+you.
 
 **Anti-bot circumvention.** `src/capture.mjs` sets
 `--disable-blink-features=AutomationControlled`, which hides the
-`navigator.webdriver` signal (a W3C-spec property whose defined meaning is
-"this browser is under automated control") from Cloudflare Turnstile and
-similar detectors. This is a deliberate misrepresentation. It is
-defensible only under the intended-use conditions above — not when the
-detector is correctly identifying what you're actually doing.
+`navigator.webdriver` signal (a W3C-spec property whose defined meaning is "this
+browser is under automated control") from Cloudflare Turnstile and similar
+detectors. This is a deliberate misrepresentation. It is defensible only under
+the intended-use conditions above — not when the detector is correctly
+identifying what you're actually doing.
 
 **Secret material at rest.** The persistent profile directory
 (`${XDG_CACHE_HOME:-$HOME/.cache}/har-browse/profile/*`) contains session
-cookies and local storage for every site you've logged in through it.
-Captured HAR files contain full request/response bodies including auth
-headers, bearer tokens, and any payloads sent or received. Treat both
-like password files: don't commit to git, don't share, don't sync to
-cloud drives unencrypted.
+cookies and local storage for every site you've logged in through it. Captured
+HAR files contain full request/response bodies including auth headers, bearer
+tokens, and any payloads sent or received. Treat both like password files: don't
+commit to git, don't share, don't sync to cloud drives unencrypted.
 
 ## Setup
 
@@ -57,19 +56,20 @@ Playwright needs its own Chromium inside the container.
 
 ### `toy_server/run.sh`
 
-Starts a Python HTTP server serving static files from `toy_server/` on port 8000.
-Provides the toy app (HTML/CSS/JS) and a fixed `/api/conversation` JSON fixture.
+Starts a Python HTTP server serving static files from `toy_server/` on
+port 8000. Provides the toy app (HTML/CSS/JS) and a fixed `/api/conversation`
+JSON fixture.
 
 ### `har-browse`
 
 Launches a visible Chromium browser via Playwright, navigates to a URL, and
-streams Chrome DevTools Protocol events to stdout as JSONL — one event per
-line, each shaped `{event, ts, page, params}` where `event` is a CDP event
-name (e.g. `Network.responseReceived`) and `params` is its native payload.
-A synthetic `responseBody` event is emitted after each finished request,
-carrying `{requestId, url, body, base64Encoded}`. Injects a persistent
-"Done Capturing" button that survives page navigations. The stream ends
-when the human clicks the button or closes the window.
+streams Chrome DevTools Protocol events to stdout as JSONL — one event per line,
+each shaped `{event, ts, page, params}` where `event` is a CDP event name (e.g.
+`Network.responseReceived`) and `params` is its native payload. A synthetic
+`responseBody` event is emitted after each finished request, carrying
+`{requestId, url, body, base64Encoded}`. Injects a persistent "Done Capturing"
+button that survives page navigations. The stream ends when the human clicks the
+button or closes the window.
 
 ```bash
 har-browse [URL] [--profile NAME] [--howto PATH] [--keep-origin-storage]
@@ -87,8 +87,8 @@ for distinct target sites (e.g. `--profile chatgpt`, `--profile claude`).
 
 ### `toy_pluck.sh`
 
-Extracts `/api/conversation` body from the JSONL event stream via jq.
-Reads JSONL from stdin, writes JSON to stdout. Handles base64-encoded bodies.
+Extracts `/api/conversation` body from the JSONL event stream via jq. Reads
+JSONL from stdin, writes JSON to stdout. Handles base64-encoded bodies.
 
 ```bash
 ./toy_pluck.sh < events.jsonl > extracted.json

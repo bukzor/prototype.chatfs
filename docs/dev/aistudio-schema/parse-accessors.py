@@ -10,6 +10,7 @@ README legend); `submsg` is the constructor argument when present (the edge
 to the next message), else null. Duplicate (name, number, prim, submsg) rows
 collapse — the same field is read from many call sites.
 """
+
 import json
 import re
 import sys
@@ -25,7 +26,9 @@ class SchemaRow(TypedDict):
 
 # Whitespace-agnostic: the accessor may arrive minified or prettified
 # (the grep stage folds newlines to spaces but leaves prettier's spacing).
-ACCESSOR = re.compile(r"^get([A-Za-z0-9]+)\(\)\s*\{\s*return\s+(_\.[A-Za-z0-9]+)\(this,(.*)\)$")
+ACCESSOR = re.compile(
+    r"^get([A-Za-z0-9]+)\(\)\s*\{\s*return\s+(_\.[A-Za-z0-9]+)\(this,(.*)\)$"
+)
 
 
 def parse_accessor(line: str) -> SchemaRow:

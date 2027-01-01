@@ -35,13 +35,14 @@ A field spec is one of:
     ("name", [{...}]) repeated message: map each element with the sub-schema
     ("name", "map")   repeated [key, value] pairs: fold into an object
 """
+
 import json
 from collections.abc import Mapping, Sequence
 from typing import Literal, TypeAlias
 
 import typed_json
-from typed_json import JsonObject, JsonValue, is_json_array
 from chatfs.user_error import reports_user_errors
+from typed_json import JsonObject, JsonValue, is_json_array
 
 Schema: TypeAlias = Mapping[int, "Field"]
 Field: TypeAlias = (

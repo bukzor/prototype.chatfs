@@ -14,6 +14,7 @@ stdout: one placement record per conversation actually refreshed.
 Exits 3 when the captured index doesn't reach back past the window,
 before opening anything.
 """
+
 from chatfs.cli import cache_root, extract_cache
 from chatfs.provider.aistudio.layout import PROVIDER
 from chatfs.refresh import day_count

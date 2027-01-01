@@ -12,6 +12,7 @@ Output (stdout): each non-null array slot as `idx` → descriptor, indented by
 depth. JSPB array index = proto field number - 1, so this is the observed
 counterpart to walk-graph.py's schema field numbers.
 """
+
 import sys
 
 from typed_json import JsonValue, dumps, loads

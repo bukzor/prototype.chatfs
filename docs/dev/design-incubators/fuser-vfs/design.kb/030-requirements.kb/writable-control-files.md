@@ -13,9 +13,11 @@ dynamic content on read. This enables the chatfs control plane:
 - `.sync` — per-conversation instructions/status
 - `needs_sync/` — directory listing stale/missing conversations
 
-**Status:** Future, unscheduled. Depends on mastering basic FUSE operations first.
+**Status:** Future, unscheduled. Depends on mastering basic FUSE operations
+first.
 
 **Verification (when implemented):**
+
 - `echo "sync foo" > control` triggers an observable action
 - `cat status` returns dynamic content reflecting current state
 - `ls needs_sync/` lists entries that change based on cache state

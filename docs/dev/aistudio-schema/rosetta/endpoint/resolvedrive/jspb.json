@@ -12,30 +12,10 @@
       64,
       65536,
       [
-        [
-          null,
-          null,
-          7,
-          5
-        ],
-        [
-          null,
-          null,
-          8,
-          5
-        ],
-        [
-          null,
-          null,
-          9,
-          5
-        ],
-        [
-          null,
-          null,
-          10,
-          5
-        ]
+        [null, null, 7, 5],
+        [null, null, 8, 5],
+        [null, null, 9, 5],
+        [null, null, 10, 5]
       ],
       null,
       0,
@@ -75,39 +55,23 @@
       ],
       null,
       [
-        [
-          "1781978005",
-          161000000
-        ],
+        ["1781978005", 161000000],
         [
           "Buck Evan",
           1,
           "https://lh3.googleusercontent.com/a/ACg8ocJmbT2OXEMIsC0580k5QcBf1bIPhnwZDwN1bBNFMg97N-7Xgq62Ew=s64"
         ]
       ],
-      [
-        1,
-        1,
-        1
-      ],
+      [1, 1, 1],
       null,
       null,
       null,
       null,
       [],
       [
-        [
-          "promptType",
-          "CHUNKED_PROMPT"
-        ],
-        [
-          "hasImages",
-          "false"
-        ],
-        [
-          "version",
-          "1"
-        ]
+        ["promptType", "CHUNKED_PROMPT"],
+        ["hasImages", "false"],
+        ["version", "1"]
       ]
     ],
     null,
@@ -153,10 +117,7 @@
           null,
           0,
           0,
-          [
-            "1781977360",
-            644000000
-          ],
+          ["1781977360", 644000000],
           null,
           null,
           ""
@@ -270,10 +231,7 @@
           ],
           0,
           0,
-          [
-            "1781977360",
-            644000000
-          ],
+          ["1781977360", 644000000],
           null,
           null,
           ""
@@ -564,10 +522,7 @@
               null,
               " Projects:** Look at the **POPLmark Challenge** on GitHub—it is a set of benchmarks designed to see how different tools"
             ],
-            [
-              null,
-              " handle a specific, non-trivial PL theorem."
-            ],
+            [null, " handle a specific, non-trivial PL theorem."],
             [
               null,
               "",
@@ -588,10 +543,7 @@
           ],
           0,
           0,
-          [
-            "1781977371",
-            44000000
-          ],
+          ["1781977371", 44000000],
           null,
           null,
           ""
@@ -629,10 +581,7 @@
           null,
           0,
           0,
-          [
-            "1781977559",
-            642000000
-          ],
+          ["1781977559", 642000000],
           null,
           null,
           ""
@@ -731,10 +680,7 @@
           ],
           0,
           0,
-          [
-            "1781977559",
-            642000000
-          ],
+          ["1781977559", 642000000],
           null,
           null,
           ""
@@ -994,10 +940,7 @@
           ],
           0,
           0,
-          [
-            "1781977568",
-            471000000
-          ],
+          ["1781977568", 471000000],
           null,
           null,
           ""
@@ -1035,10 +978,7 @@
           null,
           0,
           0,
-          [
-            "1781977734",
-            532000000
-          ],
+          ["1781977734", 532000000],
           null,
           null,
           ""
@@ -1107,10 +1047,7 @@
           ],
           0,
           0,
-          [
-            "1781977734",
-            532000000
-          ],
+          ["1781977734", 532000000],
           null,
           null,
           ""
@@ -1146,10 +1083,7 @@
           null,
           "",
           [
-            [
-              null,
-              "For a \"Version Zero"
-            ],
+            [null, "For a \"Version Zero"],
             [
               null,
               "\" lab focused on the highest level of rigor, **Agda is more than sufficient.** In fact, starting with only"
@@ -1338,10 +1272,7 @@
           ],
           0,
           0,
-          [
-            "1781977739",
-            730000000
-          ],
+          ["1781977739", 730000000],
           null,
           null,
           ""
@@ -1379,10 +1310,7 @@
           null,
           0,
           0,
-          [
-            "1781977868",
-            231000000
-          ],
+          ["1781977868", 231000000],
           null,
           null,
           ""
@@ -1466,10 +1394,7 @@
           ],
           0,
           0,
-          [
-            "1781977868",
-            231000000
-          ],
+          ["1781977868", 231000000],
           null,
           null,
           ""
@@ -1505,10 +1430,7 @@
           null,
           "",
           [
-            [
-              null,
-              "You are correct. **Cornelis** is the"
-            ],
+            [null, "You are correct. **Cornelis** is the"],
             [
               null,
               " bridge that brings the specialized \"Agda-mode\" interaction (the goal-based development, the \"holes,\" and the Unicode input"
@@ -1577,22 +1499,13 @@
               null,
               " cornelis --version\";\n\n  enterShell = ''\n    echo \"🧪 CS Lab: Agda environment loaded"
             ],
-            [
-              null,
-              ".\"\n    lab-check\n  '';\n}\n```\n\n### 2. The `devenv."
-            ],
+            [null, ".\"\n    lab-check\n  '';\n}\n```\n\n### 2. The `devenv."],
             [
               null,
               "yaml`\nThis is just the basic metadata file `devenv` requires.\n\n```yaml\ninputs:\n  "
             ],
-            [
-              null,
-              "nixpkgs:\n    url: github:NixOS/nixpkgs/nixpkgs"
-            ],
-            [
-              null,
-              "-unstable\noutputs:\n  nixpkgs:\n    url: github:NixOS/n"
-            ],
+            [null, "nixpkgs:\n    url: github:NixOS/nixpkgs/nixpkgs"],
+            [null, "-unstable\noutputs:\n  nixpkgs:\n    url: github:NixOS/n"],
             [
               null,
               "ixpkgs/nixpkgs-unstable\n```\n\n### 3. Setting up the Neovim"
@@ -1713,18 +1626,12 @@
               null,
               " named `Hello.agda`.\nType:\n```agda\nmodule Hello where\n\nopen import Data.Nat"
             ],
-            [
-              null,
-              "\n\nadd-two : ℕ → ℕ\nadd-two n = {!!}\n```\nHit your"
-            ],
+            [null, "\n\nadd-two : ℕ → ℕ\nadd-two n = {!!}\n```\nHit your"],
             [
               null,
               " `<leader>l` (Load) key. If you see the `{!!}` turn into a highlighted \"Goal,\""
             ],
-            [
-              null,
-              " your lab is officially open for business."
-            ],
+            [null, " your lab is officially open for business."],
             [
               null,
               "",
@@ -1745,10 +1652,7 @@
           ],
           0,
           0,
-          [
-            "1781977873",
-            898000000
-          ],
+          ["1781977873", 898000000],
           null,
           null,
           ""
@@ -1786,10 +1690,7 @@
           null,
           0,
           0,
-          [
-            "1781977944",
-            380000000
-          ],
+          ["1781977944", 380000000],
           null,
           null,
           ""
@@ -1858,10 +1759,7 @@
           ],
           0,
           0,
-          [
-            "1781977990",
-            249000000
-          ],
+          ["1781977990", 249000000],
           null,
           null,
           ""
@@ -2033,10 +1931,7 @@
               null,
               " your shell's environment rather than locking your code inside a separate container \"jail.\" It keeps the workflow fast and the rigor"
             ],
-            [
-              null,
-              " high."
-            ],
+            [null, " high."],
             [
               null,
               "",
@@ -2057,10 +1952,7 @@
           ],
           0,
           0,
-          [
-            "1781977996",
-            93000000
-          ],
+          ["1781977996", 93000000],
           null,
           null,
           ""

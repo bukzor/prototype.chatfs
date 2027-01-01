@@ -197,7 +197,9 @@ self.addEventListener("fetch", (e) => {
     socket.on("close", () => sockets.delete(socket));
   });
 
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
+  await new Promise((resolve) =>
+    server.listen(0, "127.0.0.1", () => resolve()),
+  );
   const addr = server.address();
   if (typeof addr !== "object" || addr === null) {
     throw new Error(`unexpected server.address(): ${addr}`);

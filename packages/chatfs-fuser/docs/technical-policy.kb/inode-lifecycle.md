@@ -18,7 +18,7 @@ Append-only table, no revocation. Simplest correct scheme at chatfs's scale
 
 ## Future extension
 
-FUSE's `forget(ino)` callback signals when the kernel drops all references to
-an inode, enabling reaping without GC sweeps or heuristics. The policy (stable
+FUSE's `forget(ino)` callback signals when the kernel drops all references to an
+inode, enabling reaping without GC sweeps or heuristics. The policy (stable
 assignment, ESTALE on stale access) is unchanged by whether reaping is
 implemented.

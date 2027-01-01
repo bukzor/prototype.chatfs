@@ -45,7 +45,8 @@ import pkg from "../package.json" with { type: "json" };
 function parseBrandList(header) {
   return header.split(", ").map((entry) => {
     const m = /^"(.*)";v="(.*)"$/.exec(entry);
-    if (!m) throw new Error(`unparseable brand entry: ${JSON.stringify(entry)}`);
+    if (!m)
+      throw new Error(`unparseable brand entry: ${JSON.stringify(entry)}`);
     return { brand: m[1], version: m[2] };
   });
 }
@@ -119,12 +120,18 @@ test("captured requests carry client hints and a branded User-Agent", async ({
   const wire = messages.filter(
     (m) => m.method === "Network.requestWillBeSentExtraInfo",
   );
-  expect(wire.length, "the capture recorded on-the-wire headers").toBeGreaterThan(0);
+  expect(
+    wire.length,
+    "the capture recorded on-the-wire headers",
+  ).toBeGreaterThan(0);
 
   /** @type {Array<Record<string, string>>} */
   const wireHeaders = wire.map(({ params }) =>
     Object.fromEntries(
-      Object.entries(params.headers).map(([h, v]) => [h.toLowerCase(), String(v)]),
+      Object.entries(params.headers).map(([h, v]) => [
+        h.toLowerCase(),
+        String(v),
+      ]),
     ),
   );
 
@@ -132,11 +139,18 @@ test("captured requests carry client hints and a branded User-Agent", async ({
     // Exact, in both regimes: the three low-entropy hints always, plus
     // the full-version list on requests that follow the `Accept-CH`
     // negotiation and nothing else either way.
-    const hints = Object.keys(headers).filter((h) => h.startsWith("sec-ch-ua")).sort();
+    const hints = Object.keys(headers)
+      .filter((h) => h.startsWith("sec-ch-ua"))
+      .sort();
     const negotiated = hints.includes("sec-ch-ua-full-version-list");
     expect(hints, "exactly the hints we expect, no more").toEqual(
       negotiated
-        ? ["sec-ch-ua", "sec-ch-ua-full-version-list", "sec-ch-ua-mobile", "sec-ch-ua-platform"]
+        ? [
+            "sec-ch-ua",
+            "sec-ch-ua-full-version-list",
+            "sec-ch-ua-mobile",
+            "sec-ch-ua-platform",
+          ]
         : ["sec-ch-ua", "sec-ch-ua-mobile", "sec-ch-ua-platform"],
     );
 

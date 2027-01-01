@@ -7,7 +7,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
-
 from chatfs.layout import chat_dir_for, data_dir_for, data_dir_of, time_dir_for
 
 # Epoch matches the AI Studio demo capture fixture used elsewhere in this

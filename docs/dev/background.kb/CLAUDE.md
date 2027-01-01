@@ -1,7 +1,7 @@
 # Background
 
-Foundational context that other design layers assume. Technology primers,
-prior art, and historical design artifacts.
+Foundational context that other design layers assume. Technology primers, prior
+art, and historical design artifacts.
 
 ## What belongs here
 
@@ -15,5 +15,5 @@ prior art, and historical design artifacts.
 - Normative guidance (-> technical-policy.kb)
 - Implementation details (-> code)
 
-No `why[]` links — background informs everything. Design entries may
-reference background via `background:` frontmatter.
+No `why[]` links — background informs everything. Design entries may reference
+background via `background:` frontmatter.

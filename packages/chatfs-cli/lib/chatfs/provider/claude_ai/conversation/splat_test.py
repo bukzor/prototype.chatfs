@@ -123,7 +123,10 @@ class DescribeExtractText:
     def it_passes_through_an_unrecognized_block_type(self):
         # the wire format is a third party's and unversioned -- a block type
         # this parser has never seen is expected drift, not a crash.
-        block = cast(ContentBlock, cast(object, {"type": "something_new_and_unknown", "foo": "bar"}))
+        block = cast(
+            ContentBlock,
+            cast(object, {"type": "something_new_and_unknown", "foo": "bar"}),
+        )
         text = extract_text((block,))
         assert 'type="unmodeled"' in text
         assert "something_new_and_unknown" in text
@@ -135,17 +138,42 @@ class DescribeParallelToolCalls:
 
     def it_pairs_a_parallel_batch_by_id(self):
         uses: list[ToolUseBlock] = [
-            {"type": "tool_use", "name": "web_search", "id": "toolu_A", "input": {"query": "alpha"}},
-            {"type": "tool_use", "name": "web_search", "id": "toolu_B", "input": {"query": "beta"}},
+            {
+                "type": "tool_use",
+                "name": "web_search",
+                "id": "toolu_A",
+                "input": {"query": "alpha"},
+            },
+            {
+                "type": "tool_use",
+                "name": "web_search",
+                "id": "toolu_B",
+                "input": {"query": "beta"},
+            },
         ]
         results: list[ToolResultBlock] = [
             # deliberately out of call order: id pairing must not follow position
-            {"type": "tool_result", "tool_use_id": "toolu_B", "content": "BBB", "is_error": False},
-            {"type": "tool_result", "tool_use_id": "toolu_A", "content": "AAA", "is_error": False},
+            {
+                "type": "tool_result",
+                "tool_use_id": "toolu_B",
+                "content": "BBB",
+                "is_error": False,
+            },
+            {
+                "type": "tool_result",
+                "tool_use_id": "toolu_A",
+                "content": "AAA",
+                "is_error": False,
+            },
         ]
         text = extract_text((*uses, *results))
         # each query captions its own result, in call order
-        assert text.index("alpha") < text.index("AAA") < text.index("beta") < text.index("BBB")
+        assert (
+            text.index("alpha")
+            < text.index("AAA")
+            < text.index("beta")
+            < text.index("BBB")
+        )
 
     def it_reads_the_id_from_the_input_when_there_is_no_top_level_one(self):
         use: ToolUseBlock = {
@@ -180,22 +208,52 @@ class DescribeParallelToolCalls:
             },
         ]
         results: list[ToolResultBlock] = [
-            {"type": "tool_result", "name": "web_search", "content": "BBB", "is_error": False},
-            {"type": "tool_result", "name": "web_search", "content": "AAA", "is_error": False},
+            {
+                "type": "tool_result",
+                "name": "web_search",
+                "content": "BBB",
+                "is_error": False,
+            },
+            {
+                "type": "tool_result",
+                "name": "web_search",
+                "content": "AAA",
+                "is_error": False,
+            },
         ]
         text = extract_text((*uses, *results))
         assert text.count('type="tool_call"') == 4
         # both queries render, then both result sets, each in document order --
         # no query sits in a disclosure captioning the other's hits
-        assert text.index("alpha") < text.index("beta") < text.index("BBB") < text.index("AAA")
+        assert (
+            text.index("alpha")
+            < text.index("beta")
+            < text.index("BBB")
+            < text.index("AAA")
+        )
 
     def it_renders_a_batch_whose_results_never_arrived(self):
         uses: list[ToolUseBlock] = [
-            {"type": "tool_use", "name": "web_search", "id": "toolu_A", "input": {"query": "alpha"}},
-            {"type": "tool_use", "name": "web_search", "id": "toolu_B", "input": {"query": "beta"}},
+            {
+                "type": "tool_use",
+                "name": "web_search",
+                "id": "toolu_A",
+                "input": {"query": "alpha"},
+            },
+            {
+                "type": "tool_use",
+                "name": "web_search",
+                "id": "toolu_B",
+                "input": {"query": "beta"},
+            },
         ]
         results: list[ToolResultBlock] = [
-            {"type": "tool_result", "tool_use_id": "toolu_A", "content": "alpha hits", "is_error": False},
+            {
+                "type": "tool_result",
+                "tool_use_id": "toolu_A",
+                "content": "alpha hits",
+                "is_error": False,
+            },
         ]
         text = extract_text((*uses, *results))
         assert "alpha hits" in text

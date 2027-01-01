@@ -22,6 +22,7 @@ index (number - 1). Message-typed fields (a ctor arg) are followed BFS. A `?`
 after a primitive marks one not in LEGEND — recovered in number+name but not
 yet typed (see README primitive legend).
 """
+
 import re
 import sys
 from collections.abc import Iterator
@@ -50,7 +51,9 @@ def rpc_response_ctor(src: str, method: str) -> str | None:
         i9a,     # response
     """
     m = re.search(
-        r"MakerSuiteService/" + re.escape(method) + r'"\s*,\s*([\w$.]+)\s*,\s*([\w$.]+)',
+        r"MakerSuiteService/"
+        + re.escape(method)
+        + r'"\s*,\s*([\w$.]+)\s*,\s*([\w$.]+)',
         src,
     )
     if m is None:
@@ -108,7 +111,9 @@ def fields(body: str) -> list[Field]:
     return rows
 
 
-def walk(src: str, start: str, maxdepth: int) -> Iterator[tuple[int, str, str, list[Field] | None]]:
+def walk(
+    src: str, start: str, maxdepth: int
+) -> Iterator[tuple[int, str, str, list[Field] | None]]:
     """BFS the message graph from `start`, yielding (depth, label, ctor, rows|None)."""
     seen: set[str] = set()
     frontier = [(0, start, start)]
@@ -162,7 +167,9 @@ def main():
         for number, prim, name, sub in rows:
             edge = f" -> {sub}" if sub else ""
             flag = "" if prim in LEGEND else "?"
-            print(f"{pad}  #{number:<3} idx{number - 1:<3} {prim + flag:6} {name}{edge}")
+            print(
+                f"{pad}  #{number:<3} idx{number - 1:<3} {prim + flag:6} {name}{edge}"
+            )
 
 
 if __name__ == "__main__":

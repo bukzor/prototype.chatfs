@@ -67,9 +67,10 @@ function bound({ name, value, warnAt, failAt }, testInfo) {
     console.warn(`WARN: ${msg}`);
     testInfo.annotations.push({ type: "warning", description: msg });
   }
-  expect(value, `${name}=${value} above fail threshold ${failAt}`).toBeLessThanOrEqual(
-    failAt,
-  );
+  expect(
+    value,
+    `${name}=${value} above fail threshold ${failAt}`,
+  ).toBeLessThanOrEqual(failAt);
 }
 
 /**
@@ -106,16 +107,15 @@ function assertConsumedPrecede(messages, barrier) {
     parsedPayloadRRs(messages.slice(0, barrier.idx)).map((rr) => rr.body.n),
   );
   const missing = barrier.consumed.filter((n) => !seen.has(n));
-  expect(
-    missing,
-    `consumed RRs precede BARRIER (idx ${barrier.idx})`,
-  ).toEqual([]);
+  expect(missing, `consumed RRs precede BARRIER (idx ${barrier.idx})`).toEqual(
+    [],
+  );
 }
 
-test("BARRIER (adversarial single): consumed RRs precede marker", async (
-  { startCapture, payloadServer },
-  testInfo,
-) => {
+test("BARRIER (adversarial single): consumed RRs precede marker", async ({
+  startCapture,
+  payloadServer,
+}, testInfo) => {
   const session = await startCapture({ url: `${payloadServer.url}/` });
 
   await session.page.evaluate(
@@ -209,9 +209,7 @@ test("BARRIER (reentrant): consumed RRs precede each of N markers", async ({
                   .split(/\s+/)
                   .filter(Boolean)
                   .map(Number);
-                window.harBrowseMark(
-                  "BARRIER:" + JSON.stringify({ consumed }),
-                );
+                window.harBrowseMark("BARRIER:" + JSON.stringify({ consumed }));
               }
             }),
         ),

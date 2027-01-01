@@ -5,8 +5,8 @@ the CDP-response filters built on chatfs.pluck's shared skeleton.
 import re
 from collections.abc import Iterable, Iterator
 
-from typed_json import JsonValue
 from chatfs.pluck import iter_response_bodies
+from typed_json import JsonValue
 
 # The URL carries query params (tree, rendering_mode, etc.) so we anchor on
 # end-of-path-segment, not end-of-url.

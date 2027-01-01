@@ -39,9 +39,7 @@ class DescribeNormalizeTurnless:
     def it_splices_a_pass_through_preserving_sibling_order(self):
         # the spliced-in child takes its parent's place among the siblings,
         # so reply order still reflects the source's fork order
-        tree = make_tree(
-            {"p": "", "x": "p", "s": "p", "y": "p", "c": "s"}, current="y"
-        )
+        tree = make_tree({"p": "", "x": "p", "s": "p", "y": "p", "c": "s"}, current="y")
         turns = {nid: turn(nid) for nid in ["p", "x", "y", "c"]}
         tree, turns = normalize_turnless(tree, turns, turn)
         assert tree.children["p"] == ["x", "c", "y"], tree
@@ -92,7 +90,9 @@ class DescribeVersionStatus:
         tree = make_tree({"p": "", "x": "p", "y": "p"}, current="y", uncaptured={"x"})
         turns = {nid: turn(nid) for nid in ["p", "x", "y"]}
         markdown, _ = render_tree(tree, turns)
-        assert "*superseded by: 002 · prior revisions: not captured*" in markdown, markdown
+        assert (
+            "*superseded by: 002 · prior revisions: not captured*" in markdown
+        ), markdown
 
     def it_survives_turnless_normalization(self):
         tree = make_tree({"s": "", "b": "s"}, current="b", uncaptured={"b"})

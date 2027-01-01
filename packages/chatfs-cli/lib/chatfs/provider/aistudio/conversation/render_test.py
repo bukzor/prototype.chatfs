@@ -9,7 +9,6 @@ from pathlib import Path
 from textwrap import dedent
 
 import pytest
-
 from chatfs.provider.aistudio.conversation.render import (
     build_tree,
     load_turns,
@@ -67,7 +66,9 @@ class DescribeLoadTurns:
         monkeypatch.setenv("TZ", "America/Chicago")
         time.tzset()
         # matches the observed value from the live demo capture (chatfs.demo)
-        self.write_turn(tmp_path, "000.user", role="user", seconds=1781977360, body="hi")
+        self.write_turn(
+            tmp_path, "000.user", role="user", seconds=1781977360, body="hi"
+        )
         turns, created = load_turns(tmp_path)
         assert turns["000.user"].time == "2026-06-20T12:42", turns
         assert created["000.user"] == 1781977360
@@ -90,7 +91,9 @@ class DescribeLoadTurns:
         monkeypatch.setenv("TZ", "America/Chicago")
         time.tzset()
         self.write_turn(tmp_path, "000.user", role="user", seconds=None, body="hi")
-        self.write_turn(tmp_path, "001.model", role="model", seconds=1781977360, body="hello")
+        self.write_turn(
+            tmp_path, "001.model", role="model", seconds=1781977360, body="hello"
+        )
         turns, created = load_turns(tmp_path)
         assert turns["000.user"].time == ""
         assert created["000.user"] == 0
@@ -100,7 +103,9 @@ class DescribeLoadTurns:
     def it_tags_a_thought_turn_with_a_note_but_not_a_plain_model_turn(
         self, tmp_path: Path
     ):
-        self.write_turn(tmp_path, "001.model.thought", role="model", seconds=1, body="thinking")
+        self.write_turn(
+            tmp_path, "001.model.thought", role="model", seconds=1, body="thinking"
+        )
         self.write_turn(tmp_path, "002.model", role="model", seconds=2, body="answer")
         turns, _ = load_turns(tmp_path)
         assert turns["001.model.thought"].sender == "model"
@@ -110,7 +115,9 @@ class DescribeLoadTurns:
     def it_tags_an_unmodeled_turn_with_a_note_naming_its_own_role(self, tmp_path: Path):
         # splat.py's basename_for names the turn's actual role, not a
         # guessed one -- the round trip through parse_stem must preserve it.
-        self.write_turn(tmp_path, "000.system.unmodeled", role="system", seconds=1, body="raw dump")
+        self.write_turn(
+            tmp_path, "000.system.unmodeled", role="system", seconds=1, body="raw dump"
+        )
         turns, _ = load_turns(tmp_path)
         assert turns["000.system.unmodeled"].sender == "system"
         assert turns["000.system.unmodeled"].note == "unmodeled"
@@ -118,7 +125,9 @@ class DescribeLoadTurns:
 
 class DescribeBuildTree:
     def it_chains_turns_in_the_given_order(self):
-        tree = build_tree(["000.user", "001.model"], {"000.user": 1.0, "001.model": 2.0})
+        tree = build_tree(
+            ["000.user", "001.model"], {"000.user": 1.0, "001.model": 2.0}
+        )
         assert tree.parent_of == {"000.user": "", "001.model": "000.user"}
         assert tree.children[""] == ["000.user"]
         assert tree.children["000.user"] == ["001.model"]
@@ -134,7 +143,9 @@ class DescribeRenderConversation:
             "000.user": Turn("user", "T", "L0", "hi"),
             "001.model": Turn("model", "T", "L1", "hello"),
         }
-        markdown, count = render_conversation(turns, {"000.user": 1.0, "001.model": 2.0})
+        markdown, count = render_conversation(
+            turns, {"000.user": 1.0, "001.model": 2.0}
+        )
         assert count == 2
         assert markdown == dedent("""\
             # [000 · user · T](L0)

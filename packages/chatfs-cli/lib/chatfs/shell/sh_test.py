@@ -7,7 +7,6 @@ import sys
 from pathlib import Path
 
 import pytest
-
 from chatfs.shell.sh import pipe, run
 from chatfs.user_error import UserError
 

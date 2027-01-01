@@ -14,5 +14,10 @@
     "noImplicitAny": true,
     "types": ["node"]
   },
-  "include": ["src/**/*.mjs", "src/**/*.d.ts", "tests/**/*.mjs", "tests/**/*.d.ts"]
+  "include": [
+    "src/**/*.mjs",
+    "src/**/*.d.ts",
+    "tests/**/*.mjs",
+    "tests/**/*.d.ts"
+  ]
 }

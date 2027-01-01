@@ -20,5 +20,7 @@ pub use filesystem::Filesystem;
 pub use path_segment::{DirEntries, Path, ReadDirFn, ReadFileFn, ReadLinkFn};
 
 pub mod prelude {
-    pub use crate::{DirBuilder, DirEntries, File, Filesystem, FilesystemBuilder, Error, Path, Result};
+    pub use crate::{
+        DirBuilder, DirEntries, Error, File, Filesystem, FilesystemBuilder, Path, Result,
+    };
 }

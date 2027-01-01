@@ -14,5 +14,5 @@ Rendered artifacts and docs serve their consumers in this rank order:
 
 Lower ranks are real votes — good tie-breakers and design-space-search
 heuristics — but never outvote a higher rank. State trade-offs against this
-ranking positively (which rank wins and why), not as negative asides about
-the losing rank.
+ranking positively (which rank wins and why), not as negative asides about the
+losing rank.

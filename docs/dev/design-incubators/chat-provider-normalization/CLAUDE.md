@@ -5,6 +5,7 @@
 How do we design M2-VFS to normalize across chat LLM providers?
 
 **Chat providers (Claude, ChatGPT, Google AI Studio):**
+
 - Organizations → Conversations → Messages
 - Forks/branches (Claude-specific?)
 - Streaming responses
@@ -12,9 +13,12 @@ How do we design M2-VFS to normalize across chat LLM providers?
 
 ## Why This Matters
 
-If we try to design M2-VFS before building M1-CLAUDE, we're guessing at the abstraction. We need concrete cases (Claude API behavior) to inform good abstraction design.
+If we try to design M2-VFS before building M1-CLAUDE, we're guessing at the
+abstraction. We need concrete cases (Claude API behavior) to inform good
+abstraction design.
 
-**Key insight:** "We have no idea what we WANT from the normalized layer until we know what we CAN HAVE from the native layer."
+**Key insight:** "We have no idea what we WANT from the normalized layer until
+we know what we CAN HAVE from the native layer."
 
 This is why M1-CLAUDE (native) must come before M2-VFS (normalized abstraction).
 
@@ -23,25 +27,30 @@ This is why M1-CLAUDE (native) must come before M2-VFS (normalized abstraction).
 ### 1. Should M2-VFS support provider-specific extensions?
 
 **Option A: Pure abstraction**
+
 - Only expose features common to all providers
 - Lowest common denominator approach
 - Simple, but loses provider-specific features
 
 **Option B: Abstraction + extensions**
+
 - Core schema common across providers
 - Provider-specific extensions in separate fields
 - More complex, but preserves unique features
 
-**Question:** How do we handle features only some providers have (forks, streaming)?
+**Question:** How do we handle features only some providers have (forks,
+streaming)?
 
 ### 2. How do we normalize fork representation?
 
 **Depends on:**
+
 - M1-CLAUDE findings (what does Claude return?)
 - ChatGPT research (how do they handle forks?)
 - Google AI Studio research (fork support?)
 
 **Questions:**
+
 - Do all chat providers support forks, or is this Claude-specific?
 - Should VFS expose provider-specific features?
 - How do we represent fork relationships in JSONL?
@@ -49,6 +58,7 @@ This is why M1-CLAUDE (native) must come before M2-VFS (normalized abstraction).
 ### 3. Do we need provider capability detection?
 
 If providers have different features, M2-VFS might need:
+
 - Capability flags (supports_forks, supports_streaming, etc.)
 - Runtime feature detection
 - Graceful degradation for missing features
@@ -67,7 +77,8 @@ If providers have different features, M2-VFS might need:
 
 1. What patterns exist in Claude API?
 2. What's Claude-specific vs. likely universal across chat providers?
-3. How do other chat providers (ChatGPT, Google AI Studio) structure similar data?
+3. How do other chat providers (ChatGPT, Google AI Studio) structure similar
+   data?
 
 **Deliverable:** Pattern analysis document
 
@@ -99,7 +110,8 @@ If providers have different features, M2-VFS might need:
 The M2-VFS abstraction should:
 
 - Support multiple chat providers (Claude, ChatGPT minimum)
-- Preserve essential provider-specific features (if abstraction+extensions approach)
+- Preserve essential provider-specific features (if abstraction+extensions
+  approach)
 - Be informed by reality (M1-CLAUDE findings), not speculation
 - Enable M3-CACHE to work with any provider
 - Feel natural to implement new providers against
@@ -107,12 +119,11 @@ The M2-VFS abstraction should:
 ## Next Steps
 
 **Immediate (during M1-CLAUDE):**
+
 1. Build claude-native layer
 2. Document Claude API thoroughly
 3. Note what feels universal vs. Claude-specific
 
-**After M1-CLAUDE:**
-4. Research ChatGPT API structure
-5. Analyze patterns across providers
-6. Design M2-VFS normalized schema
-7. Write DECISION.md with chosen abstraction strategy
+**After M1-CLAUDE:** 4. Research ChatGPT API structure 5. Analyze patterns
+across providers 6. Design M2-VFS normalized schema 7. Write DECISION.md with
+chosen abstraction strategy

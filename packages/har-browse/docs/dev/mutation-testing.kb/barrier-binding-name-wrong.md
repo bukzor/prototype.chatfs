@@ -4,11 +4,11 @@ status: done
 
 # `capture.mjs`: BARRIER check uses wrong binding name
 
-`Runtime.addBinding({ name: "harBrowseMark" })` registers the page-side
-function `window.harBrowseMark`. The capture-side filter is
-`params.name === "harBrowseMark"`. A typo here means *every* binding
-event falls through the BARRIER-check arm — but more importantly, no
-BARRIER ever defers and ordering breaks for every `BARRIER:` mark.
+`Runtime.addBinding({ name: "harBrowseMark" })` registers the page-side function
+`window.harBrowseMark`. The capture-side filter is
+`params.name === "harBrowseMark"`. A typo here means _every_ binding event falls
+through the BARRIER-check arm — but more importantly, no BARRIER ever defers and
+ordering breaks for every `BARRIER:` mark.
 
 ## Injection
 
@@ -21,7 +21,7 @@ BARRIER ever defers and ordering breaks for every `BARRIER:` mark.
 
 ## Test Coverage
 
-`tests/barrier_smoke.spec.mjs`: same precede-BARRIER-in-stream
-assertion catches this. Wrong binding name means the BARRIER check
-never matches; markers fall through to immediate-emit and at least one
-in-flight body-fetch RR lands after the marker.
+`tests/barrier_smoke.spec.mjs`: same precede-BARRIER-in-stream assertion catches
+this. Wrong binding name means the BARRIER check never matches; markers fall
+through to immediate-emit and at least one in-flight body-fetch RR lands after
+the marker.

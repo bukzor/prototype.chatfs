@@ -14,6 +14,7 @@ as `rmdir -p`, which has no direct stdlib equivalent).
 need not live inside any repository, so there is no repo trash/ to use,
 and keeping the move within one filesystem keeps it a rename.
 """
+
 from datetime import datetime
 from pathlib import Path
 

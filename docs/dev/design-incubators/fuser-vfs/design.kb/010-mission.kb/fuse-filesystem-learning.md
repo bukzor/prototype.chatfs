@@ -2,9 +2,10 @@
 
 chatfs's end state is a user-space filesystem exposing cached LLM conversations
 as files. The FUSE layer is the user-facing surface — it determines whether the
-system feels like "just files" or like a clunky tool. But we have zero experience
-with FUSE programming: inode management, path resolution, readdir/getattr/read
-handlers, or the procfs-style control plane the architecture requires.
+system feels like "just files" or like a clunky tool. But we have zero
+experience with FUSE programming: inode management, path resolution,
+readdir/getattr/read handlers, or the procfs-style control plane the
+architecture requires.
 
 ## The Problem
 
@@ -39,5 +40,5 @@ mount layer because they understand:
 - How to implement writable control files (procfs pattern)
 - Performance characteristics and gotchas (tool chatter, inode stability)
 
-The toy VFS crate is directly reusable as the foundation for chatfs's
-filesystem layer.
+The toy VFS crate is directly reusable as the foundation for chatfs's filesystem
+layer.

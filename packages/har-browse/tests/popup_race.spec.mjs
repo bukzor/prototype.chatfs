@@ -32,13 +32,14 @@ test("popup wireSession is awaited at close (slow CDP attach)", async ({
   // /payload events ARE delivered to our session; the race is then
   // whether emit('end') waits for the (slow) wireSession to finish
   // — which is exactly what `track()` ensures.
-  const origNewCDPSession = session.context.newCDPSession.bind(
-    session.context,
-  );
+  const origNewCDPSession = session.context.newCDPSession.bind(session.context);
   session.context.newCDPSession = async (p) => {
     const s = await origNewCDPSession(p);
     const origSend = s.send.bind(s);
-    s.send = async (/** @type {string} */ method, /** @type {any} */ params) => {
+    s.send = async (
+      /** @type {string} */ method,
+      /** @type {any} */ params,
+    ) => {
       if (method === "Runtime.enable") {
         await new Promise((r) => setTimeout(r, PROBE_DELAY_MS));
       }
@@ -76,5 +77,8 @@ test("popup wireSession is awaited at close (slow CDP attach)", async ({
   const messages = await drainMessages(session);
 
   const popupRR = findRR(messages, "id=race-popup");
-  expect(popupRR, "popup /payload RR captured under slow wireSession").toBeTruthy();
+  expect(
+    popupRR,
+    "popup /payload RR captured under slow wireSession",
+  ).toBeTruthy();
 });

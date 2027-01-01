@@ -21,7 +21,6 @@ from chatfs.shell.capture import capture as _capture
 from chatfs.shell.place import Placement
 from chatfs.shell.place import place_meta as _place_meta
 
-
 HOST: Final = "aistudio.google.com"
 """The web host this provider serves conversations from -- the half of a
 URL that identifies which provider a link belongs to."""
@@ -50,7 +49,10 @@ def capture(url: str, chat_dir: Path) -> Path:
     `chatfs.provider.aistudio.conversation.massage_json`.
     """
     return _capture(
-        url, chat_dir, pluck_conversation, conversation_filename="conversation.json.d/raw.json"
+        url,
+        chat_dir,
+        pluck_conversation,
+        conversation_filename="conversation.json.d/raw.json",
     )
 
 

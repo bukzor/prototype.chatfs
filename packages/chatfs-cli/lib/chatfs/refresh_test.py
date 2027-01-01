@@ -6,7 +6,6 @@ from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 
 import pytest
-
 from chatfs.refresh import covers, cutoff_for, day_count, in_window, is_stale, main
 from chatfs.shell import sh as chatfs_sh
 from chatfs.user_error import UserError

@@ -17,6 +17,6 @@ legend).
 
 **Scope caveat — do not read this as "the target schema is recovered."** The
 mechanism surfaces only getter-exposed fields. On `ResolveDriveResource` — which
-*does* carry the conversation — it recovers ~2 of the Prompt message's ~14+
+_does_ carry the conversation — it recovers ~2 of the Prompt message's ~14+
 fields; the turn/role/content fields have no accessor in these bundles, so they
 are not recovered (`claims.kb/getter-recovery-is-partial.md`).

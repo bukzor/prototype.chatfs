@@ -12,9 +12,9 @@ Each pipeline stage is a standalone CLI tool:
 
 Defaults: URL `http://127.0.0.1:8000`, `--profile default_profile`.
 
-`har-browse` writes its CDP event stream to stdout; redirect or pipe to
-consume it. There is no `--har` flag — HAR documents are produced
-downstream (e.g. via `chrome-har`'s `harFromMessages`) on demand.
+`har-browse` writes its CDP event stream to stdout; redirect or pipe to consume
+it. There is no `--har` flag — HAR documents are produced downstream (e.g. via
+`chrome-har`'s `harFromMessages`) on demand.
 
 Exit codes:
 

@@ -16,15 +16,16 @@ Steps:
        module docstring for why: the CLI-shaped calling convention stays
        exercised, and subsystem coupling stays scoped to argv/stdio)
 """
+
 import typed_json
 from chatfs.layout import data_dir_of
+from chatfs.parsing import parsing
 from chatfs.provider.claude_ai import layout as claude_ai_layout
 from chatfs.provider.claude_ai.pluck import pluck_conversation
 from chatfs.provider.claude_ai.types import is_index_item
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.capture import capture
 from chatfs.shell.place import resolve_chat_dir
-from chatfs.parsing import parsing
 from chatfs.user_error import reports_user_errors
 
 

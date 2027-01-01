@@ -15,13 +15,14 @@ Steps:
     3. assemble → .data/$UUID/conversation.json
     4. delegate to path_render
 """
+
 import typed_json
 from chatfs.layout import data_dir_of
+from chatfs.parsing import parsing
 from chatfs.provider.chatgpt import layout as chatgpt_layout
 from chatfs.provider.chatgpt.types import is_index_item
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.place import resolve_chat_dir
-from chatfs.parsing import parsing
 from chatfs.user_error import reports_user_errors
 
 

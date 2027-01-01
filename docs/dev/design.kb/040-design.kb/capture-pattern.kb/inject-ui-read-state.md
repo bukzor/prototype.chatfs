@@ -11,5 +11,5 @@ structured data.
 **Pros.** Clean UX; uses the app's own parsed representation, so structure
 (forks, metadata) survives.
 
-**Cons.** Tightest coupling to the app's internals. Breaks when the store
-shape changes.
+**Cons.** Tightest coupling to the app's internals. Breaks when the store shape
+changes.

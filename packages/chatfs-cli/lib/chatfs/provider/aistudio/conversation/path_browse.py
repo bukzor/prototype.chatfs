@@ -15,14 +15,15 @@ Steps:
     3. massage → .data/$id/conversation.json
     4. delegate to path_render
 """
+
 import typed_json
 from chatfs.layout import data_dir_of
+from chatfs.parsing import parsing
 from chatfs.provider.aistudio import layout as aistudio_layout
 from chatfs.provider.aistudio.types import is_index_item
 from chatfs.shell import sh as chatfs_sh
 from chatfs.shell.capture import run_module
 from chatfs.shell.place import resolve_chat_dir
-from chatfs.parsing import parsing
 from chatfs.user_error import reports_user_errors
 
 

@@ -29,6 +29,6 @@ impl Filesystem for ChatfsVfs { ... }
 
 ## Notes
 
-Provider-agnostic. Knows nothing about conversations, messages, or providers.
-It serves a directory tree backed by a cache directory. What populates that
-cache is someone else's problem.
+Provider-agnostic. Knows nothing about conversations, messages, or providers. It
+serves a directory tree backed by a cache directory. What populates that cache
+is someone else's problem.

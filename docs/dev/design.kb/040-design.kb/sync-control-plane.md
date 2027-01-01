@@ -8,9 +8,9 @@ source:
 
 # Sync Control Plane (Procfs/Sysfs Style)
 
-> [!TODO] entire surface — lands with graduation child 004
-> Nothing below exists yet; the control plane is designed here ahead of
-> the daemon that will implement it.
+> [!TODO] entire surface — lands with graduation child 004 Nothing below exists
+> yet; the control plane is designed here ahead of the daemon that will
+> implement it.
 
 Sync is triggered through control files, never through reads. Three primitives:
 
@@ -23,10 +23,12 @@ Sync is triggered through control files, never through reads. Three primitives:
 ```
 
 **Per-conversation hint files:**
+
 - `.sync` or `.SYNC` — reading prints what's stale + exact command to run
 - Feels "very Unixy" — instructions as files
 
 **Prior art surveyed:**
+
 - `/sys/block/.../scan`, `/sys/bus/.../rescan` (sysfs control files)
 - `/sys/power/state` (write-to-trigger)
 - `/proc/sysrq-trigger` (trigger then read result)
@@ -34,6 +36,7 @@ Sync is triggered through control files, never through reads. Three primitives:
 - sshfs (separates filesystem view from connection control)
 
 **Why not trigger on read():**
+
 - `grep -r` triggers dozens of syncs
 - Editors stat/read files unexpectedly
 - Shell completions cause side effects
@@ -41,5 +44,5 @@ Sync is triggered through control files, never through reads. Three primitives:
 - Kernel interfaces strongly avoid side effects on `read()` for this reason
 
 **Status file states:** `idle`, `syncing`, `waiting_for_user`, `failed`, `done`,
-`last_sync=<timestamp>`. Useful for the browser-driven capture step where
-user interaction is required.
+`last_sync=<timestamp>`. Useful for the browser-driven capture step where user
+interaction is required.

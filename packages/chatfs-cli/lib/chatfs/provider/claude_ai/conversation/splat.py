@@ -25,15 +25,15 @@ crashing the whole conversation's render; either case also warns on
 stderr. The raw block stays in the .json regardless. No
 `conversations/` branch-symlinks yet (next ladder rung).
 """
+
 import json
 import sys
 from datetime import datetime
 from pathlib import Path
 
 import typed_json
-from typed_json import JsonObject, JsonValue
 from chatfs.layout import safe_filename
-from chatfs.splat import fenced_json, render_details
+from chatfs.parsing import parsing
 from chatfs.provider.claude_ai.types import (
     ChatMessage,
     ContentBlock,
@@ -44,8 +44,9 @@ from chatfs.provider.claude_ai.types import (
     is_conversation,
 )
 from chatfs.shell import sh as chatfs_sh
-from chatfs.parsing import parsing
+from chatfs.splat import fenced_json, render_details
 from chatfs.user_error import reports_user_errors
+from typed_json import JsonObject, JsonValue
 
 
 def format_timestamp(created_at: str) -> str:
@@ -63,7 +64,9 @@ def format_timestamp(created_at: str) -> str:
 def render_thinking(block: ThinkingBlock) -> str:
     """Render a `thinking` block. Claude's own `summaries` label the disclosure."""
     label = "; ".join(s["summary"] for s in block["summaries"])
-    return render_details("thinking", "💭", label or "Thinking", block["thinking"].strip())
+    return render_details(
+        "thinking", "💭", label or "Thinking", block["thinking"].strip()
+    )
 
 
 def render_result_content(content: JsonValue) -> str:
@@ -87,7 +90,9 @@ def render_result_content(content: JsonValue) -> str:
                     lines.append(text.strip())
                 elif isinstance(title := item.get("title"), str):
                     url = item.get("url")
-                    lines.append(f"- [{title}]({url})" if isinstance(url, str) else f"- {title}")
+                    lines.append(
+                        f"- [{title}]({url})" if isinstance(url, str) else f"- {title}"
+                    )
                 else:
                     lines.append(fenced_json(item))
             return "\n".join(lines)
@@ -95,7 +100,9 @@ def render_result_content(content: JsonValue) -> str:
             return fenced_json(content)
 
 
-def warn_unmodeled_input_keys(name: str, tool_input: JsonObject, modeled: frozenset[str]) -> None:
+def warn_unmodeled_input_keys(
+    name: str, tool_input: JsonObject, modeled: frozenset[str]
+) -> None:
     """Warn -- don't raise -- when a tool_input carries keys we don't model.
 
     claude.ai adds optional tool parameters over time: `web_fetch` grew
@@ -140,7 +147,9 @@ def tool_label(use: ToolUseBlock) -> str:
     tool_input = use["input"]
     match name:
         case "web_search":
-            warn_unmodeled_input_keys(name, tool_input, frozenset({"query", "_tool_call_id"}))
+            warn_unmodeled_input_keys(
+                name, tool_input, frozenset({"query", "_tool_call_id"})
+            )
             assert "query" in tool_input, tool_input
             query = tool_input["query"]
             assert isinstance(query, str), query
@@ -154,12 +163,14 @@ def tool_label(use: ToolUseBlock) -> str:
             warn_unmodeled_input_keys(
                 name,
                 tool_input,
-                frozenset({
-                    "url",
-                    "text_content_token_limit",
-                    "html_extraction_method",
-                    "_tool_call_id",
-                }),
+                frozenset(
+                    {
+                        "url",
+                        "text_content_token_limit",
+                        "html_extraction_method",
+                        "_tool_call_id",
+                    }
+                ),
             )
             assert "url" in tool_input, tool_input
             url = tool_input["url"]
@@ -186,7 +197,9 @@ def render_tool_call(use: ToolUseBlock, result: ToolResultBlock) -> str:
     if name in TOOL_ICONS:
         body = result_md
     else:
-        body = f"**Request:**\n\n{fenced_json(use['input'])}\n\n**Result:**\n\n{result_md}"
+        body = (
+            f"**Request:**\n\n{fenced_json(use['input'])}\n\n**Result:**\n\n{result_md}"
+        )
     return render_details("tool_call", tool_icon(name), label, body, tool=name)
 
 
@@ -305,10 +318,19 @@ def render_tool_run(
         pairs = [(uses[0], results[0])]
     if pairs is None:
         counts = f"{len(uses)} tool call(s) and {len(results)} result(s)"
-        print(f"warning: {counts} carry no matching ids; rendering them unpaired", file=sys.stderr)
-        return [render_tool_request(u) for u in uses] + [render_tool_result(r) for r in results]
+        print(
+            f"warning: {counts} carry no matching ids; rendering them unpaired",
+            file=sys.stderr,
+        )
+        return [render_tool_request(u) for u in uses] + [
+            render_tool_result(r) for r in results
+        ]
     return [
-        render_tool_call(use, result) if result is not None else render_tool_request(use)
+        (
+            render_tool_call(use, result)
+            if result is not None
+            else render_tool_request(use)
+        )
         for use, result in pairs
     ]
 
@@ -340,7 +362,9 @@ def extract_text(content_blocks: Several[ContentBlock]) -> str:
             case {"type": "tool_use"}:
                 uses, results = split_tool_run(content_blocks, i)
                 end = i + len(uses) + len(results)
-                trailing = content_blocks[end] if end == len(content_blocks) - 1 else None
+                trailing = (
+                    content_blocks[end] if end == len(content_blocks) - 1 else None
+                )
                 match trailing:
                     case {"type": "text", "text": ""} if not results and len(uses) == 1:
                         # user_canceled mid-call: the same hollow marker
@@ -371,7 +395,12 @@ def extract_text(content_blocks: Several[ContentBlock]) -> str:
                     file=sys.stderr,
                 )
                 pieces.append(
-                    render_details("unmodeled", "❓", f"Unrecognized content: {kind}", fenced_json(block))
+                    render_details(
+                        "unmodeled",
+                        "❓",
+                        f"Unrecognized content: {kind}",
+                        fenced_json(block),
+                    )
                 )
         i += 1
     return "\n\n".join(pieces)

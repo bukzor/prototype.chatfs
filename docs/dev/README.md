@@ -4,7 +4,8 @@ Developer-focused documentation for understanding and modifying chatfs.
 
 ## Subdirectories
 
-- **design.kb/** - Layered design knowledge (mission → goals → requirements → design → future work). Decision rationale lives inline with entries.
+- **design.kb/** - Layered design knowledge (mission → goals → requirements →
+  design → future work). Decision rationale lives inline with entries.
 - **background.kb/** - Technology primers, prior art
 - **technical-policy.kb/** - Cross-cutting normative guidance
 - **design-incubators/** - Active design explorations with prototypes

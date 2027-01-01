@@ -1,8 +1,8 @@
 # Assisted Manual Capture
 
 Inject a wizard UI that guides the user through a manual capture sequence:
-"click this refresh button," "now save the HAR file from DevTools," etc.
-Detects events (refresh fired, HAR saved) and advances the wizard.
+"click this refresh button," "now save the HAR file from DevTools," etc. Detects
+events (refresh fired, HAR saved) and advances the wizard.
 
 **Pros.** Maximum policy safety — the automation never touches provider APIs
 directly, only coaches the user through the standard browser feature set.

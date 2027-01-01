@@ -3,10 +3,9 @@
 from collections.abc import Mapping
 
 import pytest
-from typed_json import JsonObject
-
 from chatfs.url_browse import choose_meta
 from chatfs.user_error import UserError
+from typed_json import JsonObject
 
 Item = Mapping[str, str]
 

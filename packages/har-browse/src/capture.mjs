@@ -61,7 +61,10 @@ const DRAIN_GRACE_MS = 2000;
  *   done: Promise<void>,
  * }>}
  */
-export async function captureStream(host, { drainGraceMs = DRAIN_GRACE_MS } = {}) {
+export async function captureStream(
+  host,
+  { drainGraceMs = DRAIN_GRACE_MS } = {},
+) {
   const emitter = new EventEmitter();
   // Subscribe before any CDP attachment: on() doesn't retroactively
   // capture events emitted before its iterator existed.

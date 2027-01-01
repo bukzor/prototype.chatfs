@@ -44,11 +44,14 @@ class DescribeConversationUrl:
         assert plucked_urls(url) == [url]
 
     def it_skips_sibling_sub_resources(self):
-        assert plucked_urls(
-            f"{HOST}/backend-api/conversation/{UUID}/textdocs",
-            f"{HOST}/backend-api/conversation/{UUID}/stream_status",
-            f"{HOST}/backend-api/conversation/init",
-        ) == []
+        assert (
+            plucked_urls(
+                f"{HOST}/backend-api/conversation/{UUID}/textdocs",
+                f"{HOST}/backend-api/conversation/{UUID}/stream_status",
+                f"{HOST}/backend-api/conversation/init",
+            )
+            == []
+        )
 
     def it_skips_the_index_endpoint(self):
         assert plucked_urls(f"{HOST}/backend-api/conversations?limit=28&offset=0") == []
@@ -56,11 +59,17 @@ class DescribeConversationUrl:
 
 class DescribeIndexUrl:
     def it_does_not_claim_a_single_conversation(self):
-        lines = [response_received(f"{HOST}/backend-api/conversations/{UUID}", {"items": []})]
+        lines = [
+            response_received(f"{HOST}/backend-api/conversations/{UUID}", {"items": []})
+        ]
         assert list(M.pluck_index_pages(lines)) == []
 
     def it_claims_a_sidebar_page(self):
-        lines = [response_received(f"{HOST}/backend-api/conversations?limit=28", {"items": []})]
+        lines = [
+            response_received(
+                f"{HOST}/backend-api/conversations?limit=28", {"items": []}
+            )
+        ]
         assert list(M.pluck_index_pages(lines)) == [{"items": []}]
 
 

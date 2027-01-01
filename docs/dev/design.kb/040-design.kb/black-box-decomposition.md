@@ -12,7 +12,8 @@ source:
 The capture-to-rendering pipeline is decomposed into three opaque components:
 
 - **BB1 (capture):** Given a conversation reference, produces a capture artifact
-  (HAR, trace, or similar). Involves browser automation and network interception.
+  (HAR, trace, or similar). Involves browser automation and network
+  interception.
 - **BB2 (pluck):** Consumes the capture artifact, outputs structured
   conversation data (`extracted.json`) — messages, IDs, parent pointers,
   timestamps, branches.

@@ -19,6 +19,7 @@ index -- `jq -r .chat_dir | xargs -rL1 chatfs-provider-claude-ai-conversation-pa
 Pages overlap (the SPA re-fetches stable pages as the user scrolls), so
 duplicate uuids across pages are expected; last-write-wins.
 """
+
 import json
 
 import typed_json

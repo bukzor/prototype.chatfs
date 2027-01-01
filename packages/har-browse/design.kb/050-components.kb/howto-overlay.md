@@ -7,8 +7,8 @@ why:
 # howto-overlay — Site-Specific Instructions for Human Operator
 
 A `--howto instructions.md` flag injects plaintext instructions into the
-persistent capture overlay, guiding the human through site-specific steps
-(e.g. "Log in, navigate to conversation X, click Done").
+persistent capture overlay, guiding the human through site-specific steps (e.g.
+"Log in, navigate to conversation X, click Done").
 
 ## Interface
 
@@ -16,10 +16,10 @@ persistent capture overlay, guiding the human through site-specific steps
 har-browse --howto howto-example.md
 ```
 
-When `--howto` is provided, the overlay includes a collapsible `<details>`
-panel showing the file contents as plaintext. The panel starts open so the
-operator sees instructions immediately, and can collapse it to access the
-underlying page.
+When `--howto` is provided, the overlay includes a collapsible `<details>` panel
+showing the file contents as plaintext. The panel starts open so the operator
+sees instructions immediately, and can collapse it to access the underlying
+page.
 
 ## Overlay UX
 

@@ -9,8 +9,8 @@ other two providers' plucks need.
 import re
 from collections.abc import Iterable, Iterator
 
-from typed_json import JsonValue, is_json_array
 from chatfs.pluck import iter_response_bodies
+from typed_json import JsonValue, is_json_array
 
 # ResolveDriveResource resolves any Drive resource, not just prompts, so URL
 # alone doesn't guarantee a prompt body — pluck_conversation guards on shape

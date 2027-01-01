@@ -32,12 +32,12 @@ $ node --no-experimental-strip-types -e 'const x: number = 42'
 SyntaxError: Missing initializer in const declaration
 ```
 
-People who think of `node -e` as a raw JS evaluator get the wrong answer
-about what is/isn't valid ES — anything with type annotations runs, even
-though it's not legal ECMAScript.
+People who think of `node -e` as a raw JS evaluator get the wrong answer about
+what is/isn't valid ES — anything with type annotations runs, even though it's
+not legal ECMAScript.
 
 ## Implication
 
-`#!/usr/bin/env node` is the right shebang for `.ts` files. No special
-runner required, no flags needed (under the strip-types-only policy in
+`#!/usr/bin/env node` is the right shebang for `.ts` files. No special runner
+required, no flags needed (under the strip-types-only policy in
 `decision-strip-types-only.md`).

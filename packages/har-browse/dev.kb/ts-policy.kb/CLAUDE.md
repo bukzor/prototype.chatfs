@@ -8,8 +8,8 @@ Decisions and supporting facts about how TypeScript is used in this package.
   (what to enable, what to ban, how to enforce).
 - **Facts** (`fact-*.md`) — empirically-verified properties of Node, tsserver,
   or TS tooling that decisions rest on.
-- **Gotchas** (`gotcha-*.md`) — specific footguns or surprising behaviors
-  worth flagging to future authors.
+- **Gotchas** (`gotcha-*.md`) — specific footguns or surprising behaviors worth
+  flagging to future authors.
 
 ## What does NOT belong here
 
@@ -26,6 +26,6 @@ Decisions and supporting facts about how TypeScript is used in this package.
 - A new **gotcha** when a specific failure mode is non-obvious and worth
   pre-warning.
 
-When verifying an existing fact yields a different result (Node version
-update, TS version update, etc.), update the file in place and note the
-verifying environment.
+When verifying an existing fact yields a different result (Node version update,
+TS version update, etc.), update the file in place and note the verifying
+environment.

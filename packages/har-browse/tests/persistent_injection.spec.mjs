@@ -6,10 +6,10 @@ import { readFileSync } from "node:fs";
 import { test, expect } from "./fixtures.mjs";
 import { injectOverlay } from "../src/inject.mjs";
 
-test("Done Capturing button survives navigations", async (
-  { browser, toyServer },
-  testInfo,
-) => {
+test("Done Capturing button survives navigations", async ({
+  browser,
+  toyServer,
+}, testInfo) => {
   const harPath = testInfo.outputPath("test.har");
   const context = await browser.newContext({
     recordHar: { path: harPath, mode: "full" },
@@ -21,7 +21,9 @@ test("Done Capturing button survives navigations", async (
     await page.goto(toyServer.url, { waitUntil: "networkidle" });
     expect(await page.locator("#capture-done").count()).toBe(1);
 
-    await page.goto(`${toyServer.url}/index.html`, { waitUntil: "networkidle" });
+    await page.goto(`${toyServer.url}/index.html`, {
+      waitUntil: "networkidle",
+    });
     expect(await page.locator("#capture-done").count()).toBe(1);
 
     await page.goto(`${toyServer.url}/`, { waitUntil: "networkidle" });
@@ -43,8 +45,8 @@ test("Done Capturing button survives navigations", async (
   }
 
   const har = JSON.parse(readFileSync(harPath, "utf-8"));
-  const apiEntries = har.log.entries.filter(
-    (/** @type {any} */ e) => e.request.url.includes("/api/conversation"),
+  const apiEntries = har.log.entries.filter((/** @type {any} */ e) =>
+    e.request.url.includes("/api/conversation"),
   );
   expect(apiEntries.length).toBeGreaterThanOrEqual(1);
 });

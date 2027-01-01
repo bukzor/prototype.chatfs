@@ -48,41 +48,51 @@ Design rules:
 from __future__ import annotations
 
 import errno
-from dataclasses import dataclass, field
 from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
 
 
 class FuseError(OSError):
     """Filesystem error with an errno, translated to FUSE error replies."""
+
     def __init__(self, err: int, msg: str = ""):
         super().__init__(err, msg)
 
 
 # -- PathSegment: the user-defined tree --
 
+
 @dataclass
 class Dir:
     """Directory. read() returns children on each access."""
+
     read: Callable[[], dict[str, PathSegment]]
+
 
 @dataclass
 class File:
     """File. read() returns content on each access."""
+
     read: Callable[[], str]
+
 
 @dataclass
 class Symlink:
     """Symlink. read() returns target on each access."""
+
     read: Callable[[], str]
+
 
 PathSegment = Dir | File | Symlink
 
 
 # -- The FUSE kernel's view: everything is inodes --
 
+
 @dataclass
 class FuseRequest:
     """Simulates what FUSE sends us."""
+
     def readdir(self, fs: VFS, ino: int) -> list[tuple[int, str]]:
         return fs.do_readdir(ino)
 
@@ -95,9 +105,11 @@ class FuseRequest:
 
 # -- The library's internals: inode ↔ path translation --
 
+
 @dataclass
 class VFS:
     """The library's internal layer: translates inodes ↔ paths."""
+
     root: PathSegment  # typically a Dir
     ino_to_path: dict[int, str] = field(default_factory=dict)
     path_to_ino: dict[str, int] = field(default_factory=dict)
@@ -217,16 +229,26 @@ class UserVFSModule:
         Note how the "dynamic" orgs directory and "static" root directory
         use the same Dir type — they just return different dicts.
         """
-        root = Dir(read=lambda: {
-            "README.md": File(read=UserVFSModule.readme),
-            "orgs": Dir(read=lambda: {
-                org: Dir(read=lambda org=org: {
-                    convo: File(read=lambda convo=convo: UserVFSModule.read_convo(convo))
-                    for convo in UserVFSModule.list_convos(org)
-                })
-                for org in UserVFSModule.list_orgs()
-            }),
-        })
+        root = Dir(
+            read=lambda: {
+                "README.md": File(read=UserVFSModule.readme),
+                "orgs": Dir(
+                    read=lambda: {
+                        org: Dir(
+                            read=lambda org=org: {
+                                convo: File(
+                                    read=lambda convo=convo: UserVFSModule.read_convo(
+                                        convo
+                                    )
+                                )
+                                for convo in UserVFSModule.list_convos(org)
+                            }
+                        )
+                        for org in UserVFSModule.list_orgs()
+                    }
+                ),
+            }
+        )
         return VFS(root=root)
 
 

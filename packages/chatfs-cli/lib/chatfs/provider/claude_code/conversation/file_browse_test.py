@@ -11,7 +11,9 @@ from typed_json import JsonObject
 SID = "11111111-2222-3333-4444-555555555555"
 
 
-def record(uuid: str, parent: str | None, second: int, **fields: object) -> dict[str, object]:
+def record(
+    uuid: str, parent: str | None, second: int, **fields: object
+) -> dict[str, object]:
     return {
         "uuid": uuid,
         "parentUuid": parent,
@@ -21,22 +23,33 @@ def record(uuid: str, parent: str | None, second: int, **fields: object) -> dict
     }
 
 
-def user(uuid: str, parent: str | None, second: int, content: object) -> dict[str, object]:
+def user(
+    uuid: str, parent: str | None, second: int, content: object
+) -> dict[str, object]:
     return record(uuid, parent, second, type="user", message={"content": content})
 
 
-def reply(uuid: str, parent: str, second: int, mid: str, block: JsonObject) -> dict[str, object]:
+def reply(
+    uuid: str, parent: str, second: int, mid: str, block: JsonObject
+) -> dict[str, object]:
     return record(
         uuid, parent, second, type="assistant", message={"id": mid, "content": [block]}
     )
 
 
 def call(tool_id: str) -> JsonObject:
-    return {"type": "tool_use", "id": tool_id, "name": "Bash", "input": {"command": "ls"}}
+    return {
+        "type": "tool_use",
+        "id": tool_id,
+        "name": "Bash",
+        "input": {"command": "ls"},
+    }
 
 
 def result(tool_id: str) -> list[JsonObject]:
-    return [{"type": "tool_result", "tool_use_id": tool_id, "content": f"out-{tool_id}"}]
+    return [
+        {"type": "tool_result", "tool_use_id": tool_id, "content": f"out-{tool_id}"}
+    ]
 
 
 SESSION: list[dict[str, object]] = [

@@ -11,13 +11,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import TextIO
 
-from typed_json import JsonValue
-from chatfs.parsing import parsing
 from chatfs.layout import data_dir_of
+from chatfs.parsing import parsing
 from chatfs.shell import atomic as chatfs_atomic
 from chatfs.shell import locks as chatfs_locks
 from chatfs.shell import sh as chatfs_sh
 from chatfs.user_error import UserError
+from typed_json import JsonValue
 
 
 def run_module(module: str, src: Path, dst: Path) -> None:
